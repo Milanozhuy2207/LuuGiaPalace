@@ -1,37 +1,34 @@
-import { FiUserPlus } from 'react-icons/fi'
-
-const MOCK_STAFF = [
-  {
-    id: 'u-1',
-    fullName: 'Nguyễn Minh Anh',
-    email: 'admin@luugiapalace.vn',
-    phone: '038 983 9719',
-    role: 'admin',
-    isActive: true,
-  },
-  {
-    id: 'u-2',
-    fullName: 'Trần Tuấn Kiệt',
-    email: 'kiet.sale@luugiapalace.vn',
-    phone: '079 628 8729',
-    role: 'sale',
-    isActive: true,
-  },
-  {
-    id: 'u-3',
-    fullName: 'Phạm Thu Hương',
-    email: 'huong.sale@luugiapalace.vn',
-    phone: '0904 118 229',
-    role: 'sale',
-    isActive: true,
-  },
-]
+import { useState } from 'react'
+import { FiKey, FiLock, FiMail, FiPhone, FiShield, FiUnlock, FiUserPlus } from 'react-icons/fi'
+import UserFormModal from '../../components/admin/UserFormModal'
+import { useAppStore } from '../../context/useAppStore'
 
 export default function UsersManagePage() {
-  // TODO [LOGIC - FEN]:
-  // 1. Chỉ cho phép role === 'admin' truy cập trang này qua <ProtectedRoute allowedRoles={['admin']} />
-  // 2. Gọi API POST /api/users tạo tài khoản nhân viên Sale (mật khẩu băm bcrypt ở Backend, bắt lỗi 409 trùng email)
-  // 3. Khóa / mở khóa tài khoản nhân viên (PATCH /api/users/:id/status)
+  const {
+    staff,
+    authUser,
+    toggleStaffStatus,
+    toggleStaffRole,
+    resetStaffPassword,
+    pushToast,
+  } = useAppStore()
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
+
+  const handleToggleLock = (id: string) => {
+    if (authUser?.id === id) {
+      pushToast('Không thể tự khóa tài khoản Quản trị viên đang đăng nhập!', 'error')
+      return
+    }
+    toggleStaffStatus(id)
+  }
+
+  const handleToggleRole = (id: string) => {
+    if (authUser?.id === id) {
+      pushToast('Không thể tự hạ quyền tài khoản Quản trị viên đang đăng nhập!', 'error')
+      return
+    }
+    toggleStaffRole(id)
+  }
 
   return (
     <div className="space-y-6">
@@ -47,51 +44,199 @@ export default function UsersManagePage() {
 
         <button
           type="button"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-palace-green text-white text-xs sm:text-sm font-medium hover:bg-palace-emerald cursor-pointer shrink-0"
+          onClick={() => setIsCreateModalOpen(true)}
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-palace-green text-white text-xs sm:text-sm font-medium hover:bg-palace-emerald cursor-pointer shrink-0 whitespace-nowrap shadow-xs"
         >
-          <FiUserPlus className="w-4 h-4" />
-          Tạo tài khoản nhân viên
+          <FiUserPlus className="w-4 h-4 shrink-0" />
+          <span>Tạo tài khoản nhân viên</span>
         </button>
       </div>
 
-      <div className="rounded-2xl bg-white border border-stone-200/80 shadow-xs overflow-x-auto">
+      {/* MOBILE CARD VIEW (< md) */}
+      <div className="space-y-3.5 md:hidden">
+        {staff.map((member) => (
+          <div
+            key={member.id}
+            className="rounded-2xl bg-white p-4 border border-stone-200/80 shadow-xs space-y-3"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-stone-900">{member.fullName}</h3>
+                <span
+                  className={`mt-1 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                    member.role === 'admin'
+                      ? 'bg-amber-50 text-amber-800'
+                      : 'bg-blue-50 text-blue-700'
+                  }`}
+                >
+                  {member.role === 'admin' ? 'Quản trị viên (Admin)' : 'Sale Tư vấn / Lễ tân'}
+                </span>
+              </div>
+              <span
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap ${
+                  member.isActive
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'bg-red-50 text-red-700'
+                }`}
+              >
+                {member.isActive ? 'Đang hoạt động' : 'Đã khóa'}
+              </span>
+            </div>
+
+            <div className="space-y-1.5 text-xs text-stone-600">
+              <p className="flex items-center gap-2">
+                <FiMail className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                <span className="truncate">{member.email}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <FiPhone className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                <span>{member.phone}</span>
+              </p>
+            </div>
+
+            <div className="pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => handleToggleRole(member.id)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-stone-200 text-xs font-medium text-stone-700 hover:border-palace-emerald hover:text-palace-emerald cursor-pointer"
+              >
+                <FiShield className="w-3.5 h-3.5" />
+                Đổi quyền
+              </button>
+              <button
+                type="button"
+                onClick={() => resetStaffPassword(member.id)}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-stone-200 text-xs font-medium text-stone-700 hover:border-amber-500 hover:text-amber-700 cursor-pointer"
+              >
+                <FiKey className="w-3.5 h-3.5" />
+                Đặt lại MK
+              </button>
+              <button
+                type="button"
+                onClick={() => handleToggleLock(member.id)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-medium cursor-pointer ${
+                  member.isActive
+                    ? 'border-red-200 text-red-600 hover:bg-red-50'
+                    : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'
+                }`}
+              >
+                {member.isActive ? (
+                  <>
+                    <FiLock className="w-3.5 h-3.5" />
+                    Khóa
+                  </>
+                ) : (
+                  <>
+                    <FiUnlock className="w-3.5 h-3.5" />
+                    Mở khóa
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* DESKTOP TABLE VIEW (md+) */}
+      <div className="hidden md:block rounded-2xl bg-white border border-stone-200/80 shadow-xs overflow-hidden">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
             <tr className="border-b border-stone-200 bg-editorial-cream/60 text-xs uppercase tracking-wider text-stone-500">
-              <th className="py-3.5 px-5">Họ và tên</th>
-              <th className="py-3.5 px-5">Email đăng nhập</th>
-              <th className="py-3.5 px-5">Số điện thoại</th>
-              <th className="py-3.5 px-5">Vai trò (Role)</th>
-              <th className="py-3.5 px-5">Trạng thái</th>
+              <th className="py-3.5 px-4 whitespace-nowrap">Nhân viên</th>
+              <th className="py-3.5 px-4 whitespace-nowrap">Liên hệ</th>
+              <th className="py-3.5 px-4 whitespace-nowrap">Vai trò (Role)</th>
+              <th className="py-3.5 px-4 whitespace-nowrap">Trạng thái</th>
+              <th className="py-3.5 px-4 text-right whitespace-nowrap">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-stone-100">
-            {MOCK_STAFF.map((staff) => (
-              <tr key={staff.id} className="hover:bg-stone-50/80">
-                <td className="py-3.5 px-5 font-semibold text-stone-900">{staff.fullName}</td>
-                <td className="py-3.5 px-5 text-stone-600">{staff.email}</td>
-                <td className="py-3.5 px-5 text-stone-600">{staff.phone}</td>
-                <td className="py-3.5 px-5">
+            {staff.map((member) => (
+              <tr key={member.id} className="hover:bg-stone-50/80">
+                <td className="py-3.5 px-4 font-semibold text-stone-900 whitespace-nowrap">
+                  {member.fullName}
+                  {authUser?.id === member.id && (
+                    <span className="ml-2 text-[10px] font-semibold uppercase tracking-wider text-palace-emerald">
+                      (Bạn)
+                    </span>
+                  )}
+                </td>
+                <td className="py-3.5 px-4">
+                  <p className="text-sm text-stone-700 leading-tight">{member.email}</p>
+                  <p className="mt-0.5 text-xs text-stone-500">{member.phone}</p>
+                </td>
+                <td className="py-3.5 px-4 whitespace-nowrap">
                   <span
                     className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                      staff.role === 'admin'
+                      member.role === 'admin'
                         ? 'bg-amber-50 text-amber-800'
                         : 'bg-blue-50 text-blue-700'
                     }`}
                   >
-                    {staff.role === 'admin' ? 'Quản trị viên (Admin)' : 'Sale Tư vấn / Lễ tân'}
+                    {member.role === 'admin' ? 'Admin' : 'Sale / Lễ tân'}
                   </span>
                 </td>
-                <td className="py-3.5 px-5">
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
-                    {staff.isActive ? 'Đang hoạt động' : 'Đã khóa'}
+                <td className="py-3.5 px-4 whitespace-nowrap">
+                  <span
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+                      member.isActive
+                        ? 'bg-emerald-50 text-emerald-700'
+                        : 'bg-red-50 text-red-700'
+                    }`}
+                  >
+                    {member.isActive ? 'Đang hoạt động' : 'Đã khóa'}
                   </span>
+                </td>
+                <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                  <div className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleRole(member.id)}
+                      title="Đổi vai trò"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-stone-200 text-xs font-medium text-stone-700 hover:border-palace-emerald hover:text-palace-emerald cursor-pointer"
+                    >
+                      <FiShield className="w-3.5 h-3.5" />
+                      Đổi quyền
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => resetStaffPassword(member.id)}
+                      title="Đặt lại mật khẩu mặc định"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-stone-200 text-xs font-medium text-stone-700 hover:border-amber-500 hover:text-amber-700 cursor-pointer"
+                    >
+                      <FiKey className="w-3.5 h-3.5" />
+                      MK
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleLock(member.id)}
+                      title={member.isActive ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-medium cursor-pointer ${
+                        member.isActive
+                          ? 'border-red-200 text-red-600 hover:bg-red-50'
+                          : 'border-emerald-200 text-emerald-700 hover:bg-emerald-50'
+                      }`}
+                    >
+                      {member.isActive ? (
+                        <>
+                          <FiLock className="w-3.5 h-3.5" />
+                          Khóa
+                        </>
+                      ) : (
+                        <>
+                          <FiUnlock className="w-3.5 h-3.5" />
+                          Mở
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <UserFormModal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} />
     </div>
   )
 }

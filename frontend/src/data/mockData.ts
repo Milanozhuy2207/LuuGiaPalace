@@ -22,10 +22,19 @@ export interface RoomItem {
 export interface DecorConcept {
   id: string
   title: string
+  categoryKey: 'girl' | 'boy' | 'birthday'
   categoryLabel: string
   subtitle: string
   image: string
   recommendedRooms: string
+}
+
+export interface CustomerReview {
+  id: string
+  quote: string
+  author: string
+  context: string
+  rating: number
 }
 
 export interface MockInquiry {
@@ -138,8 +147,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Không gian VIP rộng rãi nhất Tầng 1 dành cho đại gia đình 12 – 20 người. Có khoảng trống đẹp để lắp phông trang trí sinh nhật bé, thôi nôi hoặc mừng thọ.',
     amenities: ['Góc lắp Backdrop Decor', '2 – 3 bàn tiệc', 'Âm thanh riêng', 'Cách âm kín đáo'],
     highlightPerk: 'Chỉ ~2–3 bàn dễ dàng đạt bill 6tr nhận ngay Gói Decor 0 Đồng',
-    coverImage: '/assets/decor/decor-04.jpg',
-    gallery: ['/assets/decor/decor-01.jpg', '/assets/decor/decor-08.jpg'],
+    coverImage: '/assets/decor/decor-05.jpg',
+    gallery: ['/assets/decor/decor-01.jpg', '/assets/decor/decor-08.jpg', '/assets/decor/decor-11.jpg'],
   },
   {
     id: 'room-htl',
@@ -150,7 +159,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 51,
     maxCapacity: 300,
-    capacityLabel: '> 50 khách (đến 300 khách)',
+    capacityLabel: '> 50 khách · đến 300 khách',
     tagline: 'Đại sảnh đèn chùm pha lê Tầng 5 cho tiệc thôi nôi lớn, hội nghị & tiệc cưới',
     description:
       'Đại sảnh sự kiện chủ lực tại Tầng 5 với hệ thống đèn chùm pha lê sang trọng, cửa kính view thành phố Hải Phòng, sân khấu lớn, màn hình LED và âm thanh ánh sáng chuyên nghiệp.',
@@ -169,7 +178,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 20,
     maxCapacity: 50,
-    capacityLabel: '≤ 50 khách (3 – 5 bàn)',
+    capacityLabel: '≤ 50 khách · 3 – 5 bàn',
     tagline: 'Sảnh tiệc vừa vặn 30 – 50 khách ấm cúng, không lo loãng không gian',
     description:
       'Tọa lạc tại Tầng 5, Hội trường nhỏ HTN được thiết kế tối ưu cho các buổi tiệc sinh nhật, thôi nôi 3 – 5 bàn, họp lớp hoặc liên hoan phòng ban cần sân khấu riêng.',
@@ -243,7 +252,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 51,
     maxCapacity: 300,
-    capacityLabel: '> 50 khách (đến 300 khách)',
+    capacityLabel: '> 50 khách · đến 300 khách',
     tagline: 'Đại sảnh tầng cao nhất (Tầng 7) tầm nhìn panorama toàn cảnh Hải Phòng',
     description:
       'Đại sảnh sự kiện trên Tầng 7 với tầm nhìn cao thoáng bậc nhất, không gian rực rỡ cho tiệc thôi nôi quy mô lớn, Gala Dinner, tổng kết cuối năm và hội nghị khách hàng.',
@@ -262,7 +271,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 20,
     maxCapacity: 50,
-    capacityLabel: '≤ 50 khách (3 – 5 bàn)',
+    capacityLabel: '≤ 50 khách · 3 – 5 bàn',
     tagline: 'Hội trường 30 – 50 khách Tầng 7 có view phố đêm ấn tượng',
     description:
       'Không gian tiệc vừa phải trên Tầng 7 dành cho tiệc sinh nhật bé, thôi nôi gia đình 3 – 5 bàn hoặc tiệc liên hoan công ty muốn sự riêng tư trọn tầng cao.',
@@ -296,6 +305,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
   {
     id: 'decor-1',
     title: 'Concept Lâu Đài Hồng — Thôi Nôi Bé Linh Đan',
+    categoryKey: 'girl',
     categoryLabel: 'Thôi nôi bé gái · Free từ bill 6tr',
     subtitle: 'Phông tròn lâu đài công chúa, bóng hồng phấn, chibi bé & trụ bánh Gallery',
     image: '/assets/decor/decor-01.jpg',
@@ -304,6 +314,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
   {
     id: 'decor-2',
     title: 'Concept Rồng Nhí Xanh Vàng — Bé Đăng Khoa',
+    categoryKey: 'boy',
     categoryLabel: 'Thôi nôi bé trai · Free từ bill 6tr',
     subtitle: 'Phông tròn kết bóng xanh baby – vàng pastel tươi sáng kèm mô hình rồng con',
     image: '/assets/decor/decor-08.jpg',
@@ -312,6 +323,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
   {
     id: 'decor-3',
     title: 'Concept Nơ Lụa Hồng & View Phố — Bé Huyền Anh',
+    categoryKey: 'birthday',
     categoryLabel: 'Sinh nhật · View kính thành phố',
     subtitle: 'Vòm đôi nơ lụa khổng lồ dưới ánh đèn chùm pha lê và khung cửa kính Hải Phòng',
     image: '/assets/decor/decor-07.jpg',
@@ -320,10 +332,74 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
   {
     id: 'decor-4',
     title: 'Concept Khinh Khí Cầu Pastel — Bé Thái Minh',
+    categoryKey: 'boy',
     categoryLabel: 'Thôi nôi bé trai · Free từ bill 6tr',
     subtitle: 'Tông xanh da trời dịu mắt cùng trụ Gallery ảnh gia đình ấm áp về đêm',
     image: '/assets/decor/decor-09.jpg',
     recommendedRooms: 'V3, V7, HTN, HTL',
+  },
+  {
+    id: 'decor-5',
+    title: 'Concept Vầng Trăng Xanh Mint — Bé Khôi Nguyên',
+    categoryKey: 'boy',
+    categoryLabel: 'Đầy tháng bé trai · Phòng VIP',
+    subtitle: 'Phông vòm xanh pastel nổi bật trên nền tường xanh cổ vịt phào chỉ vàng sang trọng',
+    image: '/assets/decor/decor-05.jpg',
+    recommendedRooms: 'V3, V7, HTN',
+  },
+  {
+    id: 'decor-6',
+    title: 'Concept Hoa Hồng Kem Nơ — Bé Minh An',
+    categoryKey: 'girl',
+    categoryLabel: 'Thôi nôi bé gái · Free từ bill 6tr',
+    subtitle: 'Tông kem bơ – hồng phấn tinh tế kèm bục trụ Gallery và mô hình chibi bé',
+    image: '/assets/decor/decor-11.jpg',
+    recommendedRooms: 'V3, V7, HTN, HTL',
+  },
+  {
+    id: 'decor-7',
+    title: 'Concept Mây Xanh Hồng — Bé Minh Anh',
+    categoryKey: 'girl',
+    categoryLabel: 'Sinh nhật bé gái · Free từ bill 6tr',
+    subtitle: 'Khung tròn phối mây pastel xanh – hồng đào dịu nhẹ dưới đèn chùm ấm áp',
+    image: '/assets/decor/decor-02.jpg',
+    recommendedRooms: 'V3, HTN, HTN 2',
+  },
+  {
+    id: 'decor-8',
+    title: 'Concept Nâu Bơ Cánh Bướm — Bé Mộc Nhiên',
+    categoryKey: 'birthday',
+    categoryLabel: 'Thôi nôi · Tông Hàn Quốc',
+    subtitle: 'Bảng màu be – nâu caramel hiện đại với cánh bướm nổi và trụ ảnh gia đình',
+    image: '/assets/decor/decor-03.jpg',
+    recommendedRooms: 'V3, V7, HTN, HTL',
+  },
+]
+
+export const MOCK_REVIEWS: CustomerReview[] = [
+  {
+    id: 'rev-1',
+    quote:
+      'Gia đình mình đặt tiệc thôi nôi 8 bàn tại Đại sảnh HTL Tầng 5 Lưu Gia Palace, ai đến cũng khen không gian đèn chùm sang trọng, view kính nhìn xuống phố cực đẹp. Đồ ăn hải sản lên nóng hổi đầy đặn, đặc biệt được tặng miễn phí trọn bộ phông Decor in tên bé và chú hề vặn bóng nên các bé thích mê!',
+    author: 'Chị Nguyễn Minh Trang',
+    context: 'Khách đặt tiệc thôi nôi 8 bàn tại Hội Trường Lớn HTL (Tầng 5)',
+    rating: 5,
+  },
+  {
+    id: 'rev-2',
+    quote:
+      'Phòng VIP V3 Tầng 1 rất kín đáo và thuận tiện cho ông bà lớn tuổi đi lại. Nhà mình đặt 3 bàn sinh nhật, hóa đơn hơn 7 triệu đã được nhà hàng tặng trọn bộ phông bóng trang trí cực xịn mà không phát sinh phụ phí.',
+    author: 'Anh Phạm Đức Mạnh',
+    context: 'Khách đặt tiệc sinh nhật gia đình tại Phòng VIP Lớn V3 (Tầng 1)',
+    rating: 5,
+  },
+  {
+    id: 'rev-3',
+    quote:
+      'Công ty mình tổ chức Year End Party 15 bàn trên Hội Trường Lớn HTL 2 Tầng 7. Màn hình LED sắc nét, âm thanh chuẩn, phục vụ nhanh nhẹn và còn được miễn phí mang rượu ngâm vào tiệc nên anh em rất hài lòng.',
+    author: 'Chị Lê Hải Yến — Công ty Logistics Đông Hải',
+    context: 'Khách đặt tiệc tổng kết 15 bàn tại Hội Trường Lớn HTL 2 (Tầng 7)',
+    rating: 5,
   },
 ]
 
