@@ -48,7 +48,7 @@ const INITIAL_STAFF: StaffMember[] = [
 
 const STORAGE_KEYS = {
   inquiries: 'lgp_inquiries_v1',
-  rooms: 'lgp_rooms_v1',
+  rooms: 'lgp_rooms_v2',
   staff: 'lgp_staff_v1',
   auth: 'lgp_auth_v1',
 }

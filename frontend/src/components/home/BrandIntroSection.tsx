@@ -17,8 +17,8 @@ export default function BrandIntroSection() {
         <div className="lg:col-span-6 relative">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-palace-gold/30 aspect-[4/3.6] bg-palace-dark">
             <img
-              src="/assets/decor/decor-05.jpg"
-              alt="Không gian kiến trúc Hoàng gia tại Lưu Gia Palace Hải Phòng"
+              src="/assets/spaces/hall-grand-1.jpg"
+              alt="Đại sảnh thông tầng đèn chùm pha lê tại Lưu Gia Palace Hải Phòng"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-palace-dark/55 via-transparent to-transparent pointer-events-none" />
@@ -27,8 +27,8 @@ export default function BrandIntroSection() {
           {/* Ảnh phụ góc trên trái (Desktop sm+) tạo chiều sâu Editorial */}
           <div className="hidden sm:block absolute -top-5 -left-5 w-36 h-36 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-stone-100">
             <img
-              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80"
-              alt="Không gian Phòng VIP riêng tư Lưu Gia Palace"
+              src="/assets/spaces/vip-room-3.jpg"
+              alt="Không gian Phòng VIP ốp gỗ riêng tư Lưu Gia Palace"
               className="w-full h-full object-cover"
             />
           </div>

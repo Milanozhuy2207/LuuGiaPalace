@@ -49,7 +49,7 @@ export default function CorporateEventsPage() {
         eyebrow="SỰ KIỆN · HỘI NGHỊ & GALA DINNER"
         title="Tổ chức Hội nghị, Gala Dinner & Tất niên doanh nghiệp"
         subtitle="Hệ thống 4 Hội trường chuyên biệt trên Tầng 5 và Tầng 7 với tầm nhìn thành phố Hải Phòng, màn hình LED lớn, sân khấu sự kiện và sức chứa linh hoạt từ 30 đến 300 khách."
-        backgroundImage="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=85"
+        backgroundImage="/assets/spaces/hall-grand-1.jpg"
         breadcrumbs={[
           { label: 'Sự kiện', to: '/he-thong-phong' },
           { label: 'Tổ chức sự kiện & Hội nghị' },

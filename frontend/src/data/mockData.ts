@@ -71,24 +71,22 @@ export const BRAND_INFO = {
   },
 }
 
-// Ảnh không gian sang trọng minh họa cho Hero & Phòng (sẽ thay bằng ảnh thật khi khách up thư mục image/)
+// Bộ ảnh không gian thực tế tại Lưu Gia Palace (lưu cục bộ tại /assets/spaces/ để load nhanh và bền vững)
 export const HERO_SLIDES = [
   {
     id: 'slide-1',
-    image:
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1920&q=85',
-    caption: 'Đại sảnh tiệc & hội nghị đèn chùm pha lê sang trọng tại trung tâm Hải Phòng',
+    image: '/assets/spaces/hall-grand-1.jpg',
+    caption: 'Đại sảnh thông tầng đèn chùm pha lê sang trọng tại 35 Nguyễn Đức Cảnh, Hải Phòng',
   },
   {
     id: 'slide-2',
-    image: '/assets/decor/decor-07.jpg',
-    caption: 'Không gian tiệc sinh nhật & thôi nôi view kính thành phố lung linh',
+    image: '/assets/spaces/vip-room-2.jpg',
+    caption: 'Không gian tiệc tầng cao cửa kính panorama ngắm hoàng hôn toàn cảnh thành phố',
   },
   {
     id: 'slide-3',
-    image:
-      'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1920&q=85',
-    caption: 'Hệ thống Phòng VIP riêng tư & ẩm thực hải sản thượng hạng',
+    image: '/assets/spaces/vip-room-1.jpg',
+    caption: 'Hệ thống Phòng VIP tường phào chỉ vàng riêng tư & ẩm thực hải sản thượng hạng',
   },
 ]
 
@@ -104,14 +102,17 @@ export const MOCK_ROOMS: RoomItem[] = [
     minCapacity: 6,
     maxCapacity: 10,
     capacityLabel: '6 – 10 người',
-    tagline: 'Không gian tiếp khách & dùng bữa gia đình riêng tư ngay Tầng 1',
+    tagline: 'Phòng VIP ốp gỗ ấm cúng & tủ rượu sang trọng ngay Tầng 1',
     description:
-      'Phòng VIP khép kín ấm cúng tại Tầng 1, thuận tiện di chuyển, bàn tròn sang trọng phù hợp cho bữa cơm thân mật gia đình hoặc tiếp đón đối tác kín đáo.',
-    amenities: ['Bàn tròn xoay VIP', 'Điều hòa riêng', 'Âm thanh nhẹ', 'Phục vụ riêng'],
+      'Phòng VIP khép kín ấm cúng tại Tầng 1 với nội thất ốp gỗ sang trọng, đèn chùm cổ điển và tủ trưng bày rượu, thuận tiện di chuyển cho bữa cơm gia đình hoặc tiếp đón đối tác kín đáo.',
+    amenities: ['Nội thất ốp gỗ VIP', 'Điều hòa riêng', 'Âm thanh nhẹ', 'Phục vụ riêng'],
     highlightPerk: 'Free Decor bàn tiệc khi tổng bill chưa thuế ≥ 6.000.000đ',
-    coverImage:
-      'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80',
-    gallery: ['/assets/decor/decor-04.jpg', '/assets/decor/decor-01.jpg'],
+    coverImage: '/assets/spaces/vip-room-3.jpg',
+    gallery: [
+      '/assets/spaces/vip-room-1.jpg',
+      '/assets/spaces/food-seafood-1.jpg',
+      '/assets/decor/decor-05.jpg',
+    ],
   },
   {
     id: 'room-v2',
@@ -123,14 +124,17 @@ export const MOCK_ROOMS: RoomItem[] = [
     minCapacity: 10,
     maxCapacity: 12,
     capacityLabel: '10 – 12 người',
-    tagline: 'Phòng VIP bàn lớn Tầng 1 cho tiệc sinh nhật & họp mặt nhóm nhỏ',
+    tagline: 'Phòng VIP phào chỉ vàng Tầng 1 cho tiệc sinh nhật & họp mặt nhóm nhỏ',
     description:
-      'Sức chứa tiêu chuẩn 10 – 12 khách trong không gian riêng tư tại Tầng 1, lý tưởng cho tiệc mừng sinh nhật ấm cúng hoặc gặp gỡ đối tác.',
-    amenities: ['Bàn tròn lớn 12 ghế', 'Cách âm riêng tư', 'Màn hình TV', 'Điều hòa riêng'],
+      'Sức chứa tiêu chuẩn 10 – 12 khách trong không gian riêng tư tường phào chỉ vàng và rèm hoàng gia tại Tầng 1, lý tưởng cho tiệc mừng sinh nhật ấm cúng hoặc gặp gỡ đối tác.',
+    amenities: ['Bàn tiệc VIP 12 ghế', 'Cách âm riêng tư', 'Đèn chùm pha lê', 'Điều hòa riêng'],
     highlightPerk: 'Free Decor khi tổng bill chưa thuế ≥ 6.000.000đ',
-    coverImage:
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-    gallery: ['/assets/decor/decor-04.jpg', '/assets/decor/decor-07.jpg'],
+    coverImage: '/assets/spaces/vip-room-1.jpg',
+    gallery: [
+      '/assets/spaces/vip-room-3.jpg',
+      '/assets/spaces/food-seafood-2.jpg',
+      '/assets/decor/decor-05.jpg',
+    ],
   },
   {
     id: 'room-v3',
@@ -144,11 +148,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     capacityLabel: '12 – 20 người',
     tagline: 'Phòng VIP đại gia đình 2–3 bàn có góc dựng Backdrop thôi nôi / sinh nhật',
     description:
-      'Không gian VIP rộng rãi nhất Tầng 1 dành cho đại gia đình 12 – 20 người. Có khoảng trống đẹp để lắp phông trang trí sinh nhật bé, thôi nôi hoặc mừng thọ.',
+      'Không gian VIP rộng rãi nhất Tầng 1 dành cho đại gia đình 12 – 20 người. Có khoảng trống đẹp để lắp phông trang trí sinh nhật bé, thôi nôi hoặc mừng thọ ngay đầu bàn tiệc.',
     amenities: ['Góc lắp Backdrop Decor', '2 – 3 bàn tiệc', 'Âm thanh riêng', 'Cách âm kín đáo'],
     highlightPerk: 'Chỉ ~2–3 bàn dễ dàng đạt bill 6tr nhận ngay Gói Decor 0 Đồng',
-    coverImage: '/assets/decor/decor-05.jpg',
-    gallery: ['/assets/decor/decor-01.jpg', '/assets/decor/decor-08.jpg', '/assets/decor/decor-11.jpg'],
+    coverImage: '/assets/spaces/vip-room-4.jpg',
+    gallery: [
+      '/assets/decor/decor-05.jpg',
+      '/assets/decor/decor-01.jpg',
+      '/assets/spaces/vip-room-1.jpg',
+    ],
   },
   {
     id: 'room-htl',
@@ -160,14 +168,17 @@ export const MOCK_ROOMS: RoomItem[] = [
     minCapacity: 51,
     maxCapacity: 300,
     capacityLabel: '> 50 khách · đến 300 khách',
-    tagline: 'Đại sảnh đèn chùm pha lê Tầng 5 cho tiệc thôi nôi lớn, hội nghị & tiệc cưới',
+    tagline: 'Đại sảnh thông tầng đèn chùm pha lê Tầng 5 cho thôi nôi lớn, hội nghị & tiệc cưới',
     description:
-      'Đại sảnh sự kiện chủ lực tại Tầng 5 với hệ thống đèn chùm pha lê sang trọng, cửa kính view thành phố Hải Phòng, sân khấu lớn, màn hình LED và âm thanh ánh sáng chuyên nghiệp.',
-    amenities: ['Sân khấu & Màn hình LED', 'Âm thanh sự kiện', 'View kính thành phố', 'Khu đón khách Gallery'],
+      'Đại sảnh sự kiện chủ lực tại Tầng 5 với kiến trúc thông tầng đèn chùm pha lê tráng lệ, cột phào mạ vàng, sân khấu lớn, màn hình LED và âm thanh ánh sáng chuyên nghiệp.',
+    amenities: ['Sân khấu & Màn hình LED', 'Âm thanh sự kiện', 'Đèn chùm pha lê thông tầng', 'Khu đón khách Gallery'],
     highlightPerk: 'Free Decor 0 Đồng (bill ≥ 6tr) + Tặng Chú hề hoạt náo (≥ 6 bàn)',
-    coverImage:
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85',
-    gallery: ['/assets/decor/decor-07.jpg', '/assets/decor/decor-09.jpg', '/assets/decor/decor-01.jpg'],
+    coverImage: '/assets/spaces/hall-grand-1.jpg',
+    gallery: [
+      '/assets/spaces/hall-stage-2.jpg',
+      '/assets/spaces/hall-chandelier-3.jpg',
+      '/assets/decor/decor-07.jpg',
+    ],
   },
   {
     id: 'room-htn',
@@ -185,7 +196,11 @@ export const MOCK_ROOMS: RoomItem[] = [
     amenities: ['Bục sân khấu & Phông tiệc', 'Âm thanh & Micro', 'Ánh sáng ấm cúng', 'Thang máy lên thẳng sảnh'],
     highlightPerk: 'Free trọn gói Backdrop Decor khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-07.jpg',
-    gallery: ['/assets/decor/decor-08.jpg', '/assets/decor/decor-01.jpg'],
+    gallery: [
+      '/assets/spaces/hall-chandelier-3.jpg',
+      '/assets/decor/decor-08.jpg',
+      '/assets/decor/decor-01.jpg',
+    ],
   },
   {
     id: 'room-v5',
@@ -197,14 +212,17 @@ export const MOCK_ROOMS: RoomItem[] = [
     minCapacity: 6,
     maxCapacity: 10,
     capacityLabel: '6 – 10 người',
-    tagline: 'Phòng VIP tầng cao yên tĩnh, view thoáng đãng cho 6 – 10 khách',
+    tagline: 'Phòng VIP tầng cao view kính panorama hoàng hôn Hải Phòng cho 6 – 10 khách',
     description:
-      'Không gian VIP Tầng 6 sang trọng, tách biệt ồn ào, mang lại trải nghiệm ẩm thực tinh tế cho gia đình nhỏ và khách quý.',
-    amenities: ['View tầng cao', 'Bàn tròn VIP', 'Điều hòa riêng', 'Phục vụ tận bàn'],
+      'Không gian VIP Tầng 6 sở hữu ô cửa kính chạm trần ngắm trọn thành phố Hải Phòng, bàn tròn xoay VIP phủ gấm vàng đỏ sang trọng cho gia đình nhỏ và khách quý.',
+    amenities: ['View kính Panorama', 'Bàn tròn xoay VIP', 'Điều hòa riêng', 'Phục vụ tận bàn'],
     highlightPerk: 'Free Decor bàn tiệc khi tổng bill chưa thuế ≥ 6.000.000đ',
-    coverImage:
-      'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=80',
-    gallery: ['/assets/decor/decor-04.jpg'],
+    coverImage: '/assets/spaces/vip-room-2.jpg',
+    gallery: [
+      '/assets/spaces/vip-room-1.jpg',
+      '/assets/spaces/food-seafood-1.jpg',
+      '/assets/decor/decor-05.jpg',
+    ],
   },
   {
     id: 'room-v6',
@@ -218,12 +236,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     capacityLabel: '6 – 10 người',
     tagline: 'Phòng VIP Tầng 6 riêng tư cho tiệc sinh nhật nhỏ & tiếp đón đối tác',
     description:
-      'Thiết kế đồng bộ chuẩn Hoàng gia tại Tầng 6 với ánh sáng vàng ấm áp, nội thất tinh tế cho nhóm 6 – 10 thực khách.',
-    amenities: ['Bàn tròn xoay', 'Cách âm tuyệt đối', 'Điều hòa riêng', 'Phục vụ chu đáo'],
+      'Thiết kế đồng bộ chuẩn Hoàng gia tại Tầng 6 với phào chỉ vàng, ánh sáng ấm áp và không gian yên tĩnh tuyệt đối cho nhóm 6 – 10 thực khách.',
+    amenities: ['Bàn tiệc VIP sang trọng', 'Cách âm tuyệt đối', 'Điều hòa riêng', 'Phục vụ chu đáo'],
     highlightPerk: 'Miễn phí mang rượu nấu, rượu ngâm vào nhà hàng',
-    coverImage:
-      'https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1200&q=80',
-    gallery: ['/assets/decor/decor-04.jpg'],
+    coverImage: '/assets/spaces/vip-room-1.jpg',
+    gallery: [
+      '/assets/spaces/vip-room-2.jpg',
+      '/assets/spaces/vip-room-3.jpg',
+      '/assets/spaces/food-seafood-2.jpg',
+    ],
   },
   {
     id: 'room-v7',
@@ -241,7 +262,11 @@ export const MOCK_ROOMS: RoomItem[] = [
     amenities: ['View kính thành phố', 'Góc lắp Backdrop Decor', '2 – 3 bàn tiệc', 'Âm thanh riêng'],
     highlightPerk: 'Tặng Gói Decor 0 Đồng khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-09.jpg',
-    gallery: ['/assets/decor/decor-07.jpg', '/assets/decor/decor-04.jpg'],
+    gallery: [
+      '/assets/spaces/vip-room-2.jpg',
+      '/assets/spaces/vip-room-4.jpg',
+      '/assets/decor/decor-07.jpg',
+    ],
   },
   {
     id: 'room-htl-2',
@@ -253,14 +278,17 @@ export const MOCK_ROOMS: RoomItem[] = [
     minCapacity: 51,
     maxCapacity: 300,
     capacityLabel: '> 50 khách · đến 300 khách',
-    tagline: 'Đại sảnh tầng cao nhất (Tầng 7) tầm nhìn panorama toàn cảnh Hải Phòng',
+    tagline: 'Đại sảnh tầng cao nhất (Tầng 7) đèn chùm pha lê & sân khấu LED lớn',
     description:
-      'Đại sảnh sự kiện trên Tầng 7 với tầm nhìn cao thoáng bậc nhất, không gian rực rỡ cho tiệc thôi nôi quy mô lớn, Gala Dinner, tổng kết cuối năm và hội nghị khách hàng.',
-    amenities: ['Tầm nhìn Panorama Tầng 7', 'Sân khấu & Màn LED lớn', 'Âm thanh ánh sáng', 'Sảnh check-in riêng'],
+      'Đại sảnh sự kiện trên Tầng 7 với bộ đèn chùm pha lê lộng lẫy, thảm đỏ sự kiện và sân khấu màn LED cỡ lớn cho tiệc thôi nôi quy mô lớn, Gala Dinner, tổng kết cuối năm và hội nghị khách hàng.',
+    amenities: ['Đèn chùm pha lê Tầng 7', 'Sân khấu & Màn LED lớn', 'Âm thanh ánh sáng', 'Sảnh check-in riêng'],
     highlightPerk: 'Free Decor 0 Đồng (bill ≥ 6tr) + Tặng Chú hề hoạt náo (≥ 6 bàn)',
-    coverImage:
-      'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=85',
-    gallery: ['/assets/decor/decor-09.jpg', '/assets/decor/decor-08.jpg'],
+    coverImage: '/assets/spaces/hall-chandelier-3.jpg',
+    gallery: [
+      '/assets/spaces/hall-stage-2.jpg',
+      '/assets/spaces/hall-grand-1.jpg',
+      '/assets/decor/decor-09.jpg',
+    ],
   },
   {
     id: 'room-htn-2',
@@ -278,7 +306,11 @@ export const MOCK_ROOMS: RoomItem[] = [
     amenities: ['View phố Tầng 7', 'Sân khấu trang trí Decor', 'Hệ thống âm thanh', 'Thang máy tốc độ cao'],
     highlightPerk: 'Free trọn gói Backdrop Decor khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-08.jpg',
-    gallery: ['/assets/decor/decor-01.jpg', '/assets/decor/decor-09.jpg'],
+    gallery: [
+      '/assets/spaces/vip-room-2.jpg',
+      '/assets/decor/decor-01.jpg',
+      '/assets/decor/decor-09.jpg',
+    ],
   },
 ]
 

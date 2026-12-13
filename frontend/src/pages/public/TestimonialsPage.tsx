@@ -4,7 +4,11 @@ import PageHeroBanner from '../../components/common/PageHeroBanner'
 import FeedbackBannerSection from '../../components/home/FeedbackBannerSection'
 import { MOCK_REVIEWS } from '../../data/mockData'
 
-const STORY_PHOTOS = ['/assets/decor/decor-01.jpg', '/assets/decor/decor-05.jpg', '/assets/decor/decor-07.jpg']
+const STORY_PHOTOS = [
+  '/assets/decor/decor-01.jpg',
+  '/assets/spaces/vip-room-4.jpg',
+  '/assets/spaces/hall-chandelier-3.jpg',
+]
 
 export default function TestimonialsPage() {
   return (
@@ -13,7 +17,7 @@ export default function TestimonialsPage() {
         eyebrow="CUSTOMER STORIES · PHẢN HỒI"
         title="Cảm nhận thực tế từ các gia đình & doanh nghiệp"
         subtitle="Niềm vui của các bé trong ngày thôi nôi và sự hài lòng của quý khách hàng là thước đo chất lượng phục vụ tại Lưu Gia Palace."
-        backgroundImage="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1920&q=80"
+        backgroundImage="/assets/spaces/hall-chandelier-3.jpg"
         breadcrumbs={[{ label: 'Khách hàng' }]}
       />
 

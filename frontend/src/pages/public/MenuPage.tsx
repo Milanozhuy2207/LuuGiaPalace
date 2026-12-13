@@ -58,9 +58,47 @@ export default function MenuPage() {
         eyebrow="CULINARY · ẨM THỰC HẢI PHÒNG"
         title="Thực đơn 27 trang Hải sản tươi sống & Đặc sản tiệc"
         subtitle="Lật xem trực tiếp các trang thực đơn thực tế tại Lưu Gia Palace và tham khảo các gói Set Menu được thiết kế tối ưu ngân sách. Miễn phí mang rượu nấu, rượu ngâm vào nhà hàng."
-        backgroundImage="/assets/menu/menu-03.jpg"
+        backgroundImage="/assets/spaces/food-seafood-1.jpg"
         breadcrumbs={[{ label: 'Thực đơn' }]}
       />
+
+      {/* Dải ảnh đặc sản hải sản thực tế từ bếp Lưu Gia */}
+      <section className="py-12 bg-white border-b border-stone-200/70">
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="relative rounded-2xl overflow-hidden h-64 sm:h-72 shadow-md group">
+            <img
+              src="/assets/spaces/food-seafood-1.jpg"
+              alt="Ghẹ biển tươi sống hấp nóng tại Lưu Gia Palace"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-palace-dark/80 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-5 right-5 text-white">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-palace-gold">
+                HẢI SẢN TƯƠI SỐNG HẢI PHÒNG
+              </p>
+              <p className="font-serif text-2xl font-medium">
+                Ghẹ biển hấp nóng &amp; Đặc sản lên bàn chuẩn vị
+              </p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden h-64 sm:h-72 shadow-md group">
+            <img
+              src="/assets/spaces/food-seafood-2.jpg"
+              alt="Tôm hùm bỏ lò phô mai đặc sản tiệc Lưu Gia Palace"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-palace-dark/80 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-5 right-5 text-white">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-palace-gold">
+                MÓN ĐẠI TIỆC THƯỢNG HẠNG
+              </p>
+              <p className="font-serif text-2xl font-medium">
+                Tôm hùm bỏ lò phô mai phục vụ trực tiếp từ bếp
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Bàn đọc Flipbook tương tác đầy đủ */}
       <MenuFlipbookSection />

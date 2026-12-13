@@ -22,8 +22,7 @@ const SERVICE_PILLARS = [
     eyebrow: 'DOANH NGHIỆP',
     title: 'Hội nghị & Gala Dinner',
     desc: 'Đại sảnh Tầng 5 & Tầng 7 sức chứa đến 300 khách, màn hình LED, âm thanh ánh sáng chuẩn.',
-    image:
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80',
+    image: '/assets/spaces/hall-stage-2.jpg',
     icon: FiStar,
   },
   {
@@ -31,8 +30,7 @@ const SERVICE_PILLARS = [
     eyebrow: 'PRIVATE DINING',
     title: 'Hệ thống 6 Phòng VIP',
     desc: 'Phòng VIP khép kín 6 – 20 khách tại Tầng 1 & Tầng 6, cách âm riêng tư, bàn tròn xoay.',
-    image:
-      'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80',
+    image: '/assets/spaces/vip-room-1.jpg',
     icon: LuCrown,
   },
   {
@@ -155,11 +153,37 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-2 gap-4 bg-palace-dark p-3.5 sm:p-5 rounded-2xl border border-palace-gold/35 shadow-2xl">
+            <Link
+              to="/thuc-don"
+              className="relative rounded-xl overflow-hidden bg-palace-green/40 aspect-[4/3.6] group"
+            >
+              <img
+                src="/assets/spaces/food-seafood-1.jpg"
+                alt="Ghẹ biển tươi sống hấp nóng tại Lưu Gia Palace"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-palace-dark/85 text-palace-gold text-[11px] font-semibold">
+                Hải sản tươi sống Hải Phòng
+              </span>
+            </Link>
+            <Link
+              to="/thuc-don"
+              className="relative rounded-xl overflow-hidden bg-palace-green/40 aspect-[4/3.6] group"
+            >
+              <img
+                src="/assets/spaces/food-seafood-2.jpg"
+                alt="Tôm hùm bỏ lò phô mai đặc sản tiệc Lưu Gia Palace"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-palace-dark/85 text-palace-gold text-[11px] font-semibold">
+                Tôm hùm bỏ lò phô mai
+              </span>
+            </Link>
             {SAMPLE_MENU_PAGES.slice(1, 3).map((page) => (
               <Link
                 key={page.pageNumber}
                 to="/thuc-don"
-                className="relative rounded-xl overflow-hidden bg-[#FAF8F4] aspect-[3/4] group"
+                className="relative rounded-xl overflow-hidden bg-[#FAF8F4] aspect-[3/3.4] group"
               >
                 <img
                   src={page.image}
@@ -167,7 +191,7 @@ export default function HomePage() {
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-palace-dark/85 text-palace-gold text-[11px] font-semibold">
-                  Trang {page.pageNumber}
+                  Thực đơn · Trang {page.pageNumber}
                 </span>
               </Link>
             ))}
