@@ -1,6 +1,7 @@
 import { FiArrowRight, FiBookOpen, FiGift, FiPhoneCall, FiStar } from 'react-icons/fi'
 import { LuCrown, LuPartyPopper } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
+import BrandIntroSection from '../../components/home/BrandIntroSection'
 import FeedbackBannerSection from '../../components/home/FeedbackBannerSection'
 import HallSystemSection from '../../components/home/HallSystemSection'
 import HeroSliderSection from '../../components/home/HeroSliderSection'
@@ -30,7 +31,8 @@ const SERVICE_PILLARS = [
     eyebrow: 'PRIVATE DINING',
     title: 'Hệ thống 6 Phòng VIP',
     desc: 'Phòng VIP khép kín 6 – 20 khách tại Tầng 1 & Tầng 6, cách âm riêng tư, bàn tròn xoay.',
-    image: '/assets/decor/decor-05.jpg',
+    image:
+      'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80',
     icon: LuCrown,
   },
   {
@@ -49,7 +51,10 @@ export default function HomePage() {
       {/* 1. Hero Slider tổng quan */}
       <HeroSliderSection />
 
-      {/* 2. Khối 4 Dịch vụ chủ lực dẫn sang các trang chuyên biệt */}
+      {/* 2. Giới thiệu thương hiệu Lưu Gia Palace */}
+      <BrandIntroSection />
+
+      {/* 3. Khối 4 Dịch vụ chủ lực dẫn sang các trang chuyên biệt */}
       <section className="py-18 lg:py-22 bg-editorial-cream border-b border-stone-200/70">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
