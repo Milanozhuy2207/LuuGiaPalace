@@ -16,11 +16,11 @@ export default function HomePage() {
       {/* 1. Hero Slider Xanh Ngọc + Thanh giữ ngày nhanh chuẩn Ảnh 4 */}
       <HeroSliderSection />
 
-      {/* 2. 4 đặc quyền, không phụ phí chuẩn Ảnh 3 */}
-      <PerksSection />
-
-      {/* 3. Giới thiệu Lưu Gia Palace — chuyên tiệc Thôi nôi & Sinh nhật bé */}
+      {/* 2. Giới thiệu Lưu Gia Palace — đưa lên đầu phần nội dung main */}
       <BrandIntroSection />
+
+      {/* 3. 4 đặc quyền, không phụ phí chuẩn Ảnh 3 */}
+      <PerksSection />
 
       {/* 4. Bảng giá thành mẫu Decor & phụ kiện minh bạch */}
       <DecorPricingSection />

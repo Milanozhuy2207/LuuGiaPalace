@@ -1,70 +1,28 @@
 import { useEffect, useState } from 'react'
 import {
   FiArrowRight,
-  FiChevronDown,
   FiChevronRight,
-  FiGift,
-  FiLayers,
   FiMenu,
   FiPhoneCall,
-  FiTag,
   FiX,
 } from 'react-icons/fi'
-import { LuCrown, LuPartyPopper } from 'react-icons/lu'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LuCrown } from 'react-icons/lu'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { BRAND_INFO } from '../../data/mockData'
 
-const EVENT_DROPDOWN_ITEMS = [
-  {
-    to: '/decor-0-dong?type=boy',
-    label: 'Sinh nhật bé trai',
-    desc: 'Bộ mẫu Decor thôi nôi & sinh nhật tông xanh, rồng nhí, khinh khí cầu',
-    icon: LuPartyPopper,
-  },
-  {
-    to: '/decor-0-dong?type=girl',
-    label: 'Sinh nhật bé gái',
-    desc: 'Bộ mẫu Decor lâu đài hồng, nơ lụa, mây pastel in tên bé miễn phí',
-    icon: FiGift,
-  },
-  {
-    to: '/su-kien/thoi-noi-sinh-nhat',
-    label: 'Tiệc Thôi nôi & Sinh nhật trọn gói',
-    desc: 'Quy trình 4 bước, tặng Decor 0đ (bill ≥ 6tr) & Chú hề (≥ 6 bàn)',
-    icon: LuCrown,
-  },
-  {
-    to: '/bang-gia',
-    label: 'Bảng giá mẫu Decor & Phụ kiện',
-    desc: 'Niêm yết giá gói Tiêu chuẩn, Nâng cao 3D & hạng mục đi kèm',
-    icon: FiTag,
-  },
-  {
-    to: '/he-thong-phong',
-    label: 'Hệ thống 10 phòng tiệc',
-    desc: '6 Phòng VIP (Tầng 1 & 6) · 4 Hội trường (Tầng 5 & 7)',
-    icon: FiLayers,
-  },
-]
-
-const MOBILE_TOP_LINKS = [
+const HEADER_NAV_ITEMS = [
   { to: '/gioi-thieu', label: 'Giới thiệu' },
-  { to: '/bang-gia', label: 'Bảng giá Decor' },
-  { to: '/decor-0-dong', label: 'Mẫu Decor 0đ' },
-  { to: '/he-thong-phong', label: 'Phòng tiệc (10 phòng)' },
-  { to: '/thuc-don', label: 'Thực đơn 27 trang' },
-  { to: '/khach-hang', label: 'Đánh giá bố mẹ' },
-  { to: '/lien-he', label: 'Đặt bàn tiệc cho bé' },
+  { to: '/uu-dai', label: 'Ưu đãi' },
+  { to: '/bang-gia', label: 'Bảng giá' },
+  { to: '/decor-0-dong', label: 'Mẫu decor' },
+  { to: '/he-thong-phong', label: 'Phòng tiệc' },
+  { to: '/thuc-don', label: 'Thực đơn' },
+  { to: '/khach-hang', label: 'Đánh giá' },
 ]
 
 export default function PublicLayout() {
-  const { pathname } = useLocation()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isMobileEventsOpen, setIsMobileEventsOpen] = useState(true)
   const [isScrolled, setIsScrolled] = useState(false)
-
-  const isEventGroupActive =
-    pathname.startsWith('/su-kien') || pathname === '/decor-0-dong' || pathname === '/he-thong-phong'
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 18)
@@ -94,7 +52,7 @@ export default function PublicLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-stone-900">
-      {/* 1. STICKY HEADER XANH NGỌC ĐẬM & VÀNG GOLD CHUẨN ẢNH 4 */}
+      {/* 1. STICKY HEADER XANH NGỌC ĐẬM & VÀNG GOLD — CHUẨN ẢNH MẪU (Giới thiệu đầu tiên) */}
       <header
         className={`sticky top-0 z-50 bg-[#062119]/96 backdrop-blur-md border-b transition-shadow duration-300 ${
           isScrolled
@@ -103,7 +61,7 @@ export default function PublicLayout() {
         }`}
       >
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 xl:px-10 h-[76px] flex items-center justify-between gap-4">
-          {/* Logo bên trái chuẩn Ảnh 4 */}
+          {/* Logo bên trái */}
           <Link to="/" className="flex flex-col items-start group shrink-0">
             <span className="font-serif text-xl sm:text-[23px] font-semibold tracking-wider text-palace-gold whitespace-nowrap leading-none">
               LƯU GIA PALACE
@@ -113,89 +71,16 @@ export default function PublicLayout() {
             </span>
           </Link>
 
-          {/* Menu giữa (Desktop xl+) */}
+          {/* Menu phẳng gọn giữa Header (Desktop xl+): Giới thiệu · Ưu đãi · Bảng giá · Mẫu decor · Phòng tiệc · Thực đơn · Đánh giá */}
           <nav className="hidden xl:flex items-center gap-6 text-[13.5px] font-medium whitespace-nowrap">
-            <NavLink to="/gioi-thieu" className={navLinkClass}>
-              Giới thiệu
-            </NavLink>
-
-            {/* Dropdown Sự kiện (Sinh nhật bé trai / bé gái / Thôi nôi / Bảng giá / Phòng) */}
-            <div className="relative group py-2">
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1 transition-colors cursor-pointer ${
-                  isEventGroupActive
-                    ? 'text-palace-gold font-semibold'
-                    : 'text-stone-200 group-hover:text-palace-gold'
-                }`}
-              >
-                <span>Sự kiện</span>
-                <FiChevronDown className="w-3.5 h-3.5 text-stone-400 group-hover:text-palace-gold group-hover:rotate-180 transition-transform duration-200" />
-              </button>
-
-              <div className="absolute left-0 top-full pt-3 w-[360px] opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
-                <div className="rounded-2xl bg-white text-stone-900 shadow-2xl border border-palace-gold/40 overflow-hidden">
-                  <div className="px-4 py-2.5 bg-editorial-cream border-b border-stone-200/80 flex items-center justify-between">
-                    <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-palace-emerald">
-                      TIỆC THÔI NÔI &amp; SINH NHẬT BÉ
-                    </span>
-                    <span className="text-[10.5px] font-medium text-amber-800">Decor 0đ</span>
-                  </div>
-
-                  <div className="p-2 space-y-1">
-                    {EVENT_DROPDOWN_ITEMS.map((item) => {
-                      const Icon = item.icon
-                      return (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-editorial-cream transition-colors group/item whitespace-normal"
-                        >
-                          <span className="w-8 h-8 rounded-lg bg-palace-emerald/10 text-palace-emerald group-hover/item:bg-palace-green group-hover/item:text-palace-gold flex items-center justify-center shrink-0 mt-0.5 transition-colors">
-                            <Icon className="w-4 h-4" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[13px] font-semibold text-stone-900 group-hover/item:text-palace-emerald transition-colors">
-                              {item.label}
-                            </p>
-                            <p className="mt-0.5 text-[11.5px] text-stone-500 leading-snug">
-                              {item.desc}
-                            </p>
-                          </div>
-                        </Link>
-                      )
-                    })}
-                  </div>
-
-                  <Link
-                    to="/lien-he"
-                    className="px-4 py-2.5 bg-palace-dark text-palace-gold hover:bg-palace-green text-xs font-medium flex items-center justify-between transition-colors"
-                  >
-                    <span>Đặt lịch xem phòng &amp; nhận báo giá 5 phút</span>
-                    <FiArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <NavLink to="/bang-gia" className={navLinkClass}>
-              Bảng giá
-            </NavLink>
-            <NavLink to="/decor-0-dong" className={navLinkClass}>
-              Mẫu decor
-            </NavLink>
-            <NavLink to="/he-thong-phong" className={navLinkClass}>
-              Phòng tiệc
-            </NavLink>
-            <NavLink to="/thuc-don" className={navLinkClass}>
-              Thực đơn
-            </NavLink>
-            <NavLink to="/khach-hang" className={navLinkClass}>
-              Đánh giá
-            </NavLink>
+            {HEADER_NAV_ITEMS.map((item) => (
+              <NavLink key={item.to} to={item.to} className={navLinkClass}>
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
 
-          {/* Hotline + CTA Gold bên phải chuẩn Ảnh 4 */}
+          {/* Hotline + CTA Gold bên phải */}
           <div className="hidden xl:flex items-center gap-4 shrink-0">
             <a
               href={`tel:${BRAND_INFO.hotlinePrimary.replace(/\s/g, '')}`}
@@ -274,50 +159,7 @@ export default function PublicLayout() {
                   <FiChevronRight className="w-4 h-4 text-stone-400" />
                 </Link>
 
-                <div className="py-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setIsMobileEventsOpen((v) => !v)}
-                    className="w-full py-1.5 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-palace-emerald cursor-pointer"
-                  >
-                    <span>Tiệc Thôi nôi &amp; Sinh nhật</span>
-                    <FiChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isMobileEventsOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isMobileEventsOpen && (
-                    <div className="mt-2 pl-3 border-l-2 border-palace-gold/50 flex flex-col gap-1">
-                      <Link
-                        to="/decor-0-dong?type=boy"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="py-2 flex items-center justify-between text-sm font-medium text-stone-800 hover:text-palace-emerald"
-                      >
-                        <span>Sinh nhật bé trai</span>
-                        <FiChevronRight className="w-4 h-4 text-stone-400" />
-                      </Link>
-                      <Link
-                        to="/decor-0-dong?type=girl"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="py-2 flex items-center justify-between text-sm font-medium text-stone-800 hover:text-palace-emerald"
-                      >
-                        <span>Sinh nhật bé gái</span>
-                        <FiChevronRight className="w-4 h-4 text-stone-400" />
-                      </Link>
-                      <Link
-                        to="/su-kien/thoi-noi-sinh-nhat"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className="py-2 flex items-center justify-between text-sm font-medium text-stone-800 hover:text-palace-emerald"
-                      >
-                        <span>Thôi nôi &amp; Sinh nhật trọn gói</span>
-                        <FiChevronRight className="w-4 h-4 text-stone-400" />
-                      </Link>
-                    </div>
-                  )}
-                </div>
-
-                {MOBILE_TOP_LINKS.map((item) => (
+                {HEADER_NAV_ITEMS.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
@@ -403,7 +245,7 @@ export default function PublicLayout() {
               </div>
             </div>
 
-            {/* Cột 2: MỤC LỤC TIỆC CHO BÉ (Chia gọn Sinh nhật bé trai & Sinh nhật bé gái) */}
+            {/* Cột 2: MỤC LỤC TIỆC CHO BÉ (Sinh nhật bé trai & Sinh nhật bé gái) */}
             <div className="space-y-3.5">
               <h3 className="text-xs font-semibold tracking-[0.2em] uppercase text-palace-emerald">
                 TIỆC SINH NHẬT &amp; THÔI NÔI
@@ -503,7 +345,7 @@ export default function PublicLayout() {
         </div>
       </footer>
 
-      {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (ZALO XANH + GỌI ĐIỆN CORAL) CHUẨN ẢNH 4 */}
+      {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (ZALO XANH + GỌI ĐIỆN CORAL) */}
       <div className="fixed bottom-20 right-4 lg:bottom-8 lg:right-6 z-40 flex flex-col items-center gap-2.5">
         <a
           href={`https://zalo.me/${BRAND_INFO.hotlinePrimary.replace(/\s/g, '')}`}
