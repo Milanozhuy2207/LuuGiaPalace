@@ -16,7 +16,15 @@ import {
 } from 'react-icons/fi'
 import { Link, useParams } from 'react-router-dom'
 import { useAppStore } from '../../context/useAppStore'
-import { BRAND_INFO, TIME_SLOTS, type RoomItem } from '../../data/mockData'
+import {
+  BRAND_INFO,
+  FLOOR_DIRECTORY,
+  TIME_SLOTS,
+  type RoomFloor,
+  type RoomItem,
+} from '../../data/mockData'
+
+const FLOOR_NUMBERS: RoomFloor[] = [1, 5, 6, 7]
 
 function isValidVietnamesePhone(phone: string): boolean {
   const cleaned = phone.replace(/[\s.-]/g, '')
@@ -48,6 +56,12 @@ function RoomDetailView({ room }: { room: RoomItem }) {
 
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
+  const [selectedDirectoryFloor, setSelectedDirectoryFloor] = useState<'all' | RoomFloor>('all')
+
+  const directoryRooms =
+    selectedDirectoryFloor === 'all'
+      ? rooms
+      : rooms.filter((r) => r.floor === selectedDirectoryFloor)
 
   // Quick inquiry form state
   const [customerName, setCustomerName] = useState('')
@@ -407,6 +421,131 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 </div>
               </Link>
             ))}
+          </div>
+
+          {/* Danh bạ 4 tầng & Chuyển nhanh giữa 10 phòng (đặt trong trang Chi tiết phòng) */}
+          <div className="mt-10 pt-8 border-t border-stone-200/80 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-palace-emerald">
+                SƠ ĐỒ 4 TẦNG &amp; CHUYỂN NHANH {rooms.length} PHÒNG
+              </p>
+              {selectedDirectoryFloor !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDirectoryFloor('all')}
+                  className="text-xs font-semibold text-palace-emerald hover:underline cursor-pointer"
+                >
+                  Xem đủ {rooms.length} phòng
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {FLOOR_DIRECTORY.map((floor, idx) => {
+                const floorNum = FLOOR_NUMBERS[idx]
+                const isSelectedFloor = selectedDirectoryFloor === floorNum
+                const floorCount = rooms.filter((r) => r.floor === floorNum).length
+                return (
+                  <button
+                    key={floor.floorLabel}
+                    type="button"
+                    onClick={() =>
+                      setSelectedDirectoryFloor(isSelectedFloor ? 'all' : floorNum)
+                    }
+                    className={`text-left rounded-xl p-4 border transition-all cursor-pointer ${
+                      isSelectedFloor
+                        ? 'bg-palace-dark text-white border-palace-gold shadow-md'
+                        : 'bg-editorial-gray/70 border-stone-200/80 hover:border-palace-emerald/60'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p
+                        className={`text-[11px] font-semibold tracking-wider uppercase ${
+                          isSelectedFloor ? 'text-palace-gold' : 'text-palace-emerald'
+                        }`}
+                      >
+                        {floor.floorLabel}
+                      </p>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ${
+                          isSelectedFloor
+                            ? 'bg-palace-gold/20 text-palace-gold'
+                            : 'bg-white text-stone-600'
+                        }`}
+                      >
+                        {floorCount} phòng
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1.5 text-xs leading-relaxed font-medium ${
+                        isSelectedFloor ? 'text-stone-200' : 'text-stone-700'
+                      }`}
+                    >
+                      {floor.roomsSummary}
+                    </p>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {directoryRooms.map((item) => {
+                const isCurrent = item.id === room.id
+                return (
+                  <Link
+                    key={item.id}
+                    to={`/rooms/${item.slug}`}
+                    className={`rounded-xl p-3.5 border transition-all flex flex-col justify-between gap-2 ${
+                      isCurrent
+                        ? 'bg-palace-dark text-white border-palace-gold shadow-sm'
+                        : 'bg-white border-stone-200/90 hover:border-palace-emerald hover:shadow-xs'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[11px] font-bold ${
+                            isCurrent
+                              ? 'bg-palace-gold text-palace-dark'
+                              : 'bg-palace-dark text-palace-gold'
+                          }`}
+                        >
+                          {item.code}
+                        </span>
+                        <span
+                          className={`text-[11px] font-medium ${
+                            isCurrent ? 'text-stone-300' : 'text-stone-500'
+                          }`}
+                        >
+                          Tầng {item.floor}
+                        </span>
+                      </div>
+                      <p
+                        className={`mt-2 font-serif text-base font-semibold ${
+                          isCurrent ? 'text-white' : 'text-stone-900'
+                        }`}
+                      >
+                        {item.name}
+                      </p>
+                      <p
+                        className={`mt-0.5 text-[11.5px] ${
+                          isCurrent ? 'text-stone-300' : 'text-stone-600'
+                        }`}
+                      >
+                        {item.capacityLabel}
+                      </p>
+                    </div>
+                    <span
+                      className={`text-[11.5px] font-semibold ${
+                        isCurrent ? 'text-palace-gold' : 'text-palace-emerald'
+                      }`}
+                    >
+                      {isCurrent ? 'Đang xem phòng này' : 'Xem chi tiết →'}
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
           </div>
         </section>
       </div>
