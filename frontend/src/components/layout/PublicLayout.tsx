@@ -212,10 +212,10 @@ export default function PublicLayout() {
           </div>
 
           {/* Mobile controls (< xl) */}
-          <div className="flex items-center gap-2.5 xl:hidden">
+          <div className="flex items-center gap-2 xl:hidden shrink-0">
             <Link
               to="/lien-he"
-              className="px-3.5 py-2 rounded-full bg-palace-gold text-palace-dark text-[11px] font-bold uppercase tracking-wide"
+              className="px-3.5 py-2 rounded-full bg-palace-gold text-palace-dark text-[11px] font-bold uppercase tracking-wide whitespace-nowrap shrink-0"
             >
               Đặt bàn
             </Link>
@@ -364,7 +364,7 @@ export default function PublicLayout() {
       </main>
 
       {/* 3. FOOTER TẬP TRUNG TIỆC SINH NHẬT BÉ TRAI / BÉ GÁI & ƯU ĐÃI */}
-      <footer className="bg-[#04140F] text-stone-300 pt-14 pb-24 lg:pb-12 border-t border-white/10">
+      <footer className="bg-[#04140F] text-stone-300 pt-14 pb-36 lg:pb-14 border-t border-white/10">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
             {/* Cột 1: KẾT NỐI */}
