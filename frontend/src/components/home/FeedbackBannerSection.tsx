@@ -33,8 +33,8 @@ export default function FeedbackBannerSection() {
       className="relative py-20 lg:py-24 bg-palace-dark text-white overflow-hidden"
     >
       <img
-        src="/assets/spaces/hall-chandelier-3.jpg"
-        alt="Khách hàng đánh giá Lưu Gia Palace"
+        src="/assets/decor/decor-07.jpg"
+        alt="Khách hàng đánh giá tiệc sinh nhật & thôi nôi tại Lưu Gia Palace"
         className="absolute inset-0 w-full h-full object-cover opacity-22"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-palace-dark/94 via-palace-dark/84 to-palace-dark/92" />

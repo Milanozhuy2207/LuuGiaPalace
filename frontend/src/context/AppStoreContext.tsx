@@ -47,8 +47,8 @@ const INITIAL_STAFF: StaffMember[] = [
 ]
 
 const STORAGE_KEYS = {
-  inquiries: 'lgp_inquiries_v1',
-  rooms: 'lgp_rooms_v2',
+  inquiries: 'lgp_inquiries_v2',
+  rooms: 'lgp_rooms_v3',
   staff: 'lgp_staff_v1',
   auth: 'lgp_auth_v1',
 }
@@ -97,7 +97,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [menuPages, setMenuPages] = useState<MenuPageItem[]>(SAMPLE_MENU_PAGES)
   const [bookingNote, setBookingNote] = useState('')
   const [bookingRoomCode, setBookingRoomCode] = useState('HTL')
-  const [bookingEventType, setBookingEventType] = useState('thoi-noi')
+  const [bookingEventType, setBookingEventType] = useState('be-trai')
   const [authUser, setAuthUser] = useState<Omit<StaffMember, 'password'> | null>(() =>
     loadFromStorage(STORAGE_KEYS.auth, null),
   )
@@ -154,10 +154,10 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const selectDecorForBooking = useCallback(
     (concept: DecorConcept) => {
       setBookingNote(
-        `Quan tâm mẫu ${concept.title} (${concept.categoryLabel}) — Phù hợp phòng ${concept.recommendedRooms}.`,
+        `Quan tâm mẫu ${concept.code} — ${concept.title} (${concept.listPrice} → ${concept.promoPriceLabel}) · Phù hợp ${concept.recommendedRooms}.`,
       )
-      setBookingEventType('thoi-noi')
-      pushToast(`Đã chọn "${concept.title}" vào form đặt lịch!`, 'info')
+      setBookingEventType(concept.categoryKey === 'girl' ? 'be-gai' : 'be-trai')
+      pushToast(`Đã chọn mẫu "${concept.title}" vào form đặt tiệc!`, 'info')
     },
     [pushToast],
   )
@@ -333,9 +333,14 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       if (target === 'decor') {
         const additions: DecorConcept[] = files.map((file, idx) => ({
           id: `decor-up-${Date.now()}-${idx}`,
+          code: `DC-NEW-${idx + 1}`,
           title: `Concept Mới — ${file.name.replace(/\.[^.]+$/, '')}`,
           categoryKey: 'birthday',
           categoryLabel: 'Mẫu mới tải lên · Free từ bill 6tr',
+          badgeText: 'Sinh nhật',
+          tier: 'standard',
+          listPrice: '3.000.000đ',
+          promoPriceLabel: '0đ (bill ≥ 6tr)',
           subtitle: 'Ảnh trang trí thực tế vừa được cập nhật từ Lưu Gia Portal',
           image: file.url,
           recommendedRooms: 'V3, V7, HTN, HTL',

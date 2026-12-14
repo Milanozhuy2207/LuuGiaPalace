@@ -6,18 +6,18 @@ import { MOCK_REVIEWS } from '../../data/mockData'
 
 const STORY_PHOTOS = [
   '/assets/decor/decor-01.jpg',
-  '/assets/spaces/vip-room-4.jpg',
-  '/assets/spaces/hall-chandelier-3.jpg',
+  '/assets/decor/decor-08.jpg',
+  '/assets/decor/decor-11.jpg',
 ]
 
 export default function TestimonialsPage() {
   return (
     <div>
       <PageHeroBanner
-        eyebrow="CUSTOMER STORIES · PHẢN HỒI"
-        title="Cảm nhận thực tế từ các gia đình & doanh nghiệp"
-        subtitle="Niềm vui của các bé trong ngày thôi nôi và sự hài lòng của quý khách hàng là thước đo chất lượng phục vụ tại Lưu Gia Palace."
-        backgroundImage="/assets/spaces/hall-chandelier-3.jpg"
+        eyebrow="CUSTOMER STORIES · PHẢN HỒI BỐ MẸ"
+        title="Cảm nhận thực tế từ các gia đình tổ chức tiệc cho bé"
+        subtitle="Niềm vui của các bé trong ngày thôi nôi, sinh nhật và sự thảnh thơi của bố mẹ là thước đo chất lượng tại Lưu Gia Palace."
+        backgroundImage="/assets/decor/decor-07.jpg"
         breadcrumbs={[{ label: 'Khách hàng' }]}
       />
 

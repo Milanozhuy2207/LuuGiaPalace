@@ -17,6 +17,7 @@ import DecorPage from './pages/public/DecorPage'
 import HallsPage from './pages/public/HallsPage'
 import HomePage from './pages/public/HomePage'
 import MenuPage from './pages/public/MenuPage'
+import PricingPage from './pages/public/PricingPage'
 import RoomDetailPage from './pages/public/RoomDetailPage'
 import TestimonialsPage from './pages/public/TestimonialsPage'
 import VipRoomsPage from './pages/public/VipRoomsPage'
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/su-kien/thoi-noi-sinh-nhat" element={<BirthdayEventsPage />} />
             <Route path="/su-kien/hoi-nghi" element={<CorporateEventsPage />} />
             <Route path="/decor-0-dong" element={<DecorPage />} />
+            <Route path="/bang-gia" element={<PricingPage />} />
             <Route path="/he-thong-phong" element={<HallsPage />} />
             <Route path="/phong-vip" element={<VipRoomsPage />} />
             <Route path="/thuc-don" element={<MenuPage />} />

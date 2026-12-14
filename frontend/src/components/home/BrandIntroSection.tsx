@@ -4,31 +4,31 @@ import { Link } from 'react-router-dom'
 import { BRAND_INFO } from '../../data/mockData'
 
 const BRAND_HIGHLIGHTS = [
-  'Quy hoạch 4 tầng riêng biệt: Tầng 1 & Tầng 6 (6 Phòng VIP), Tầng 5 & Tầng 7 (4 Hội trường)',
-  'Ẩm thực hải sản tươi sống Hải Phòng — miễn phí mang rượu nấu, rượu ngâm vào phòng tiệc',
-  'Đặc quyền tặng trọn gói Decor 0 Đồng (bill ≥ 6tr) & Chú hề hoạt náo (tiệc ≥ 6 bàn)',
+  '10 không gian tiệc riêng tư tại Tầng 1 & Tầng 5 – 7: từ Phòng VIP 1 bàn đến Đại sảnh 30 bàn',
+  'Trọn gói Decor 0đ in tên bé theo chủ đề Sinh nhật bé trai / bé gái (hóa đơn chưa thuế từ 6tr)',
+  'Tặng Chú hề hoạt náo vặn bóng (tiệc ≥ 6 bàn) & Free mang rượu nấu, rượu ngâm vào phòng',
 ]
 
 export default function BrandIntroSection() {
   return (
-    <section className="py-20 lg:py-24 bg-white border-b border-stone-200/70">
+    <section className="py-18 lg:py-22 bg-white">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-        {/* Cột trái (6 cột): Bố cục ảnh kiến trúc sang trọng kèm thẻ định vị thương hiệu */}
+        {/* Cột trái (6 cột): Ảnh tiệc Thôi nôi & Sinh nhật thực tế đồng nhất */}
         <div className="lg:col-span-6 relative">
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-palace-gold/30 aspect-[4/3.6] bg-palace-dark">
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-palace-gold/30 aspect-[4/3.5] bg-palace-dark">
             <img
-              src="/assets/spaces/hall-grand-1.jpg"
-              alt="Đại sảnh thông tầng đèn chùm pha lê tại Lưu Gia Palace Hải Phòng"
+              src="/assets/decor/decor-05.jpg"
+              alt="Không gian tổ chức tiệc thôi nôi & sinh nhật tại Lưu Gia Palace Hải Phòng"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-palace-dark/55 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-palace-dark/45 via-transparent to-transparent pointer-events-none" />
           </div>
 
-          {/* Ảnh phụ góc trên trái (Desktop sm+) tạo chiều sâu Editorial */}
+          {/* Ảnh phụ góc trên trái: Phòng VIP setup tiệc sinh nhật thực tế */}
           <div className="hidden sm:block absolute -top-5 -left-5 w-36 h-36 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-stone-100">
             <img
-              src="/assets/spaces/vip-room-3.jpg"
-              alt="Không gian Phòng VIP ốp gỗ riêng tư Lưu Gia Palace"
+              src="/assets/spaces/vip-room-4.jpg"
+              alt="Phòng VIP tiệc sinh nhật ấm cúng tại Lưu Gia Palace"
               className="w-full h-full object-cover"
             />
           </div>
@@ -57,17 +57,17 @@ export default function BrandIntroSection() {
             [ GIỚI THIỆU · LƯU GIA PALACE ]
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-[44px] leading-[1.14] font-medium text-stone-900">
-            Điểm hẹn ẩm thực &amp; tổ chức sự kiện đẳng cấp tại Hải Phòng
+          <h2 className="font-serif text-3xl sm:text-[42px] leading-[1.14] font-medium text-palace-green">
+            Không gian tổ chức tiệc Thôi nôi &amp; Sinh nhật bé được yêu thích tại Hải Phòng
           </h2>
 
           <div className="w-16 h-[2px] bg-palace-emerald" />
 
           <p className="text-[15px] leading-relaxed text-stone-600">
-            <strong>Lưu Gia Palace</strong> mang đến chuẩn mực mới cho những buổi tiệc gia đình ấm
-            cúng, thôi nôi – sinh nhật đáng nhớ và hội nghị doanh nghiệp trang trọng ngay tại trung
-            tâm phố Nguyễn Đức Cảnh. Mỗi không gian đều được chăm chút từ ánh đèn chùm pha lê, độ
-            riêng tư cách âm đến từng món hải sản lên bàn nóng hổi.
+            <strong>Lưu Gia Palace</strong> đồng hành cùng hàng trăm gia đình Hải Phòng lưu giữ dấu
+            mốc đầy tháng, thôi nôi và sinh nhật đáng nhớ cho các bé. Từ bữa tiệc ấm cúng 1 bàn tại
+            Phòng VIP Tầng 1 đến đại tiệc 30 bàn trên sảnh đèn chùm Tầng 5 – 7, đội ngũ của chúng
+            tôi chuẩn bị trọn gói từ A–Z để bố mẹ thật sự thảnh thơi đón khách.
           </p>
 
           <ul className="space-y-2.5 text-sm text-stone-700">

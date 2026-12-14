@@ -21,12 +21,34 @@ export interface RoomItem {
 
 export interface DecorConcept {
   id: string
+  code: string
   title: string
   categoryKey: 'girl' | 'boy' | 'birthday'
   categoryLabel: string
+  badgeText: 'Bé gái' | 'Bé trai' | 'Sinh nhật'
+  tier: 'standard' | 'premium'
+  listPrice: string
+  promoPriceLabel: string
   subtitle: string
   image: string
   recommendedRooms: string
+}
+
+export interface DecorPricingTier {
+  id: string
+  name: string
+  badge: string
+  originalPrice: string
+  promoPrice: string
+  condition: string
+  featured?: boolean
+  features: string[]
+}
+
+export interface DecorAddonPrice {
+  name: string
+  price: string
+  note: string
 }
 
 export interface CustomerReview {
@@ -55,42 +77,47 @@ export interface MockInquiry {
 
 export const BRAND_INFO = {
   name: 'Lưu Gia Palace',
-  subtitle: 'Nhà Hàng & Trung Tâm Sự Kiện Cao Cấp',
-  slogan: 'Trọn vẹn khoảnh khắc đáng nhớ bên người thân yêu',
+  subtitle: 'Tiệc Thôi Nôi · Sinh Nhật Bé Trọn Gói',
+  slogan: 'Bố mẹ chỉ cần đến dự — trọn vẹn khoảnh khắc đáng nhớ cho bé yêu',
   hotlinePrimary: '038 983 9719',
   hotlineSecondary: '079 628 8729',
-  openHours: '09h00 – 22h30 (Phục vụ tất cả các ngày trong tuần)',
+  openHours: '09h00 – 22h30 (Tất cả các ngày trong tuần)',
   address: 'Số 35 Nguyễn Đức Cảnh, Lê Chân, Hải Phòng (Tầng 1 & Tầng 5 – 7)',
   facebookUrl: 'https://www.facebook.com/LuuGiaPalace',
   mapUrl: 'https://maps.app.goo.gl/gejUsbnW3GonP7TSA',
   totalMenuPages: 27,
   promos: {
-    freeDecorRule: 'Tặng trọn gói Decor 0 Đồng cho hóa đơn chưa thuế từ 6.000.000đ',
-    clownRule: 'Tặng Chú hề hoạt náo vui nhộn cho tiệc đặt từ ≥ 6 bàn khách',
-    corkageRule: 'Miễn phí phí mang rượu nấu, rượu ngâm vào nhà hàng',
+    freeDecorRule: 'Trọn gói Decor 0đ in tên bé cho hóa đơn chưa thuế từ 6.000.000đ',
+    clownRule: 'Tặng Chú hề hoạt náo vặn bóng, dẫn nghi thức bốc đồ thôi nôi cho tiệc từ ≥ 6 bàn',
+    corkageRule: 'Free mang rượu nấu, rượu ngâm vào phòng tiệc — không tính phí mở chai',
   },
 }
 
-// Bộ ảnh không gian thực tế tại Lưu Gia Palace (lưu cục bộ tại /assets/spaces/ để load nhanh và bền vững)
+// Bộ ảnh Hero đồng nhất 100% về tiệc Thôi nôi & Sinh nhật bé tại Lưu Gia Palace
 export const HERO_SLIDES = [
   {
     id: 'slide-1',
-    image: '/assets/spaces/hall-grand-1.jpg',
-    caption: 'Đại sảnh thông tầng đèn chùm pha lê sang trọng tại 35 Nguyễn Đức Cảnh, Hải Phòng',
+    image: '/assets/decor/decor-01.jpg',
+    caption: 'Không gian tiệc thôi nôi bé gái concept Lâu Đài Hồng in tên bé miễn phí tại Lưu Gia Palace',
   },
   {
     id: 'slide-2',
-    image: '/assets/spaces/vip-room-2.jpg',
-    caption: 'Không gian tiệc tầng cao cửa kính panorama ngắm hoàng hôn toàn cảnh thành phố',
+    image: '/assets/decor/decor-07.jpg',
+    caption: 'Tiệc sinh nhật & thôi nôi dưới ánh đèn chùm pha lê và cửa kính view thành phố Hải Phòng',
   },
   {
     id: 'slide-3',
-    image: '/assets/spaces/vip-room-1.jpg',
-    caption: 'Hệ thống Phòng VIP tường phào chỉ vàng riêng tư & ẩm thực hải sản thượng hạng',
+    image: '/assets/decor/decor-05.jpg',
+    caption: 'Phòng tiệc tường xanh phào vàng sang trọng, trọn gói Decor 0đ cho bé trai & bé gái',
+  },
+  {
+    id: 'slide-4',
+    image: '/assets/spaces/vip-room-4.jpg',
+    caption: 'Phòng VIP riêng tư ấm cúng setup sẵn phông bóng sinh nhật cho đại gia đình',
   },
 ]
 
-// Đầy đủ 10 không gian thực tế tại Tầng 1 và Tầng 5 – 7 (không có Tầng 4)
+// Đầy đủ 10 không gian tiệc Sinh nhật & Thôi nôi tại Tầng 1 và Tầng 5 – 7 (ảnh đồng nhất tiệc sinh nhật/thôi nôi)
 export const MOCK_ROOMS: RoomItem[] = [
   {
     id: 'room-v1',
@@ -101,18 +128,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'vip',
     minCapacity: 6,
     maxCapacity: 10,
-    capacityLabel: '6 – 10 người',
-    tagline: 'Phòng VIP ốp gỗ ấm cúng & tủ rượu sang trọng ngay Tầng 1',
+    capacityLabel: '6 – 10 người (1 bàn)',
+    tagline: 'Phòng VIP riêng tư Tầng 1 cho tiệc sinh nhật gia đình nhỏ ấm cúng',
     description:
-      'Phòng VIP khép kín ấm cúng tại Tầng 1 với nội thất ốp gỗ sang trọng, đèn chùm cổ điển và tủ trưng bày rượu, thuận tiện di chuyển cho bữa cơm gia đình hoặc tiếp đón đối tác kín đáo.',
-    amenities: ['Nội thất ốp gỗ VIP', 'Điều hòa riêng', 'Âm thanh nhẹ', 'Phục vụ riêng'],
-    highlightPerk: 'Free Decor bàn tiệc khi tổng bill chưa thuế ≥ 6.000.000đ',
-    coverImage: '/assets/spaces/vip-room-3.jpg',
-    gallery: [
-      '/assets/spaces/vip-room-1.jpg',
-      '/assets/spaces/food-seafood-1.jpg',
-      '/assets/decor/decor-05.jpg',
-    ],
+      'Phòng VIP khép kín ấm cúng ngay Tầng 1, thuận tiện di chuyển cho ông bà và bé nhỏ, phù hợp tiệc sinh nhật thân mật 1 bàn gia đình có góc dựng backdrop nhỏ xinh.',
+    amenities: ['Phòng riêng khép kín', 'Điều hòa mát sâu', 'Hỗ trợ bóng & nến sinh nhật', 'Phục vụ riêng'],
+    highlightPerk: 'Trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
+    coverImage: '/assets/decor/decor-02.jpg',
+    gallery: ['/assets/spaces/vip-room-4.jpg', '/assets/decor/decor-05.jpg', '/assets/decor/decor-11.jpg'],
   },
   {
     id: 'room-v2',
@@ -123,18 +146,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'vip',
     minCapacity: 10,
     maxCapacity: 12,
-    capacityLabel: '10 – 12 người',
-    tagline: 'Phòng VIP phào chỉ vàng Tầng 1 cho tiệc sinh nhật & họp mặt nhóm nhỏ',
+    capacityLabel: '10 – 12 người (1 bàn lớn)',
+    tagline: 'Phòng VIP bàn lớn Tầng 1 cho tiệc đầy tháng & sinh nhật bé ấm cúng',
     description:
-      'Sức chứa tiêu chuẩn 10 – 12 khách trong không gian riêng tư tường phào chỉ vàng và rèm hoàng gia tại Tầng 1, lý tưởng cho tiệc mừng sinh nhật ấm cúng hoặc gặp gỡ đối tác.',
-    amenities: ['Bàn tiệc VIP 12 ghế', 'Cách âm riêng tư', 'Đèn chùm pha lê', 'Điều hòa riêng'],
-    highlightPerk: 'Free Decor khi tổng bill chưa thuế ≥ 6.000.000đ',
-    coverImage: '/assets/spaces/vip-room-1.jpg',
-    gallery: [
-      '/assets/spaces/vip-room-3.jpg',
-      '/assets/spaces/food-seafood-2.jpg',
-      '/assets/decor/decor-05.jpg',
-    ],
+      'Sức chứa tiêu chuẩn 10 – 12 khách trong không gian riêng tư tường phào vàng tại Tầng 1, lý tưởng cho tiệc mừng đầy tháng, thôi nôi nhỏ hoặc sinh nhật bé cùng gia đình nội ngoại.',
+    amenities: ['Bàn tiệc VIP 12 ghế', 'Cách âm riêng tư', 'Góc chụp ảnh Decor', 'Điều hòa riêng'],
+    highlightPerk: 'Trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
+    coverImage: '/assets/decor/decor-03.jpg',
+    gallery: ['/assets/spaces/vip-room-4.jpg', '/assets/decor/decor-01.jpg', '/assets/decor/decor-06.jpg'],
   },
   {
     id: 'room-v3',
@@ -145,18 +164,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'vip',
     minCapacity: 12,
     maxCapacity: 20,
-    capacityLabel: '12 – 20 người',
-    tagline: 'Phòng VIP đại gia đình 2–3 bàn có góc dựng Backdrop thôi nôi / sinh nhật',
+    capacityLabel: '12 – 20 người (2 – 3 bàn)',
+    tagline: 'Phòng VIP đại gia đình 2–3 bàn có góc dựng Backdrop thôi nôi / sinh nhật cực đẹp',
     description:
-      'Không gian VIP rộng rãi nhất Tầng 1 dành cho đại gia đình 12 – 20 người. Có khoảng trống đẹp để lắp phông trang trí sinh nhật bé, thôi nôi hoặc mừng thọ ngay đầu bàn tiệc.',
-    amenities: ['Góc lắp Backdrop Decor', '2 – 3 bàn tiệc', 'Âm thanh riêng', 'Cách âm kín đáo'],
-    highlightPerk: 'Chỉ ~2–3 bàn dễ dàng đạt bill 6tr nhận ngay Gói Decor 0 Đồng',
+      'Không gian VIP rộng rãi nhất Tầng 1 dành cho đại gia đình 12 – 20 người. Có khoảng trống chuẩn đẹp ngay đầu bàn để lắp phông trang trí sinh nhật bé trai / bé gái full bóng & bàn Gallery.',
+    amenities: ['Góc lắp Backdrop lớn', '2 – 3 bàn tiệc', 'Âm thanh riêng', 'Cách âm kín đáo'],
+    highlightPerk: 'Chỉ 2–3 bàn đạt bill 6tr nhận ngay trọn gói Decor 0đ',
     coverImage: '/assets/spaces/vip-room-4.jpg',
-    gallery: [
-      '/assets/decor/decor-05.jpg',
-      '/assets/decor/decor-01.jpg',
-      '/assets/spaces/vip-room-1.jpg',
-    ],
+    gallery: ['/assets/decor/decor-05.jpg', '/assets/decor/decor-01.jpg', '/assets/decor/decor-10.jpg'],
   },
   {
     id: 'room-htl',
@@ -167,18 +182,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 51,
     maxCapacity: 300,
-    capacityLabel: '> 50 khách · đến 300 khách',
-    tagline: 'Đại sảnh thông tầng đèn chùm pha lê Tầng 5 cho thôi nôi lớn, hội nghị & tiệc cưới',
+    capacityLabel: '6 – 30 bàn (60 – 300 khách)',
+    tagline: 'Đại sảnh đèn chùm pha lê Tầng 5 cho tiệc thôi nôi quy mô lớn & sinh nhật hoành tráng',
     description:
-      'Đại sảnh sự kiện chủ lực tại Tầng 5 với kiến trúc thông tầng đèn chùm pha lê tráng lệ, cột phào mạ vàng, sân khấu lớn, màn hình LED và âm thanh ánh sáng chuyên nghiệp.',
-    amenities: ['Sân khấu & Màn hình LED', 'Âm thanh sự kiện', 'Đèn chùm pha lê thông tầng', 'Khu đón khách Gallery'],
-    highlightPerk: 'Free Decor 0 Đồng (bill ≥ 6tr) + Tặng Chú hề hoạt náo (≥ 6 bàn)',
-    coverImage: '/assets/spaces/hall-grand-1.jpg',
-    gallery: [
-      '/assets/spaces/hall-stage-2.jpg',
-      '/assets/spaces/hall-chandelier-3.jpg',
-      '/assets/decor/decor-07.jpg',
-    ],
+      'Đại sảnh chủ lực tại Tầng 5 với hệ thống đèn chùm pha lê lộng lẫy, cửa kính thành phố, sân khấu lớn in tên bé, màn hình LED chiếu video hành trình khôn lớn của bé và khu vui chơi cho chú hề hoạt náo.',
+    amenities: ['Sân khấu & Màn LED chiếu ảnh bé', 'Không gian Chú hề hoạt náo', 'View kính thành phố', 'Khu bàn Gallery đón khách'],
+    highlightPerk: 'Decor 0đ (bill ≥ 6tr) + Tặng Chú hề hoạt náo (từ ≥ 6 bàn)',
+    coverImage: '/assets/decor/decor-01.jpg',
+    gallery: ['/assets/decor/decor-07.jpg', '/assets/decor/decor-08.jpg', '/assets/decor/decor-09.jpg'],
   },
   {
     id: 'room-htn',
@@ -189,18 +200,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 20,
     maxCapacity: 50,
-    capacityLabel: '≤ 50 khách · 3 – 5 bàn',
-    tagline: 'Sảnh tiệc vừa vặn 30 – 50 khách ấm cúng, không lo loãng không gian',
+    capacityLabel: '3 – 5 bàn (30 – 50 khách)',
+    tagline: 'Sảnh tiệc vừa vặn 3 – 5 bàn cho tiệc thôi nôi & sinh nhật bé ấm cúng',
     description:
-      'Tọa lạc tại Tầng 5, Hội trường nhỏ HTN được thiết kế tối ưu cho các buổi tiệc sinh nhật, thôi nôi 3 – 5 bàn, họp lớp hoặc liên hoan phòng ban cần sân khấu riêng.',
-    amenities: ['Bục sân khấu & Phông tiệc', 'Âm thanh & Micro', 'Ánh sáng ấm cúng', 'Thang máy lên thẳng sảnh'],
-    highlightPerk: 'Free trọn gói Backdrop Decor khi tổng bill chưa thuế ≥ 6.000.000đ',
+      'Tọa lạc tại Tầng 5, Hội trường nhỏ HTN được bố mẹ chọn nhiều nhất cho tiệc thôi nôi, sinh nhật 3 – 5 bàn với góc đèn chùm pha lê và cửa kính thoáng đẹp, chụp ảnh gia đình cực sáng.',
+    amenities: ['Bục sân khấu & Phông Decor lớn', 'Âm thanh & Micro tổ chức nghi thức', 'View kính sáng đẹp', 'Thang máy lên thẳng sảnh'],
+    highlightPerk: 'Free trọn gói Backdrop Decor 0đ (bill chưa thuế ≥ 6.000.000đ)',
     coverImage: '/assets/decor/decor-07.jpg',
-    gallery: [
-      '/assets/spaces/hall-chandelier-3.jpg',
-      '/assets/decor/decor-08.jpg',
-      '/assets/decor/decor-01.jpg',
-    ],
+    gallery: ['/assets/decor/decor-08.jpg', '/assets/decor/decor-11.jpg', '/assets/decor/decor-01.jpg'],
   },
   {
     id: 'room-v5',
@@ -211,18 +218,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'vip',
     minCapacity: 6,
     maxCapacity: 10,
-    capacityLabel: '6 – 10 người',
-    tagline: 'Phòng VIP tầng cao view kính panorama hoàng hôn Hải Phòng cho 6 – 10 khách',
+    capacityLabel: '6 – 10 người (1 bàn)',
+    tagline: 'Phòng VIP tầng cao tường xanh phào vàng cực ăn ảnh cho tiệc bé',
     description:
-      'Không gian VIP Tầng 6 sở hữu ô cửa kính chạm trần ngắm trọn thành phố Hải Phòng, bàn tròn xoay VIP phủ gấm vàng đỏ sang trọng cho gia đình nhỏ và khách quý.',
-    amenities: ['View kính Panorama', 'Bàn tròn xoay VIP', 'Điều hòa riêng', 'Phục vụ tận bàn'],
-    highlightPerk: 'Free Decor bàn tiệc khi tổng bill chưa thuế ≥ 6.000.000đ',
-    coverImage: '/assets/spaces/vip-room-2.jpg',
-    gallery: [
-      '/assets/spaces/vip-room-1.jpg',
-      '/assets/spaces/food-seafood-1.jpg',
-      '/assets/decor/decor-05.jpg',
-    ],
+      'Không gian VIP Tầng 6 tách biệt yên tĩnh với tường xanh cổ vịt phào chỉ vàng sang trọng, cực tôn tông màu bóng pastel xanh – hồng – kem khi chụp ảnh sinh nhật bé.',
+    amenities: ['Tường xanh phào vàng sang trọng', 'Bàn tiệc VIP riêng tư', 'Điều hòa riêng', 'Free mang rượu vào phòng'],
+    highlightPerk: 'Trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
+    coverImage: '/assets/decor/decor-05.jpg',
+    gallery: ['/assets/decor/decor-06.jpg', '/assets/decor/decor-10.jpg', '/assets/spaces/vip-room-4.jpg'],
   },
   {
     id: 'room-v6',
@@ -233,18 +236,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'vip',
     minCapacity: 6,
     maxCapacity: 10,
-    capacityLabel: '6 – 10 người',
-    tagline: 'Phòng VIP Tầng 6 riêng tư cho tiệc sinh nhật nhỏ & tiếp đón đối tác',
+    capacityLabel: '6 – 10 người (1 bàn)',
+    tagline: 'Phòng VIP Tầng 6 riêng tư cho tiệc thôi nôi & sinh nhật gia đình nhỏ',
     description:
-      'Thiết kế đồng bộ chuẩn Hoàng gia tại Tầng 6 với phào chỉ vàng, ánh sáng ấm áp và không gian yên tĩnh tuyệt đối cho nhóm 6 – 10 thực khách.',
-    amenities: ['Bàn tiệc VIP sang trọng', 'Cách âm tuyệt đối', 'Điều hòa riêng', 'Phục vụ chu đáo'],
-    highlightPerk: 'Miễn phí mang rượu nấu, rượu ngâm vào nhà hàng',
-    coverImage: '/assets/spaces/vip-room-1.jpg',
-    gallery: [
-      '/assets/spaces/vip-room-2.jpg',
-      '/assets/spaces/vip-room-3.jpg',
-      '/assets/spaces/food-seafood-2.jpg',
-    ],
+      'Thiết kế đồng bộ chuẩn Hoàng gia tại Tầng 6 với ánh sáng vàng ấm áp, đủ không gian đặt bàn bánh kem, hoa tươi và khung chibi xinh xắn cho bé.',
+    amenities: ['Không gian ấm áp cho bé', 'Cách âm tuyệt đối', 'Điều hòa riêng', 'Free mang rượu vào phòng'],
+    highlightPerk: 'Free mang rượu nấu, rượu ngâm · Decor 0đ từ bill 6tr',
+    coverImage: '/assets/decor/decor-11.jpg',
+    gallery: ['/assets/decor/decor-05.jpg', '/assets/decor/decor-02.jpg', '/assets/decor/decor-03.jpg'],
   },
   {
     id: 'room-v7',
@@ -255,18 +254,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'vip',
     minCapacity: 12,
     maxCapacity: 20,
-    capacityLabel: '12 – 20 người',
-    tagline: 'Phòng VIP lớn Tầng 6 view thành phố đẹp cho tiệc gia đình 2–3 bàn',
+    capacityLabel: '12 – 20 người (2 – 3 bàn)',
+    tagline: 'Phòng VIP lớn Tầng 6 view phố đêm lung linh cho tiệc thôi nôi 2–3 bàn',
     description:
-      'Phòng VIP quy mô 12 – 20 khách trên Tầng 6, sở hữu góc cửa kính ngắm trọn phố phường Hải Phòng về đêm và khu vực trang trí Backdrop sinh nhật riêng.',
-    amenities: ['View kính thành phố', 'Góc lắp Backdrop Decor', '2 – 3 bàn tiệc', 'Âm thanh riêng'],
-    highlightPerk: 'Tặng Gói Decor 0 Đồng khi tổng bill chưa thuế ≥ 6.000.000đ',
+      'Phòng VIP quy mô 12 – 20 khách trên Tầng 6, sở hữu góc cửa kính ngắm trọn thành phố Hải Phòng về đêm và khu vực dựng Backdrop sinh nhật, bàn Gallery riêng cho bé.',
+    amenities: ['View kính thành phố về đêm', 'Góc lắp Backdrop Decor rộng', '2 – 3 bàn tiệc', 'Âm thanh riêng'],
+    highlightPerk: 'Tặng trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-09.jpg',
-    gallery: [
-      '/assets/spaces/vip-room-2.jpg',
-      '/assets/spaces/vip-room-4.jpg',
-      '/assets/decor/decor-07.jpg',
-    ],
+    gallery: ['/assets/decor/decor-07.jpg', '/assets/decor/decor-10.jpg', '/assets/spaces/vip-room-4.jpg'],
   },
   {
     id: 'room-htl-2',
@@ -277,18 +272,14 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 51,
     maxCapacity: 300,
-    capacityLabel: '> 50 khách · đến 300 khách',
-    tagline: 'Đại sảnh tầng cao nhất (Tầng 7) đèn chùm pha lê & sân khấu LED lớn',
+    capacityLabel: '6 – 30 bàn (60 – 300 khách)',
+    tagline: 'Đại sảnh Tầng 7 tầm nhìn cao thoáng cho tiệc thôi nôi & sinh nhật quy mô lớn',
     description:
-      'Đại sảnh sự kiện trên Tầng 7 với bộ đèn chùm pha lê lộng lẫy, thảm đỏ sự kiện và sân khấu màn LED cỡ lớn cho tiệc thôi nôi quy mô lớn, Gala Dinner, tổng kết cuối năm và hội nghị khách hàng.',
-    amenities: ['Đèn chùm pha lê Tầng 7', 'Sân khấu & Màn LED lớn', 'Âm thanh ánh sáng', 'Sảnh check-in riêng'],
-    highlightPerk: 'Free Decor 0 Đồng (bill ≥ 6tr) + Tặng Chú hề hoạt náo (≥ 6 bàn)',
-    coverImage: '/assets/spaces/hall-chandelier-3.jpg',
-    gallery: [
-      '/assets/spaces/hall-stage-2.jpg',
-      '/assets/spaces/hall-grand-1.jpg',
-      '/assets/decor/decor-09.jpg',
-    ],
+      'Đại sảnh sự kiện trên tầng cao nhất (Tầng 7) với không gian rộng thoáng, sân khấu màn LED lớn chiếu clip sinh nhật bé và khu vực rộng rãi cho chú hề hoạt náo, bốc đồ thôi nôi.',
+    amenities: ['Sảnh tầng cao thoáng rộng', 'Sân khấu & Màn LED lớn', 'Khu hoạt náo cho các bé', 'Sảnh check-in chụp hình'],
+    highlightPerk: 'Decor 0đ (bill ≥ 6tr) + Tặng Chú hề hoạt náo (từ ≥ 6 bàn)',
+    coverImage: '/assets/decor/decor-06.jpg',
+    gallery: ['/assets/decor/decor-08.jpg', '/assets/decor/decor-09.jpg', '/assets/decor/decor-01.jpg'],
   },
   {
     id: 'room-htn-2',
@@ -299,139 +290,255 @@ export const MOCK_ROOMS: RoomItem[] = [
     category: 'hall',
     minCapacity: 20,
     maxCapacity: 50,
-    capacityLabel: '≤ 50 khách · 3 – 5 bàn',
-    tagline: 'Hội trường 30 – 50 khách Tầng 7 có view phố đêm ấn tượng',
+    capacityLabel: '3 – 5 bàn (30 – 50 khách)',
+    tagline: 'Hội trường 3 – 5 bàn Tầng 7 ấm cúng riêng tư cho tiệc thôi nôi bé trai & bé gái',
     description:
-      'Không gian tiệc vừa phải trên Tầng 7 dành cho tiệc sinh nhật bé, thôi nôi gia đình 3 – 5 bàn hoặc tiệc liên hoan công ty muốn sự riêng tư trọn tầng cao.',
-    amenities: ['View phố Tầng 7', 'Sân khấu trang trí Decor', 'Hệ thống âm thanh', 'Thang máy tốc độ cao'],
-    highlightPerk: 'Free trọn gói Backdrop Decor khi tổng bill chưa thuế ≥ 6.000.000đ',
+      'Không gian tiệc vừa vặn 3 – 5 bàn trên Tầng 7 dành riêng cho tiệc thôi nôi, sinh nhật gia đình cần không gian riêng tư, sân khấu dựng mẫu Decor cỡ lớn và âm thanh chuẩn.',
+    amenities: ['Riêng tư trọn khu Tầng 7', 'Sân khấu trang trí Decor', 'Âm thanh & Micro', 'Thang máy tốc độ cao'],
+    highlightPerk: 'Free trọn gói Backdrop Decor 0đ (bill chưa thuế ≥ 6.000.000đ)',
     coverImage: '/assets/decor/decor-08.jpg',
-    gallery: [
-      '/assets/spaces/vip-room-2.jpg',
-      '/assets/decor/decor-01.jpg',
-      '/assets/decor/decor-09.jpg',
-    ],
+    gallery: ['/assets/decor/decor-01.jpg', '/assets/decor/decor-09.jpg', '/assets/decor/decor-10.jpg'],
   },
 ]
 
 export const FLOOR_DIRECTORY = [
   {
     floorLabel: 'TẦNG 1 · KHU PHÒNG VIP 1',
-    roomsSummary: 'VIP V1 (6–10 ng) · V2 (10–12 ng) · V3 (12–20 ng)',
+    roomsSummary: 'VIP V1 (1 bàn) · V2 (1 bàn lớn) · V3 (2–3 bàn có góc Backdrop)',
   },
   {
     floorLabel: 'TẦNG 5 · KHU HỘI TRƯỜNG 1',
-    roomsSummary: 'Hội trường lớn HTL (>50 khách) · Hội trường nhỏ HTN (≤50 khách)',
+    roomsSummary: 'Hội trường lớn HTL (6–30 bàn) · Hội trường nhỏ HTN (3–5 bàn)',
   },
   {
     floorLabel: 'TẦNG 6 · KHU PHÒNG VIP 2',
-    roomsSummary: 'VIP V5 (6–10 ng) · V6 (6–10 ng) · V7 (12–20 ng)',
+    roomsSummary: 'VIP V5 (1 bàn) · V6 (1 bàn) · V7 (2–3 bàn view phố đêm)',
   },
   {
     floorLabel: 'TẦNG 7 · KHU HỘI TRƯỜNG 2',
-    roomsSummary: 'Hội trường lớn HTL 2 (>50 khách) · Hội trường nhỏ HTN 2 (≤50 khách)',
+    roomsSummary: 'Hội trường lớn HTL 2 (6–30 bàn) · Hội trường nhỏ HTN 2 (3–5 bàn)',
   },
 ]
 
+// 10 mẫu Decor Thôi nôi & Sinh nhật thực tế (có đầy đủ mã mẫu, giá niêm yết & điều kiện 0đ)
 export const REAL_DECOR_GALLERY: DecorConcept[] = [
   {
     id: 'decor-1',
-    title: 'Concept Lâu Đài Hồng — Thôi Nôi Bé Linh Đan',
+    code: 'DC-01',
+    title: 'Lâu Đài Hồng Công Chúa — Bé Linh Đan',
     categoryKey: 'girl',
     categoryLabel: 'Thôi nôi bé gái · Free từ bill 6tr',
+    badgeText: 'Bé gái',
+    tier: 'standard',
+    listPrice: '3.000.000đ',
+    promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông tròn lâu đài công chúa, bóng hồng phấn, chibi bé & trụ bánh Gallery',
     image: '/assets/decor/decor-01.jpg',
     recommendedRooms: 'V3, V7, HTN, HTL',
   },
   {
     id: 'decor-2',
-    title: 'Concept Rồng Nhí Xanh Vàng — Bé Đăng Khoa',
+    code: 'DC-02',
+    title: 'Mây Pastel Xanh Hồng — Bé Minh Anh',
+    categoryKey: 'girl',
+    categoryLabel: 'Sinh nhật bé gái · Free từ bill 6tr',
+    badgeText: 'Bé gái',
+    tier: 'standard',
+    listPrice: '3.000.000đ',
+    promoPriceLabel: '0đ (bill ≥ 6tr)',
+    subtitle: 'Khung vòm phối mây pastel xanh – hồng đào dịu nhẹ kèm chibi bé gái dễ thương',
+    image: '/assets/decor/decor-02.jpg',
+    recommendedRooms: 'V3, HTN, HTN 2',
+  },
+  {
+    id: 'decor-3',
+    code: 'DC-03',
+    title: 'Nâu Bơ Cánh Bướm Hàn Quốc — Bé Mộc Nhiên',
+    categoryKey: 'girl',
+    categoryLabel: 'Thôi nôi bé gái · Tông Hàn Quốc',
+    badgeText: 'Bé gái',
+    tier: 'standard',
+    listPrice: '3.200.000đ',
+    promoPriceLabel: '0đ (bill ≥ 6tr)',
+    subtitle: 'Bảng màu be – nâu caramel hiện đại với cánh bướm nổi và trụ ảnh gia đình',
+    image: '/assets/decor/decor-03.jpg',
+    recommendedRooms: 'V3, V7, HTN, HTL',
+  },
+  {
+    id: 'decor-4',
+    code: 'DC-04',
+    title: 'Hoa Hồng Kem Nơ Lụa — Bé Minh An',
+    categoryKey: 'girl',
+    categoryLabel: 'Thôi nôi bé gái · Free từ bill 6tr',
+    badgeText: 'Bé gái',
+    tier: 'premium',
+    listPrice: '4.200.000đ',
+    promoPriceLabel: '0đ (≥ 5 bàn) · Nâng cấp +1tr',
+    subtitle: 'Vòm 3 lớp tông kem bơ – hồng phấn tinh tế kèm 3 trụ Gallery và chibi bé',
+    image: '/assets/decor/decor-11.jpg',
+    recommendedRooms: 'V3, V7, HTN, HTL',
+  },
+  {
+    id: 'decor-5',
+    code: 'DC-05',
+    title: 'Rồng Nhí Xanh Vàng — Bé Đăng Khoa',
     categoryKey: 'boy',
     categoryLabel: 'Thôi nôi bé trai · Free từ bill 6tr',
+    badgeText: 'Bé trai',
+    tier: 'standard',
+    listPrice: '3.000.000đ',
+    promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông tròn kết bóng xanh baby – vàng pastel tươi sáng kèm mô hình rồng con',
     image: '/assets/decor/decor-08.jpg',
     recommendedRooms: 'HTN, HTN 2, HTL, HTL 2',
   },
   {
-    id: 'decor-3',
-    title: 'Concept Nơ Lụa Hồng & View Phố — Bé Huyền Anh',
+    id: 'decor-6',
+    code: 'DC-06',
+    title: 'Vầng Trăng Xanh Mint — Bé Khôi Nguyên',
+    categoryKey: 'boy',
+    categoryLabel: 'Đầy tháng bé trai · Phòng VIP',
+    badgeText: 'Bé trai',
+    tier: 'standard',
+    listPrice: '3.000.000đ',
+    promoPriceLabel: '0đ (bill ≥ 6tr)',
+    subtitle: 'Phông vòm xanh pastel nổi bật trên nền tường xanh phào vàng sang trọng',
+    image: '/assets/decor/decor-05.jpg',
+    recommendedRooms: 'V3, V5, V7, HTN',
+  },
+  {
+    id: 'decor-7',
+    code: 'DC-07',
+    title: 'Khinh Khí Cầu Pastel — Bé Thái Minh',
+    categoryKey: 'boy',
+    categoryLabel: 'Thôi nôi bé trai · View phố đêm',
+    badgeText: 'Bé trai',
+    tier: 'standard',
+    listPrice: '3.200.000đ',
+    promoPriceLabel: '0đ (bill ≥ 6tr)',
+    subtitle: 'Tông xanh da trời dịu mắt cùng trụ Gallery ảnh gia đình ấm áp về đêm',
+    image: '/assets/decor/decor-09.jpg',
+    recommendedRooms: 'V7, HTN, HTL',
+  },
+  {
+    id: 'decor-8',
+    code: 'DC-08',
+    title: 'Rồng Xanh Olive & Khinh Khí Cầu — Bé Phú Hưng',
+    categoryKey: 'boy',
+    categoryLabel: 'Thôi nôi bé trai · Gói Nâng cao',
+    badgeText: 'Bé trai',
+    tier: 'premium',
+    listPrice: '4.500.000đ',
+    promoPriceLabel: '0đ (≥ 6 bàn) · Nâng cấp +1.2tr',
+    subtitle: 'Tông xanh rêu – kem vàng cực sang kết hợp vòm bóng 3D và 2 chibi cỡ lớn',
+    image: '/assets/decor/decor-10.jpg',
+    recommendedRooms: 'V3, V7, HTN, HTL',
+  },
+  {
+    id: 'decor-9',
+    code: 'DC-09',
+    title: 'Khủng Long Xanh Bơ — Bé Việt Anh',
+    categoryKey: 'boy',
+    categoryLabel: 'Sinh nhật bé trai · Gói Nâng cao',
+    badgeText: 'Bé trai',
+    tier: 'premium',
+    listPrice: '4.200.000đ',
+    promoPriceLabel: '0đ (≥ 5 bàn) · Nâng cấp +1tr',
+    subtitle: 'Phông đôi màu xanh bơ kết hợp vòm bóng cam đất – trắng kem và bộ chữ tên bé nổi',
+    image: '/assets/decor/decor-06.jpg',
+    recommendedRooms: 'V3, V7, HTN, HTL',
+  },
+  {
+    id: 'decor-10',
+    code: 'DC-10',
+    title: 'Nơ Lụa Hồng & View Phố — Bé Huyền Anh',
     categoryKey: 'birthday',
-    categoryLabel: 'Sinh nhật · View kính thành phố',
+    categoryLabel: 'Sinh nhật · View kính đèn chùm',
+    badgeText: 'Sinh nhật',
+    tier: 'premium',
+    listPrice: '4.800.000đ',
+    promoPriceLabel: '0đ (≥ 6 bàn) · Nâng cấp +1.5tr',
     subtitle: 'Vòm đôi nơ lụa khổng lồ dưới ánh đèn chùm pha lê và khung cửa kính Hải Phòng',
     image: '/assets/decor/decor-07.jpg',
     recommendedRooms: 'V7, HTN, HTL, HTL 2',
   },
+]
+
+// Bảng giá thành các gói mẫu Decor minh bạch
+export const DECOR_PRICING_TIERS: DecorPricingTier[] = [
   {
-    id: 'decor-4',
-    title: 'Concept Khinh Khí Cầu Pastel — Bé Thái Minh',
-    categoryKey: 'boy',
-    categoryLabel: 'Thôi nôi bé trai · Free từ bill 6tr',
-    subtitle: 'Tông xanh da trời dịu mắt cùng trụ Gallery ảnh gia đình ấm áp về đêm',
-    image: '/assets/decor/decor-09.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
+    id: 'tier-standard',
+    name: 'Gói Decor Tiêu Chuẩn',
+    badge: 'PHỔ BIẾN · FREE TỪ BILL 6TR',
+    originalPrice: '3.000.000đ',
+    promoPrice: '0đ',
+    condition: 'Miễn phí 100% khi hóa đơn tiệc chưa thuế từ 6.000.000đ (dưới 6tr tính 2.500.000đ)',
+    featured: true,
+    features: [
+      'Phông Backdrop tròn hoặc vòm in tên bé theo chủ đề Bé trai / Bé gái',
+      'Line bóng bay nghệ thuật phối màu pastel hoặc hoàng gia',
+      'Bộ 2–3 trụ bánh Gallery trưng bày ảnh gia đình & bánh sinh nhật',
+      '01 hình Chibi bé + bảng Welcome đặt cửa phòng tiệc',
+      'Miễn phí lắp đặt hoàn thiện trước giờ đón khách 60 phút',
+    ],
   },
   {
-    id: 'decor-5',
-    title: 'Concept Vầng Trăng Xanh Mint — Bé Khôi Nguyên',
-    categoryKey: 'boy',
-    categoryLabel: 'Đầy tháng bé trai · Phòng VIP',
-    subtitle: 'Phông vòm xanh pastel nổi bật trên nền tường xanh cổ vịt phào chỉ vàng sang trọng',
-    image: '/assets/decor/decor-05.jpg',
-    recommendedRooms: 'V3, V7, HTN',
+    id: 'tier-premium',
+    name: 'Gói Decor Nâng Cao 3D',
+    badge: 'CHO SẢNH 5 – 30 BÀN',
+    originalPrice: '4.500.000đ',
+    promoPrice: '0đ (≥ 6 bàn)',
+    condition: 'Miễn phí cho tiệc từ 6 bàn trở lên · Hoặc nâng cấp chỉ +1.000.000đ – 1.500.000đ từ gói 0đ',
+    features: [
+      'Phông vòm đôi / 3 lớp kích thước lớn (ngang 3m – 4m) nổi bật sân khấu',
+      'Line bóng dày 2 màu/3 màu + phụ kiện nơ lụa hoặc mô hình 3D cỡ lớn',
+      '02 Chibi bé cỡ lớn + bộ chữ nổi tên bé đặt sàn chụp ảnh',
+      'Full bộ 3 trụ Gallery cao cấp + khung ảnh + phụ kiện trang trí bàn tiệc',
+      'Tặng kèm Chú hề hoạt náo vặn bóng & dẫn nghi thức bốc đồ thôi nôi (≥ 6 bàn)',
+    ],
   },
   {
-    id: 'decor-6',
-    title: 'Concept Hoa Hồng Kem Nơ — Bé Minh An',
-    categoryKey: 'girl',
-    categoryLabel: 'Thôi nôi bé gái · Free từ bill 6tr',
-    subtitle: 'Tông kem bơ – hồng phấn tinh tế kèm bục trụ Gallery và mô hình chibi bé',
-    image: '/assets/decor/decor-11.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
-  },
-  {
-    id: 'decor-7',
-    title: 'Concept Mây Xanh Hồng — Bé Minh Anh',
-    categoryKey: 'girl',
-    categoryLabel: 'Sinh nhật bé gái · Free từ bill 6tr',
-    subtitle: 'Khung tròn phối mây pastel xanh – hồng đào dịu nhẹ dưới đèn chùm ấm áp',
-    image: '/assets/decor/decor-02.jpg',
-    recommendedRooms: 'V3, HTN, HTN 2',
-  },
-  {
-    id: 'decor-8',
-    title: 'Concept Nâu Bơ Cánh Bướm — Bé Mộc Nhiên',
-    categoryKey: 'birthday',
-    categoryLabel: 'Thôi nôi · Tông Hàn Quốc',
-    subtitle: 'Bảng màu be – nâu caramel hiện đại với cánh bướm nổi và trụ ảnh gia đình',
-    image: '/assets/decor/decor-03.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
+    id: 'tier-bespoke',
+    name: 'Gói Thiết Kế Độc Quyền',
+    badge: 'THEO Ý TƯỞNG RIÊNG',
+    originalPrice: '6.500.000đ+',
+    promoPrice: 'Trừ ngay 3.000.000đ',
+    condition: 'Khấu trừ trực tiếp giá trị gói Decor 0đ (3.000.000đ) khi hóa đơn tiệc từ 6.000.000đ',
+    features: [
+      'Thiết kế bản vẽ 2D/3D riêng theo nhân vật, màu sắc yêu thích của bố mẹ',
+      'Kết hợp hoa tươi nhập khẩu, đèn Neon / LED tên bé và thảm sàn đồng bộ',
+      'Khu vực photobooth check-in cỡ lớn cho đại tiệc 10 – 30 bàn',
+      'Đội ngũ kỹ thuật túc trực hỗ trợ chụp ảnh & điều phối âm thanh ánh sáng',
+      'Tặng kèm Chú hề hoạt náo + Miễn phí mang rượu quê vào phòng tiệc',
+    ],
   },
 ]
 
-export const MOCK_REVIEWS: CustomerReview[] = [
+export const DECOR_ADDON_PRICES: DecorAddonPrice[] = [
   {
-    id: 'rev-1',
-    quote:
-      'Gia đình mình đặt tiệc thôi nôi 8 bàn tại Đại sảnh HTL Tầng 5 Lưu Gia Palace, ai đến cũng khen không gian đèn chùm sang trọng, view kính nhìn xuống phố cực đẹp. Đồ ăn hải sản lên nóng hổi đầy đặn, đặc biệt được tặng miễn phí trọn bộ phông Decor in tên bé và chú hề vặn bóng nên các bé thích mê!',
-    author: 'Chị Nguyễn Minh Trang',
-    context: 'Khách đặt tiệc thôi nôi 8 bàn tại Hội Trường Lớn HTL (Tầng 5)',
-    rating: 5,
+    name: 'Chú hề hoạt náo vặn bóng & dẫn nghi thức bốc đồ thôi nôi',
+    price: '600.000đ / 90 phút',
+    note: 'Tặng MIỄN PHÍ 0đ cho tiệc đặt từ ≥ 6 bàn',
   },
   {
-    id: 'rev-2',
-    quote:
-      'Phòng VIP V3 Tầng 1 rất kín đáo và thuận tiện cho ông bà lớn tuổi đi lại. Nhà mình đặt 3 bàn sinh nhật, hóa đơn hơn 7 triệu đã được nhà hàng tặng trọn bộ phông bóng trang trí cực xịn mà không phát sinh phụ phí.',
-    author: 'Anh Phạm Đức Mạnh',
-    context: 'Khách đặt tiệc sinh nhật gia đình tại Phòng VIP Lớn V3 (Tầng 1)',
-    rating: 5,
+    name: 'Phí mang rượu nấu, rượu ngâm gia đình vào phòng tiệc',
+    price: '0đ (Miễn phí)',
+    note: 'Áp dụng cho mọi tiệc thôi nôi & sinh nhật',
   },
   {
-    id: 'rev-3',
-    quote:
-      'Công ty mình tổ chức Year End Party 15 bàn trên Hội Trường Lớn HTL 2 Tầng 7. Màn hình LED sắc nét, âm thanh chuẩn, phục vụ nhanh nhẹn và còn được miễn phí mang rượu ngâm vào tiệc nên anh em rất hài lòng.',
-    author: 'Chị Lê Hải Yến — Công ty Logistics Đông Hải',
-    context: 'Khách đặt tiệc tổng kết 15 bàn tại Hội Trường Lớn HTL 2 (Tầng 7)',
-    rating: 5,
+    name: 'In thêm hình Chibi bé / Bảng tên dựng sàn (Formex 5mm)',
+    price: '150.000đ / chi tiết',
+    note: 'Thiết kế & cắt CNC sẵn theo ảnh bố mẹ gửi',
+  },
+  {
+    name: 'Bóng bay Jumbo in tên bé / Dây đèn LED trang trí phông',
+    price: '350.000đ / set',
+    note: 'Tùy chọn thêm để góc chụp ảnh lung linh hơn',
+  },
+  {
+    name: 'Mâm cúng thôi nôi truyền thống & bộ đồ chơi bốc đồ cho bé',
+    price: 'Hỗ trợ đặt hộ theo yêu cầu',
+    note: 'Bày trí sẵn gọn gàng trước giờ đón khách',
   },
 ]
 
@@ -459,18 +566,45 @@ export const TIME_SLOTS = [
   '20:00',
 ]
 
+export const MOCK_REVIEWS: CustomerReview[] = [
+  {
+    id: 'rev-1',
+    quote:
+      'Gia đình mình đặt tiệc thôi nôi 8 bàn cho bé gái tại Đại sảnh HTL Tầng 5 Lưu Gia Palace, ai đến cũng khen không gian đèn chùm sang trọng, view kính nhìn xuống phố cực đẹp. Đồ ăn hải sản lên nóng hổi đầy đặn, đặc biệt được tặng miễn phí trọn bộ phông Decor Lâu Đài Hồng in tên bé và chú hề vặn bóng nên các bé thích mê!',
+    author: 'Chị Nguyễn Minh Trang (Mẹ bé Linh Đan)',
+    context: 'Tiệc thôi nôi bé gái 8 bàn · Hội Trường Lớn HTL (Tầng 5)',
+    rating: 5,
+  },
+  {
+    id: 'rev-2',
+    quote:
+      'Phòng VIP V3 Tầng 1 rất kín đáo và thuận tiện cho ông bà lớn tuổi đi lại. Nhà mình đặt 3 bàn sinh nhật cho bé trai, hóa đơn hơn 7 triệu đã được nhà hàng tặng trọn bộ phông bóng Rồng Nhí cực xịn mà không phát sinh phụ phí, lại còn được free mang rượu quê vào phòng.',
+    author: 'Anh Phạm Đức Mạnh (Bố bé Đăng Khoa)',
+    context: 'Tiệc sinh nhật bé trai 3 bàn · Phòng VIP Lớn V3 (Tầng 1)',
+    rating: 5,
+  },
+  {
+    id: 'rev-3',
+    quote:
+      'Mình rất ưng cách tư vấn rõ ràng ở Lưu Gia Palace: gửi số điện thoại 5 phút sau là bạn Sale gửi ngay ảnh phòng trống, bảng giá thực đơn và 10 mẫu Decor để chọn. Hôm tổ chức ở HTN Tầng 5 mọi thứ dựng sẵn đẹp hơn ảnh mẫu, gia đình chỉ việc đến dự và chụp hình thôi!',
+    author: 'Chị Trần Thảo Vy (Mẹ bé Minh An)',
+    context: 'Tiệc thôi nôi bé gái 5 bàn · Hội Trường Nhỏ HTN (Tầng 5)',
+    rating: 5,
+  },
+]
+
 export const MOCK_INQUIRIES: MockInquiry[] = [
   {
     id: 'LGP-1024',
     customerName: 'Chị Nguyễn Thu Hà',
     phone: '0912 368 889',
-    eventType: 'Tiệc thôi nôi bé trai',
+    eventType: 'Sinh nhật bé trai',
     guestCountLabel: '65 khách (~7 bàn)',
     roomCode: 'HTL',
     roomFloorLabel: 'Tầng 5',
     expectedDate: '20/12/2026',
     timeSlot: '18:00',
-    promoNote: 'Đủ ĐK: Free Decor 0đ + Tặng Chú hề',
+    promoNote: 'Đủ ĐK: Trọn gói Decor 0đ + Tặng Chú hề + Free mang rượu',
     status: 'contacting',
     assignedSale: 'Sale Minh Anh',
     notes: [
@@ -491,33 +625,33 @@ export const MOCK_INQUIRIES: MockInquiry[] = [
     id: 'LGP-1025',
     customerName: 'Anh Lê Hoàng Nam',
     phone: '0904 812 115',
-    eventType: 'Sinh nhật gia đình',
-    guestCountLabel: '10 người (1 bàn lớn)',
-    roomCode: 'V1',
+    eventType: 'Sinh nhật bé gái',
+    guestCountLabel: '20 khách (2 bàn)',
+    roomCode: 'V3',
     roomFloorLabel: 'Tầng 1',
     expectedDate: '18/12/2026',
     timeSlot: '18:30',
-    promoNote: 'Tư vấn set menu ≥ 6tr nhận Free Decor',
+    promoNote: 'Bill ≥ 6tr nhận Trọn gói Decor 0đ + Free mang rượu',
     status: 'new',
     notes: [
       {
         time: '11:20 · 10/12',
         author: 'Hệ thống',
-        content: 'Khách cần Phòng VIP Tầng 1 dễ đi lại cho ông bà lớn tuổi.',
+        content: 'Khách cần Phòng VIP Tầng 1 dễ đi lại cho ông bà lớn tuổi, bé gái 1 tuổi thích tông hồng.',
       },
     ],
   },
   {
     id: 'LGP-1026',
-    customerName: 'Công ty TNHH Hải Đăng',
+    customerName: 'Chị Bùi Ngọc Diệp',
     phone: '0983 221 900',
-    eventType: 'Hội nghị tổng kết cuối năm',
-    guestCountLabel: '160 khách (~16 bàn)',
+    eventType: 'Sinh nhật bé trai',
+    guestCountLabel: '80 khách (~8 bàn)',
     roomCode: 'HTL 2',
     roomFloorLabel: 'Tầng 7',
     expectedDate: '28/12/2026',
-    timeSlot: '17:30',
-    promoNote: 'Cần màn hình LED + Xuất hóa đơn',
+    timeSlot: '11:00',
+    promoNote: 'Đủ ĐK: Decor 0đ + Tặng Chú hề + Free mang rượu',
     status: 'new',
     notes: [],
   },
@@ -525,20 +659,20 @@ export const MOCK_INQUIRIES: MockInquiry[] = [
     id: 'LGP-1023',
     customerName: 'Gia đình Anh Quốc Bảo',
     phone: '0988 512 339',
-    eventType: 'Thôi nôi bé gái',
+    eventType: 'Sinh nhật bé gái',
     guestCountLabel: '80 khách (~8 bàn)',
     roomCode: 'HTL',
     roomFloorLabel: 'Tầng 5',
     expectedDate: '26/12/2026',
     timeSlot: '11:00',
-    promoNote: 'Đã chốt mẫu Lâu Đài Hồng + Chú hề',
+    promoNote: 'Đã chốt mẫu Lâu Đài Hồng 0đ + Tặng Chú hề',
     status: 'won',
     assignedSale: 'Sale Tuấn Kiệt',
     notes: [
       {
         time: '16:00 · 09/12',
         author: 'Tuấn Kiệt',
-        content: 'Gia đình đã qua xem sảnh và chốt thực đơn 3.2tr/bàn.',
+        content: 'Gia đình đã qua xem sảnh và chốt thực đơn 3.2tr/bàn, chọn mẫu DC-01 Lâu Đài Hồng.',
       },
     ],
   },

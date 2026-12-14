@@ -14,10 +14,10 @@ import { useAppStore } from '../../context/useAppStore'
 import { BRAND_INFO, TIME_SLOTS } from '../../data/mockData'
 
 const EVENT_TYPE_LABELS: Record<string, string> = {
-  'thoi-noi': 'Tiệc thôi nôi / Sinh nhật bé',
-  'sinh-nhat': 'Tiệc sinh nhật / Họp mặt gia đình',
-  vip: 'Tiếp khách Phòng VIP riêng tư',
-  'hoi-nghi': 'Hội nghị / Gala / Tổng kết công ty',
+  'be-trai': 'Sinh nhật bé trai',
+  'be-gai': 'Sinh nhật bé gái',
+  'thoi-noi': 'Tiệc thôi nôi bé',
+  vip: 'Tiệc sinh nhật Phòng VIP',
 }
 
 function estimateTableCount(raw: string): number {
@@ -187,10 +187,10 @@ export default function BookingContactSection() {
                   onChange={(e) => setBookingEventType(e.target.value)}
                   className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                 >
-                  <option value="thoi-noi">Tiệc thôi nôi / Sinh nhật bé</option>
-                  <option value="sinh-nhat">Tiệc sinh nhật / Họp mặt gia đình</option>
-                  <option value="vip">Tiếp khách Phòng VIP riêng tư</option>
-                  <option value="hoi-nghi">Hội nghị / Gala / Tổng kết công ty</option>
+                  <option value="be-trai">Sinh nhật bé trai</option>
+                  <option value="be-gai">Sinh nhật bé gái</option>
+                  <option value="thoi-noi">Tiệc thôi nôi bé (1 tuổi)</option>
+                  <option value="vip">Tiệc sinh nhật gia đình Phòng VIP</option>
                 </select>
                 <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
               </div>
