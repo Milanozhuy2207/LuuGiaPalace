@@ -13,8 +13,6 @@ import { BRAND_INFO } from '../../data/mockData'
 const HEADER_NAV_ITEMS = [
   { to: '/gioi-thieu', label: 'Giới thiệu' },
   { to: '/uu-dai', label: 'Ưu đãi' },
-  { to: '/bang-gia', label: 'Bảng giá' },
-  { to: '/decor-0-dong', label: 'Mẫu decor' },
   { to: '/he-thong-phong', label: 'Phòng tiệc' },
   { to: '/thuc-don', label: 'Thực đơn' },
   { to: '/khach-hang', label: 'Đánh giá' },

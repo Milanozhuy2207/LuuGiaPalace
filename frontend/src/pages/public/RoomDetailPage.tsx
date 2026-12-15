@@ -12,6 +12,7 @@ import {
   FiPhoneCall,
   FiUsers,
   FiX,
+  FiZoomIn,
 } from 'react-icons/fi'
 import { Link, useParams } from 'react-router-dom'
 import RoomSpecCard from '../../components/rooms/RoomSpecCard'
@@ -19,9 +20,19 @@ import { useAppStore } from '../../context/useAppStore'
 import {
   BRAND_INFO,
   TIME_SLOTS,
+  type DecorConcept,
   type RoomFloor,
   type RoomItem,
 } from '../../data/mockData'
+
+type DecorFilterKey = 'all' | 'girl' | 'boy' | 'birthday'
+
+const DECOR_FILTER_TABS: { id: DecorFilterKey; label: string }[] = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'girl', label: 'Bé gái' },
+  { id: 'boy', label: 'Bé trai' },
+  { id: 'birthday', label: 'Sinh nhật' },
+]
 
 const FLOOR_FILTER_TABS: { id: 'all' | RoomFloor; label: string }[] = [
   { id: 'all', label: 'Tất cả phòng khác' },
@@ -61,6 +72,16 @@ function RoomDetailView({ room }: { room: RoomItem }) {
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [selectedDirectoryFloor, setSelectedDirectoryFloor] = useState<'all' | RoomFloor>('all')
+  const [decorFilter, setDecorFilter] = useState<DecorFilterKey>('all')
+  const [showAllDecor, setShowAllDecor] = useState(false)
+  const [selectedDecor, setSelectedDecor] = useState<DecorConcept | null>(null)
+  const [decorLightboxItem, setDecorLightboxItem] = useState<DecorConcept | null>(null)
+
+  const filteredDecor = decorGallery.filter((item) =>
+    decorFilter === 'all' ? true : item.categoryKey === decorFilter,
+  )
+  const visibleDecor = showAllDecor ? filteredDecor : filteredDecor.slice(0, 6)
+  const remainingDecorCount = Math.max(0, filteredDecor.length - visibleDecor.length)
 
   const otherRooms = rooms.filter((r) => r.id !== room.id)
   const comparedRooms =
@@ -78,19 +99,22 @@ function RoomDetailView({ room }: { room: RoomItem }) {
   const [submittedCode, setSubmittedCode] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!isLightboxOpen) return
+    if (!isLightboxOpen && !decorLightboxItem) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsLightboxOpen(false)
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'Escape') {
+        setIsLightboxOpen(false)
+        setDecorLightboxItem(null)
+      }
+      if (isLightboxOpen && e.key === 'ArrowRight') {
         setActiveImageIndex((prev) => (prev + 1) % galleryImages.length)
       }
-      if (e.key === 'ArrowLeft') {
+      if (isLightboxOpen && e.key === 'ArrowLeft') {
         setActiveImageIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [isLightboxOpen, galleryImages.length])
+  }, [isLightboxOpen, decorLightboxItem, galleryImages.length])
 
   const handleQuickSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -107,17 +131,29 @@ function RoomDetailView({ room }: { room: RoomItem }) {
     }
 
     const vnDate = formatIsoToVn(dateIso)
+    const decorDetail = selectedDecor
+      ? ` Chọn mẫu Decor [${selectedDecor.code}] ${selectedDecor.title} (${selectedDecor.badgeText}).`
+      : ''
     const created = addInquiry({
       customerName,
       phone,
-      eventType: room.category === 'vip' ? 'Đặt Phòng VIP riêng tư' : 'Đặt Hội trường sự kiện',
+      eventType:
+        selectedDecor?.categoryKey === 'girl'
+          ? 'Sinh nhật bé gái'
+          : selectedDecor?.categoryKey === 'boy'
+            ? 'Sinh nhật bé trai'
+            : room.category === 'vip'
+              ? 'Đặt Phòng VIP riêng tư'
+              : 'Tiệc Thôi nôi & Sinh nhật bé',
       guestCountLabel: guestCount.trim() || room.capacityLabel,
       roomCode: room.code,
       roomFloorLabel: `Tầng ${room.floor}`,
       expectedDate: vnDate,
       timeSlot,
-      promoNote: room.highlightPerk,
-      initialNote: `Khách đặt tư vấn trực tiếp tại trang ${room.name} (Tầng ${room.floor}) cho ngày ${vnDate} lúc ${timeSlot}.`,
+      promoNote: selectedDecor
+        ? `Mẫu [${selectedDecor.code}] ${selectedDecor.title} · ${room.highlightPerk}`
+        : room.highlightPerk,
+      initialNote: `Khách đặt tư vấn trực tiếp tại trang ${room.name} (Tầng ${room.floor}) cho ngày ${vnDate} lúc ${timeSlot}.${decorDetail}`,
       source: `Trang phòng ${room.code}`,
     })
 
@@ -241,28 +277,152 @@ function RoomDetailView({ room }: { room: RoomItem }) {
               </div>
             </div>
 
-            {/* Mẫu Decor gợi ý */}
-            <div className="space-y-4">
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-                Mẫu Decor thực tế lắp đẹp tại {room.name}
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {decorGallery.slice(0, 2).map((dc) => (
-                  <div
-                    key={dc.id}
-                    className="rounded-xl overflow-hidden border border-stone-200 bg-white shadow-xs"
-                  >
-                    <img src={dc.image} alt={dc.title} className="w-full h-48 object-cover" />
-                    <div className="p-4">
-                      <span className="text-[11px] font-semibold uppercase text-palace-emerald">
-                        {dc.categoryLabel}
-                      </span>
-                      <h3 className="mt-1 font-semibold text-sm text-stone-900">{dc.title}</h3>
-                      <p className="mt-1 text-xs text-stone-500">{dc.subtitle}</p>
-                    </div>
-                  </div>
-                ))}
+            {/* Bộ sưu tập Mẫu Decor 0đ chọn trực tiếp trong trang Chi tiết phòng */}
+            <div id="chon-mau-decor" className="space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-palace-emerald">
+                    BỘ SƯU TẬP DECOR 0 ĐỒNG
+                  </p>
+                  <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-stone-900">
+                    Chọn mẫu Decor lắp tại {room.name}
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-sm text-stone-500">
+                    Bố mẹ chọn sẵn concept yêu thích bên dưới để đính kèm luôn vào yêu cầu giữ lịch
+                    phòng — in tên bé miễn phí, Sale tư vấn báo giá chi tiết.
+                  </p>
+                </div>
+
+                {/* Bộ lọc Bé gái / Bé trai / Sinh nhật */}
+                <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F4F2EC] border border-stone-200/80 self-start">
+                  {DECOR_FILTER_TABS.map((tab) => {
+                    const isActive = decorFilter === tab.id
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => {
+                          setDecorFilter(tab.id)
+                          setShowAllDecor(false)
+                        }}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-palace-green text-white shadow-xs'
+                            : 'text-stone-600 hover:text-palace-green'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {visibleDecor.map((dc) => {
+                  const isPicked = selectedDecor?.id === dc.id
+                  return (
+                    <article
+                      key={dc.id}
+                      className={`group rounded-2xl overflow-hidden border transition-all flex flex-col bg-white ${
+                        isPicked
+                          ? 'border-palace-emerald ring-2 ring-palace-emerald/25 shadow-md'
+                          : 'border-stone-200/90 shadow-xs hover:shadow-md hover:border-palace-emerald/45'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setDecorLightboxItem(dc)}
+                        className="relative overflow-hidden aspect-[4/3] bg-editorial-cream cursor-zoom-in text-left"
+                      >
+                        <img
+                          src={dc.image}
+                          alt={dc.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-palace-dark/80 backdrop-blur-xs text-palace-gold text-[10.5px] font-bold">
+                          {dc.code}
+                        </span>
+                        {isPicked && (
+                          <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-palace-emerald text-white text-[10.5px] font-bold shadow-xs">
+                            Đã chọn
+                          </span>
+                        )}
+                        <span className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                          <FiZoomIn className="w-4 h-4" />
+                        </span>
+                      </button>
+
+                      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div className="space-y-1.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <h3 className="font-semibold text-sm text-stone-900 leading-snug">
+                              {dc.title}
+                            </h3>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold shrink-0 ${
+                                dc.badgeText === 'Bé gái'
+                                  ? 'bg-pink-50 text-pink-700'
+                                  : dc.badgeText === 'Bé trai'
+                                    ? 'bg-emerald-50 text-palace-emerald'
+                                    : 'bg-amber-50 text-amber-800'
+                              }`}
+                            >
+                              {dc.badgeText}
+                            </span>
+                          </div>
+                          <p className="text-xs text-stone-500 leading-relaxed line-clamp-2">
+                            {dc.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setDecorLightboxItem(dc)}
+                            className="text-xs font-medium text-stone-500 hover:text-palace-emerald cursor-pointer"
+                          >
+                            Xem ảnh lớn
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedDecor(isPicked ? null : dc)
+                              if (!isPicked) {
+                                pushToast(
+                                  `Đã chọn mẫu [${dc.code}] ${dc.title} cho ${room.name}!`,
+                                  'success',
+                                )
+                              }
+                            }}
+                            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                              isPicked
+                                ? 'bg-palace-emerald text-white hover:bg-palace-green'
+                                : 'bg-editorial-cream text-palace-green hover:bg-palace-emerald hover:text-white'
+                            }`}
+                          >
+                            {isPicked ? '✓ Đang chọn mẫu này' : 'Chọn mẫu cho phòng này'}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+
+              {filteredDecor.length > 6 && (
+                <div className="text-center pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllDecor((v) => !v)}
+                    className="px-6 py-2.5 rounded-full bg-white border border-stone-300 hover:border-palace-emerald text-stone-700 hover:text-palace-emerald text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    {showAllDecor
+                      ? 'Thu gọn bớt mẫu decor'
+                      : `Xem thêm ${remainingDecorCount} mẫu decor`}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
@@ -281,6 +441,21 @@ function RoomDetailView({ room }: { room: RoomItem }) {
               <p className="mt-1 text-xs font-medium text-amber-800">
                 Đang chọn: Tầng {room.floor} · {room.name} · {room.capacityLabel}
               </p>
+              {selectedDecor && (
+                <div className="mt-2.5 px-3 py-2 rounded-lg bg-emerald-50 border border-palace-emerald/35 flex items-center justify-between gap-2 text-xs text-palace-green">
+                  <span className="truncate">
+                    <strong>Decor:</strong> [{selectedDecor.code}] {selectedDecor.title}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDecor(null)}
+                    aria-label="Bỏ chọn mẫu decor"
+                    className="text-stone-400 hover:text-stone-700 shrink-0 cursor-pointer"
+                  >
+                    <FiX className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
             </div>
 
             <form className="space-y-3" onSubmit={handleQuickSubmit}>
@@ -421,6 +596,48 @@ function RoomDetailView({ room }: { room: RoomItem }) {
           </div>
         </section>
       </div>
+
+      {/* Lightbox phóng to mẫu Decor */}
+      {decorLightboxItem && (
+        <div className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6">
+          <button
+            type="button"
+            onClick={() => setDecorLightboxItem(null)}
+            aria-label="Đóng ảnh mẫu Decor"
+            className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+          >
+            <FiX className="w-5 h-5" />
+          </button>
+          <img
+            src={decorLightboxItem.image}
+            alt={decorLightboxItem.title}
+            className="max-h-[72vh] max-w-[90vw] rounded-xl object-contain shadow-2xl"
+          />
+          <div className="mt-4 max-w-xl text-center space-y-2">
+            <p className="text-xs font-bold text-palace-gold">
+              {decorLightboxItem.code} · {decorLightboxItem.badgeText}
+            </p>
+            <p className="text-sm sm:text-base font-semibold text-white">
+              {decorLightboxItem.title}
+            </p>
+            <p className="text-xs text-stone-300">{decorLightboxItem.subtitle}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedDecor(decorLightboxItem)
+                pushToast(
+                  `Đã chọn mẫu [${decorLightboxItem.code}] ${decorLightboxItem.title} cho ${room.name}!`,
+                  'success',
+                )
+                setDecorLightboxItem(null)
+              }}
+              className="mt-1 px-6 py-2.5 rounded-full bg-palace-gold hover:bg-[#e1bd48] text-palace-dark text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              Chọn mẫu {decorLightboxItem.code} cho {room.name}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Lightbox phóng to ảnh phòng */}
       {isLightboxOpen && (
