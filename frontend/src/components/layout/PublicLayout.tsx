@@ -7,7 +7,7 @@ import {
   FiX,
 } from 'react-icons/fi'
 import { LuCrown } from 'react-icons/lu'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { BRAND_INFO } from '../../data/mockData'
 
 const HEADER_NAV_ITEMS = [
@@ -19,8 +19,6 @@ const HEADER_NAV_ITEMS = [
 ]
 
 export default function PublicLayout() {
-  const location = useLocation()
-  const isHomePage = location.pathname === '/'
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -205,9 +203,8 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      {/* 3. FOOTER (hiển thị trên các trang con; Trang chủ giữ trọn 1 màn hình mở tối giản) */}
-      {!isHomePage && (
-        <footer className="bg-[#04140F] text-stone-300 pt-14 pb-36 lg:pb-14 border-t border-white/10">
+      {/* 3. FOOTER */}
+      <footer className="bg-[#04140F] text-stone-300 pt-14 pb-36 lg:pb-14 border-t border-white/10">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
             {/* Cột 1: KẾT NỐI */}
@@ -345,7 +342,6 @@ export default function PublicLayout() {
           </div>
         </div>
       </footer>
-      )}
 
       {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (ZALO XANH + GỌI ĐIỆN CORAL) */}
       <div className="fixed bottom-20 right-4 lg:bottom-8 lg:right-6 z-40 flex flex-col items-center gap-2.5">

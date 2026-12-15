@@ -133,7 +133,7 @@ export default function HeroSliderSection() {
 
       {/* Thanh thông tin cơ bản + bộ chọn ảnh tròn ở đáy màn hình mở */}
       <div className="relative z-10 border-t border-white/15 bg-[#041811]/75 backdrop-blur-md">
-        <div className="max-w-[1360px] mx-auto px-6 lg:px-10 lg:pr-24 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="max-w-[1360px] mx-auto px-6 pr-16 lg:px-10 lg:pr-24 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Thông tin cơ bản: Địa chỉ, Giờ mở cửa, Hotline */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-[13px] text-stone-200">
             <span className="inline-flex items-center gap-2">
