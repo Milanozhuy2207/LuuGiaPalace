@@ -14,7 +14,7 @@ const CORPORATE_SPECS = [
   {
     icon: FiMonitor,
     title: 'Màn hình LED & Sân khấu lớn',
-    desc: 'Hiển thị sắc nét slide tổng kết, video thương hiệu và backdrop sự kiện quy mô đến 300 khách.',
+    desc: 'Hiển thị sắc nét slide tổng kết, video thương hiệu và backdrop sự kiện quy mô trên 50 khách.',
   },
   {
     icon: FiMusic,
@@ -48,7 +48,7 @@ export default function CorporateEventsPage() {
       <PageHeroBanner
         eyebrow="SỰ KIỆN · HỘI NGHỊ & GALA DINNER"
         title="Tổ chức Hội nghị, Gala Dinner & Tất niên doanh nghiệp"
-        subtitle="Hệ thống 4 Hội trường chuyên biệt trên Tầng 5 và Tầng 7 với tầm nhìn thành phố Hải Phòng, màn hình LED lớn, sân khấu sự kiện và sức chứa linh hoạt từ 30 đến 300 khách."
+        subtitle="Hệ thống 4 Hội trường chuyên biệt trên Tầng 5 và Tầng 7 với tầm nhìn thành phố Hải Phòng, màn hình LED lớn, sân khấu sự kiện chia 2 quy mô dưới 50 khách và trên 50 khách."
         backgroundImage="/assets/spaces/hall-grand-1.jpg"
         breadcrumbs={[
           { label: 'Sự kiện', to: '/he-thong-phong' },

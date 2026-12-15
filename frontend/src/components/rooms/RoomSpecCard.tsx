@@ -88,6 +88,12 @@ export default function RoomSpecCard({
   const specs = getRoomSpecs(room)
   const isHero = variant === 'hero'
   const displayImage = activeImage ?? room.coverImage
+  const capacityShortLabel =
+    room.category === 'hall'
+      ? room.minCapacity > 50
+        ? 'Trên 50 khách'
+        : 'Dưới 50 khách'
+      : `${room.maxCapacity} khách`
 
   const specRows = [
     { label: 'Diện tích', value: specs.area },
@@ -209,7 +215,7 @@ export default function RoomSpecCard({
                 isHero ? 'text-lg sm:text-2xl' : 'text-xs sm:text-sm'
               }`}
             >
-              ({room.maxCapacity} khách)
+              ({capacityShortLabel})
             </span>
           </h2>
         </div>

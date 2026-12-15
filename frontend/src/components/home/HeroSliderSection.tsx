@@ -110,8 +110,8 @@ export default function HeroSliderSection() {
           </h1>
 
           <p className="text-sm sm:text-base text-stone-200/90 leading-relaxed max-w-xl">
-            Bố mẹ chỉ cần đến dự. Phòng riêng từ 1 đến 30 bàn, decor in tên bé, chú hề hoạt náo và
-            hải sản Hải Phòng lên bàn nóng hổi.
+            Bố mẹ chỉ cần đến dự. Phòng VIP riêng tư đến hội trường lớn trên 50 khách, decor in tên
+            bé, chú hề hoạt náo và hải sản Hải Phòng lên bàn nóng hổi.
           </p>
 
           {/* 3 viên ưu đãi viền vàng mảnh chuẩn ảnh mẫu */}

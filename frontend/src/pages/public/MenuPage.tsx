@@ -29,7 +29,7 @@ const SUGGESTED_SETS = [
     name: 'Set Đại Tiệc Gia Đình & Hội Trường Lớn',
     badge: 'Hội trường lớn (Tầng 5 & 7)',
     highlights: [
-      'Thực đơn tiệc sang trọng phục vụ đồng loạt cho 10 – 30 bàn tiệc',
+      'Thực đơn tiệc sang trọng phục vụ đồng loạt cho tiệc lớn trên 50 khách',
       'Tặng trọn gói Decor in tên bé & Chú hề hoạt náo vui nhộn',
       'Hỗ trợ thiết kế thực đơn linh hoạt theo khẩu vị & yêu cầu riêng',
     ],

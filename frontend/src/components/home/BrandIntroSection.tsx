@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { BRAND_INFO } from '../../data/mockData'
 
 const BRAND_HIGHLIGHTS = [
-  '10 không gian tiệc riêng tư tại Tầng 1 & Tầng 5 – 7: từ Phòng VIP 1 bàn đến Đại sảnh 30 bàn',
+  '10 không gian tiệc riêng tư tại Tầng 1 & Tầng 5 – 7: từ Phòng VIP 1 bàn đến Hội trường lớn trên 50 khách',
   'Trọn gói Decor 0đ in tên bé theo chủ đề Sinh nhật bé trai / bé gái (hóa đơn chưa thuế từ 6tr)',
   'Tặng Chú hề hoạt náo vặn bóng (tiệc ≥ 6 bàn) & Free mang rượu nấu, rượu ngâm vào phòng',
 ]
@@ -66,7 +66,7 @@ export default function BrandIntroSection() {
           <p className="text-[15px] leading-relaxed text-stone-600">
             <strong>Lưu Gia Palace</strong> đồng hành cùng hàng trăm gia đình Hải Phòng lưu giữ dấu
             mốc đầy tháng, thôi nôi và sinh nhật đáng nhớ cho các bé. Từ bữa tiệc ấm cúng 1 bàn tại
-            Phòng VIP Tầng 1 đến đại tiệc 30 bàn trên sảnh đèn chùm Tầng 5 – 7, đội ngũ của chúng
+            Phòng VIP Tầng 1 đến tiệc lớn trên 50 khách trên sảnh đèn chùm Tầng 5 – 7, đội ngũ của chúng
             tôi chuẩn bị trọn gói từ A–Z để bố mẹ thật sự thảnh thơi đón khách.
           </p>
 

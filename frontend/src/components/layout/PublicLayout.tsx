@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import {
-  FiArrowRight,
   FiChevronRight,
   FiMenu,
   FiPhoneCall,
@@ -186,13 +185,6 @@ export default function PublicLayout() {
               >
                 Đặt bàn tiệc cho bé ngay
               </Link>
-              <Link
-                to="/admin/login"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block text-center text-xs font-medium text-stone-500 hover:text-palace-emerald pt-1"
-              >
-                Cổng đăng nhập nội bộ Sale &amp; Admin →
-              </Link>
             </div>
           </aside>
         </div>
@@ -314,15 +306,6 @@ export default function PublicLayout() {
                 <li className="flex items-start gap-1.5">
                   <FiChevronRight className="w-3.5 h-3.5 text-palace-gold shrink-0 mt-1" />
                   <span>{BRAND_INFO.promos.corkageRule}</span>
-                </li>
-                <li className="pt-2">
-                  <Link
-                    to="/admin/login"
-                    className="inline-flex items-center gap-1.5 text-palace-gold hover:underline font-medium"
-                  >
-                    <span>Cổng đăng nhập nội bộ Sale &amp; Admin</span>
-                    <FiArrowRight className="w-4 h-4" />
-                  </Link>
                 </li>
               </ul>
             </div>

@@ -57,7 +57,8 @@ export default function IntroBentoSection() {
           <p className="text-[15px] leading-relaxed text-stone-600">
             Tọa lạc tại trung tâm phố Nguyễn Đức Cảnh, <strong>Lưu Gia Palace</strong> sở hữu tổ hợp{' '}
             <strong>10 Phòng VIP riêng tư và Đại sảnh hội trường</strong> tại{' '}
-            <strong>Tầng 1 và Tầng 5 – 7</strong> với sức chứa linh hoạt từ 6 đến 300 khách. Đặc
+            <strong>Tầng 1 và Tầng 5 – 7</strong> với sức chứa linh hoạt từ phòng VIP 6 khách đến
+            hội trường lớn trên 50 khách. Đặc
             biệt tặng trọn gói trang trí <strong>Decor 0 Đồng</strong> (hóa đơn chưa thuế từ
             6.000.000đ) và tặng <strong>Chú hề hoạt náo</strong> vui nhộn cho tiệc từ 6 bàn trở lên.
           </p>

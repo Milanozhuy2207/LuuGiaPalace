@@ -8,7 +8,7 @@ const HALL_STRIPS = [
     id: 'grand-halls',
     eyebrow: 'TẦNG 5 & TẦNG 7 · ĐẠI SẢNH SỰ KIỆN',
     title: 'Hệ thống Hội Trường Lớn',
-    capacity: '60 – 300 khách (6 – 30 bàn)',
+    capacity: 'Trên 50 khách (từ 6 bàn trở lên)',
     summary:
       'Đại sảnh đèn chùm pha lê tầm nhìn kính thành phố, sân khấu màn LED lớn chiếu hành trình bé và không gian rộng cho chú hề hoạt náo.',
     image: '/assets/spaces/hall-grand-1.jpg',
@@ -19,7 +19,7 @@ const HALL_STRIPS = [
     id: 'medium-halls',
     eyebrow: 'TẦNG 5 & TẦNG 7 · SẢNH TIỆC ẤM CÚNG',
     title: 'Hệ thống Hội Trường Nhỏ',
-    capacity: '30 – 50 khách (3 – 5 bàn)',
+    capacity: 'Dưới 50 khách (3 – 5 bàn)',
     summary:
       'Không gian tiệc vừa vặn được các bố mẹ lựa chọn nhiều nhất cho tiệc thôi nôi, sinh nhật gia đình cần sân khấu và góc chụp ảnh sáng đẹp.',
     image: '/assets/spaces/hall-stage-2.jpg',

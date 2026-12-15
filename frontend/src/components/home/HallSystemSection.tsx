@@ -119,7 +119,13 @@ export default function HallSystemSection() {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <FiUser className="w-4 h-4 text-palace-emerald shrink-0" />
-                  <span>{centerRoom.maxCapacity} khách</span>
+                  <span>
+                    {centerRoom.category === 'hall'
+                      ? centerRoom.minCapacity > 50
+                        ? 'Trên 50 khách'
+                        : 'Dưới 50 khách'
+                      : `${centerRoom.maxCapacity} khách`}
+                  </span>
                 </span>
               </div>
             </div>
