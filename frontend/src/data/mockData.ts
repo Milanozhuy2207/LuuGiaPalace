@@ -802,3 +802,231 @@ export const MOCK_INQUIRIES: MockInquiry[] = [
     ],
   },
 ]
+
+export interface MenuDishItem {
+  name: string
+  note?: string
+}
+
+export interface MenuSubGroup {
+  title: string
+  columns: MenuDishItem[][] // 1 cột căn giữa hoặc 2 cột song song giống Buffet Poseidon
+}
+
+export interface MenuCategoryTab {
+  id: string
+  label: string
+  groups: MenuSubGroup[]
+}
+
+// Danh mục thực đơn chuẩn Lưu Gia Palace (tổng hợp trực tiếp từ menu thực tế — không hiển thị giá, Sale báo giá trực tiếp)
+export const MENU_CATEGORIES: MenuCategoryTab[] = [
+  {
+    id: 'hai-san',
+    label: 'Hải sản tươi sống',
+    groups: [
+      {
+        title: 'HẢI SẢN NƯỚNG & CHẾ BIẾN TẠI BẾP',
+        columns: [
+          [
+            { name: 'Ốc hương hấp gừng sả' },
+            { name: 'Ốc hương nướng mộc' },
+            { name: 'Ốc hương xào bơ tỏi' },
+            { name: 'Ốc hương rang me' },
+            { name: 'Ốc hương xào chua ngọt' },
+            { name: 'Hàu biển mù tạt' },
+            { name: 'Hàu nướng mỡ hành' },
+            { name: 'Hàu nướng mọi' },
+            { name: 'Hàu nướng cay Lưu Gia', note: 'món đặc trưng' },
+          ],
+          [
+            { name: 'Móng tay xào húng' },
+            { name: 'Móng tay xào chua ngọt' },
+            { name: 'Móng tay xào nấm' },
+            { name: 'Móng tay xào cay Lưu Gia', note: 'món đặc trưng' },
+            { name: 'Mực tươi hấp sả' },
+            { name: 'Mực nướng mộc / nướng sa tế' },
+            { name: 'Mực nướng muối ớt' },
+            { name: 'Mực xào cần tỏi' },
+            { name: 'Mực chiên bơ tỏi / chiên mắm' },
+          ],
+        ],
+      },
+      {
+        title: 'HẢI SẢN ĐẶC SẢN HẢI PHÒNG',
+        columns: [
+          [
+            { name: 'Tôm hùm bỏ lò phô mai', note: 'theo mùa' },
+            { name: 'Ghẹ biển tươi sống hấp nóng', note: 'theo mùa' },
+            { name: 'Tôm rang' },
+            { name: 'Tôm ủ muối' },
+            { name: 'Tôm chiên' },
+            { name: 'Tôm nướng' },
+          ],
+          [
+            { name: 'Ngao hai vòi hấp sả' },
+            { name: 'Ngao hai vòi xào húng / chua ngọt' },
+            { name: 'Ngao hai vòi hấp kiểu Thái / nấu canh chua' },
+            { name: 'Sâng hấp kiểu Thái' },
+            { name: 'Sâng nướng mỡ hành' },
+            { name: 'Sò huyết hấp sả / nướng mộc / xào rau răm' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'khai-vi',
+    label: 'Khai vị & Súp',
+    groups: [
+      {
+        title: 'SÚP KHAI VỊ & MÓN CHIÊN NÓNG',
+        columns: [
+          [
+            { name: 'Súp hải sản' },
+            { name: 'Súp cua măng tây' },
+            { name: 'Súp gà nấm tươi', note: 'bé yêu thích' },
+            { name: 'Súp bào ngư', note: 'theo ngày' },
+            { name: 'Nem hải sản' },
+            { name: 'Nem cua bể Hải Phòng', note: 'đặc sản Hải Phòng' },
+          ],
+          [
+            { name: 'Ngô chiên bơ', note: 'bé yêu thích' },
+            { name: 'Khoai tây chiên', note: 'bé yêu thích' },
+            { name: 'Khoai lang chiên' },
+            { name: 'Nấm tuyết chiên trứng mặn' },
+            { name: 'Củ quả chiên xù sốt vừng' },
+            { name: 'Đậu hũ sốt trứng mặn' },
+            { name: 'Rau xào theo mùa' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'salad',
+    label: 'Salad & Nộm',
+    groups: [
+      {
+        title: 'SALAD & NỘM THANH MÁT',
+        columns: [
+          [
+            { name: 'Nộm hoa chuối tép' },
+            { name: 'Nộm xoài tôm' },
+            { name: 'Nộm củ hũ dừa nõn tôm' },
+            { name: 'Salad Bưởi Tôm' },
+            { name: 'Salad Bơ hạnh nhân' },
+            { name: 'Salad Lưu Gia', note: 'món đặc trưng' },
+            { name: 'Salad Nhiệt đới' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'goi-sashimi',
+    label: 'Gỏi & Sashimi',
+    groups: [
+      {
+        title: 'GỎI TƯƠI & SASHIMI CÁ HỒI',
+        columns: [
+          [
+            { name: 'Gỏi tôm Lưu Gia', note: 'món đặc trưng' },
+            { name: 'Gỏi tôm mù tạt' },
+            { name: 'Gỏi bạch tuộc sả quất' },
+            { name: 'Cá hồi nướng phô mai' },
+            { name: 'Sashimi cá hồi tươi', note: 'theo ngày' },
+            { name: 'Gỏi mù tạt cá hồi', note: 'theo ngày' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'mon-chinh',
+    label: 'Món chính & Gia cầm',
+    groups: [
+      {
+        title: 'ĐẶC SẢN GÀ & VỊT TRỜI',
+        columns: [
+          [
+            { name: 'Gà rang gừng' },
+            { name: 'Gà rang muối' },
+            { name: 'Gà chiên mắm' },
+            { name: 'Gà rán', note: 'bé yêu thích' },
+            { name: 'Gà luộc lá chanh' },
+            { name: 'Gà hấp lá sen', note: 'nguyên con' },
+          ],
+          [
+            { name: 'Đùi gà chiên xù', note: 'bé yêu thích' },
+            { name: 'Cánh gà chiên xù', note: 'bé yêu thích' },
+            { name: 'Cánh gà chiên mắm' },
+            { name: 'Vịt trời hấp', note: 'nguyên con' },
+            { name: 'Vịt trời om măng' },
+            { name: 'Vịt trời nấu sấu' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'com-my-be',
+    label: 'Cơm · Mỳ · Món cho bé',
+    groups: [
+      {
+        title: 'CƠM RANG · MỲ · MIẾN & MÓN GIA ĐÌNH',
+        columns: [
+          [
+            { name: 'Cơm rang hải sản' },
+            { name: 'Cơm rang trứng', note: 'bé yêu thích' },
+            { name: 'Cơm rang thập cẩm' },
+            { name: 'Mỳ xào dưa bò' },
+            { name: 'Mỳ xào hải sản' },
+            { name: 'Mỳ xào thập cẩm' },
+            { name: 'Mỳ Spaghetti', note: 'bé yêu thích' },
+            { name: 'Miến xào hải sản' },
+            { name: 'Miến xào cua bể' },
+          ],
+          [
+            { name: 'Thịt rang cháy cạnh' },
+            { name: 'Trứng rán', note: 'bé yêu thích' },
+            { name: 'Trứng đúc thịt', note: 'bé yêu thích' },
+            { name: 'Trứng thịt bằm' },
+            { name: 'Đậu hũ lướt ván' },
+            { name: 'Đậu hũ tẩm hành' },
+            { name: 'Đậu hũ sốt cà chua' },
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'trang-mieng',
+    label: 'Tráng miệng & Đồ uống',
+    groups: [
+      {
+        title: 'TRÁNG MIỆNG & ĐỒ UỐNG TIỆC',
+        columns: [
+          [
+            { name: 'Dưa hấu tươi' },
+            { name: 'Dứa ngọt theo mùa' },
+            { name: 'Ổi giòn' },
+            { name: 'Bưởi da xanh' },
+            { name: 'Sữa chua mát lạnh', note: 'bé yêu thích' },
+            { name: 'Caramel truyền thống', note: 'bé yêu thích' },
+          ],
+          [
+            { name: 'Nước suối & Nước ngọt các loại' },
+            { name: 'Nước ép trái cây tươi theo mùa' },
+            { name: 'Bia lon & Bia chai cao cấp' },
+            { name: 'Rượu vang nhập khẩu' },
+            {
+              name: 'Miễn phí mang rượu nấu, rượu ngâm vào phòng tiệc',
+              note: 'không tính phí mở chai — áp dụng mọi tiệc',
+            },
+          ],
+        ],
+      },
+    ],
+  },
+]

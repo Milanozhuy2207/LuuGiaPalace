@@ -7,36 +7,33 @@ import { useAppStore } from '../../context/useAppStore'
 const SUGGESTED_SETS = [
   {
     name: 'Set Tiệc Gia Đình & Phòng VIP',
-    price: 'Từ 2.500.000đ / bàn 6–10 khách',
     badge: 'Phổ biến nhất cho V1 – V7',
     highlights: [
       'Khai vị súp hải sản & nộm đặc sản Hải Phòng',
-      'Nem cua bể, tôm sú hấp / nướng, cá song hấp xì dầu',
-      'Chỉ từ 2–3 bàn đạt bill 6tr nhận ngay Free Decor 0 Đồng',
+      'Nem cua bể, tôm sú hấp / nướng, hải sản tươi sống theo mùa',
+      'Chỉ từ 2–3 bàn đạt định mức hóa đơn nhận ngay Free Decor 0 Đồng',
     ],
     eventType: 'vip',
   },
   {
     name: 'Set Tiệc Thôi Nôi & Sinh Nhật',
-    price: 'Từ 2.800.000đ / bàn 10 khách',
     badge: 'Tặng Decor + Chú hề (≥ 6 bàn)',
     highlights: [
-      'Thực đơn cân bằng cho cả người lớn và món riêng cho bé',
-      'Hải sản tươi sống chế biến nóng tại bếp Lưu Gia',
+      'Thực đơn cân bằng cho cả người lớn và món riêng cho bé yêu thích',
+      'Hải sản tươi sống chế biến nóng trực tiếp tại bếp Lưu Gia',
       'Miễn phí mang rượu nấu, rượu ngâm vào phòng tiệc',
     ],
     eventType: 'thoi-noi',
   },
   {
-    name: 'Set Đại Tiệc Hội Nghị & Gala',
-    price: 'Từ 3.200.000đ / bàn 10 khách',
+    name: 'Set Đại Tiệc Gia Đình & Hội Trường Lớn',
     badge: 'Hội trường lớn (Tầng 5 & 7)',
     highlights: [
-      'Thực đơn cao cấp tiếp khách doanh nghiệp & đối tác',
-      'Phục vụ đồng loạt nhanh chóng cho 10 – 30 bàn tiệc',
-      'Hỗ trợ xuất hóa đơn VAT & chạy thử sân khấu LED',
+      'Thực đơn tiệc sang trọng phục vụ đồng loạt cho 10 – 30 bàn tiệc',
+      'Tặng trọn gói Decor in tên bé & Chú hề hoạt náo vui nhộn',
+      'Hỗ trợ thiết kế thực đơn linh hoạt theo khẩu vị & yêu cầu riêng',
     ],
-    eventType: 'hoi-nghi',
+    eventType: 'thoi-noi',
   },
 ]
 
@@ -57,7 +54,7 @@ export default function MenuPage() {
       <PageHeroBanner
         eyebrow="CULINARY · ẨM THỰC HẢI PHÒNG"
         title="Thực đơn 27 trang Hải sản tươi sống & Đặc sản tiệc"
-        subtitle="Lật xem trực tiếp các trang thực đơn thực tế tại Lưu Gia Palace và tham khảo các gói Set Menu được thiết kế tối ưu ngân sách. Miễn phí mang rượu nấu, rượu ngâm vào nhà hàng."
+        subtitle="Khám phá danh mục hơn 100 món hải sản tươi sống, đặc sản Hải Phòng & món ngon cho bé. Sale sẽ tư vấn thực đơn và báo giá mâm tiệc trực tiếp theo số bàn của gia đình."
         backgroundImage="/assets/spaces/food-seafood-1.jpg"
         breadcrumbs={[{ label: 'Thực đơn' }]}
       />
@@ -108,7 +105,7 @@ export default function MenuPage() {
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 space-y-10">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-semibold tracking-[0.22em] uppercase text-palace-emerald">
-              [ GỢI Ý NGÂN SÁCH ]
+              [ GỢI Ý MÂM TIỆC THEO QUY MÔ ]
             </p>
             <h2 className="font-serif text-3xl sm:text-[40px] font-medium text-stone-900">
               Tham khảo 3 nhóm Set Menu tiệc phổ biến
@@ -126,7 +123,6 @@ export default function MenuPage() {
                     {set.badge}
                   </span>
                   <h3 className="font-serif text-2xl font-semibold text-stone-900">{set.name}</h3>
-                  <p className="text-sm font-bold text-palace-emerald">{set.price}</p>
                   <ul className="space-y-2 pt-2 text-xs sm:text-sm text-stone-600">
                     {set.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2">
