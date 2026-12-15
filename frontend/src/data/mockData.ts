@@ -128,27 +128,32 @@ export const BRAND_INFO = {
   },
 }
 
-// Bộ ảnh Hero đồng nhất 100% về tiệc Thôi nôi & Sinh nhật bé tại Lưu Gia Palace
+// Bộ ảnh Hero đồng nhất về tiệc Thôi nôi, Sinh nhật bé & không gian sang trọng tại Lưu Gia Palace
 export const HERO_SLIDES = [
   {
     id: 'slide-1',
     image: '/assets/decor/decor-01.jpg',
-    caption: 'Không gian tiệc thôi nôi bé gái concept Lâu Đài Hồng in tên bé miễn phí tại Lưu Gia Palace',
+    caption: 'Tiệc thôi nôi bé gái concept Lâu Đài Hồng in tên bé miễn phí',
   },
   {
     id: 'slide-2',
-    image: '/assets/decor/decor-07.jpg',
-    caption: 'Tiệc sinh nhật & thôi nôi dưới ánh đèn chùm pha lê và cửa kính view thành phố Hải Phòng',
+    image: '/assets/spaces/hall-grand-1.jpg',
+    caption: 'Đại sảnh tiệc đèn chùm pha lê sang trọng tại Lưu Gia Palace',
   },
   {
     id: 'slide-3',
-    image: '/assets/decor/decor-05.jpg',
-    caption: 'Phòng tiệc tường xanh phào vàng sang trọng, trọn gói Decor 0đ cho bé trai & bé gái',
+    image: '/assets/decor/decor-07.jpg',
+    caption: 'Tiệc thôi nôi & sinh nhật dưới ánh đèn chùm và view kính thành phố',
   },
   {
     id: 'slide-4',
+    image: '/assets/decor/decor-05.jpg',
+    caption: 'Phòng tiệc tường xanh phào vàng sang trọng, trọn gói Decor 0đ',
+  },
+  {
+    id: 'slide-5',
     image: '/assets/spaces/vip-room-4.jpg',
-    caption: 'Phòng VIP riêng tư ấm cúng setup sẵn phông bóng sinh nhật cho đại gia đình',
+    caption: 'Phòng VIP riêng tư ấm cúng setup sẵn phông bóng sinh nhật gia đình',
   },
 ]
 

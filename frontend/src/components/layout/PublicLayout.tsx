@@ -7,7 +7,7 @@ import {
   FiX,
 } from 'react-icons/fi'
 import { LuCrown } from 'react-icons/lu'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { BRAND_INFO } from '../../data/mockData'
 
 const HEADER_NAV_ITEMS = [
@@ -19,6 +19,8 @@ const HEADER_NAV_ITEMS = [
 ]
 
 export default function PublicLayout() {
+  const location = useLocation()
+  const isHomePage = location.pathname === '/'
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -58,19 +60,19 @@ export default function PublicLayout() {
             : 'border-white/10'
         }`}
       >
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 xl:px-10 h-[76px] flex items-center justify-between gap-4">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-[76px] flex items-center justify-between gap-3 lg:gap-4">
           {/* Logo bên trái */}
           <Link to="/" className="flex flex-col items-start group shrink-0">
-            <span className="font-serif text-xl sm:text-[23px] font-semibold tracking-wider text-palace-gold whitespace-nowrap leading-none">
+            <span className="font-serif text-xl sm:text-[22px] xl:text-[23px] font-semibold tracking-wider text-palace-gold whitespace-nowrap leading-none">
               LƯU GIA PALACE
             </span>
-            <span className="mt-1 text-[9.5px] tracking-[0.22em] uppercase text-stone-300 font-medium whitespace-nowrap">
+            <span className="mt-1 text-[9px] xl:text-[9.5px] tracking-[0.2em] xl:tracking-[0.22em] uppercase text-stone-300 font-medium whitespace-nowrap">
               TIỆC THÔI NÔI · SINH NHẬT BÉ
             </span>
           </Link>
 
-          {/* Menu phẳng gọn giữa Header (Desktop xl+): Giới thiệu · Ưu đãi · Bảng giá · Mẫu decor · Phòng tiệc · Thực đơn · Đánh giá */}
-          <nav className="hidden xl:flex items-center gap-6 text-[13.5px] font-medium whitespace-nowrap">
+          {/* Menu ngang phẳng luôn hiển thị trên mọi màn hình Laptop (lg: 1024px+): Giới thiệu · Ưu đãi · Phòng tiệc · Thực đơn · Đánh giá */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-[13px] xl:text-[13.5px] font-medium whitespace-nowrap">
             {HEADER_NAV_ITEMS.map((item) => (
               <NavLink key={item.to} to={item.to} className={navLinkClass}>
                 {item.label}
@@ -78,24 +80,24 @@ export default function PublicLayout() {
             ))}
           </nav>
 
-          {/* Hotline + CTA Gold bên phải */}
-          <div className="hidden xl:flex items-center gap-4 shrink-0">
+          {/* Hotline + CTA Gold bên phải (luôn hiển thị từ lg: 1024px+) */}
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
             <a
               href={`tel:${BRAND_INFO.hotlinePrimary.replace(/\s/g, '')}`}
-              className="text-[13.5px] font-semibold text-stone-100 hover:text-palace-gold transition-colors whitespace-nowrap"
+              className="text-[13px] xl:text-[13.5px] font-semibold text-stone-100 hover:text-palace-gold transition-colors whitespace-nowrap"
             >
               {BRAND_INFO.hotlinePrimary}
             </a>
             <Link
               to="/lien-he"
-              className="px-5 py-2.5 rounded-full bg-palace-gold hover:bg-[#e1bd48] text-palace-dark font-bold text-xs tracking-wide uppercase transition-colors shadow-md whitespace-nowrap"
+              className="px-4 xl:px-5 py-2.5 rounded-full bg-palace-gold hover:bg-[#e1bd48] text-palace-dark font-bold text-[11.5px] xl:text-xs tracking-wide uppercase transition-colors shadow-md whitespace-nowrap"
             >
               Đặt bàn ngay
             </Link>
           </div>
 
-          {/* Mobile controls (< xl) */}
-          <div className="flex items-center gap-2 xl:hidden shrink-0">
+          {/* Mobile / Tablet controls (< lg: dưới 1024px) */}
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
             <Link
               to="/lien-he"
               className="px-3.5 py-2 rounded-full bg-palace-gold text-palace-dark text-[11px] font-bold uppercase tracking-wide whitespace-nowrap shrink-0"
@@ -117,7 +119,7 @@ export default function PublicLayout() {
 
       {/* 1B. MOBILE NAVIGATION DRAWER */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           <button
             type="button"
             aria-label="Đóng nền menu"
@@ -203,8 +205,9 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      {/* 3. FOOTER TẬP TRUNG TIỆC SINH NHẬT BÉ TRAI / BÉ GÁI & ƯU ĐÃI */}
-      <footer className="bg-[#04140F] text-stone-300 pt-14 pb-36 lg:pb-14 border-t border-white/10">
+      {/* 3. FOOTER (hiển thị trên các trang con; Trang chủ giữ trọn 1 màn hình mở tối giản) */}
+      {!isHomePage && (
+        <footer className="bg-[#04140F] text-stone-300 pt-14 pb-36 lg:pb-14 border-t border-white/10">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
             {/* Cột 1: KẾT NỐI */}
@@ -269,11 +272,11 @@ export default function PublicLayout() {
                 </li>
                 <li>
                   <Link
-                    to="/bang-gia"
+                    to="/uu-dai"
                     className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                   >
                     <FiChevronRight className="w-3.5 h-3.5 text-palace-emerald shrink-0" />
-                    <span>Bảng giá thành mẫu Decor</span>
+                    <span>Ưu đãi đặc quyền không phụ phí</span>
                   </Link>
                 </li>
                 <li>
@@ -342,6 +345,7 @@ export default function PublicLayout() {
           </div>
         </div>
       </footer>
+      )}
 
       {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (ZALO XANH + GỌI ĐIỆN CORAL) */}
       <div className="fixed bottom-20 right-4 lg:bottom-8 lg:right-6 z-40 flex flex-col items-center gap-2.5">
