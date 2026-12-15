@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FiArrowRight, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { BRAND_INFO } from '../../data/mockData'
@@ -163,7 +163,16 @@ export function PandoraHallsBand() {
 
 export function PandoraServicesBand() {
   const [slideIdx, setSlideIdx] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
   const current = SERVICE_SLIDES[slideIdx] ?? SERVICE_SLIDES[0]
+
+  useEffect(() => {
+    if (isPaused) return
+    const timer = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % SERVICE_SLIDES.length)
+    }, 5200)
+    return () => window.clearInterval(timer)
+  }, [isPaused])
 
   const handlePrev = () => {
     setSlideIdx((prev) => (prev - 1 + SERVICE_SLIDES.length) % SERVICE_SLIDES.length)
@@ -174,7 +183,11 @@ export function PandoraServicesBand() {
   }
 
   return (
-    <section className="relative bg-[#072017] text-white border-t border-white/10 overflow-hidden">
+    <section
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative bg-[#072017] text-white border-t border-white/10 overflow-hidden"
+    >
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] lg:min-h-[620px]">
         {/* Cột ảnh lớn bên trái (~70%) chuẩn Pandora DỊCH VỤ */}
         <div className="lg:col-span-8 relative min-h-[340px] sm:min-h-[420px] lg:min-h-full overflow-hidden">
@@ -229,24 +242,9 @@ export function PandoraServicesBand() {
 
           {/* Thẻ kính mờ tràn sang bên trái ảnh */}
           <div className="relative z-10 w-full lg:-ml-24 rounded-xl bg-[#051a13]/88 backdrop-blur-md border border-palace-gold/30 p-7 sm:p-9 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-stone-400">
-                0{slideIdx + 1} / 0{SERVICE_SLIDES.length}
-              </span>
-              <div className="flex items-center gap-1.5">
-                {SERVICE_SLIDES.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    aria-label={s.title}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === slideIdx ? 'w-6 bg-palace-gold' : 'w-2 bg-white/25 hover:bg-white/50'
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
+            <span className="block text-[11px] font-semibold tracking-[0.22em] uppercase text-stone-400">
+              0{slideIdx + 1} / 0{SERVICE_SLIDES.length}
+            </span>
 
             <h2 className="font-serif text-3xl sm:text-4xl font-medium tracking-wide text-palace-gold">
               {current.title}

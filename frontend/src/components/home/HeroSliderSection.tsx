@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { FiChevronDown, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { FiChevronDown } from 'react-icons/fi'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAppStore } from '../../context/useAppStore'
 import { HERO_SLIDES } from '../../data/mockData'
@@ -20,7 +20,6 @@ export default function HeroSliderSection() {
   const navigate = useNavigate()
 
   const [activeIndex, setActiveIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
 
   // Quick booking bar state
   const [partyDate, setPartyDate] = useState('2026-12-20')
@@ -29,20 +28,11 @@ export default function HeroSliderSection() {
   const [phone, setPhone] = useState('')
 
   useEffect(() => {
-    if (isPaused) return
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length)
-    }, 5000)
+    }, 4500)
     return () => window.clearInterval(timer)
-  }, [isPaused])
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
-  }
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length)
-  }
+  }, [])
 
   const handleQuickSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -90,12 +80,8 @@ export default function HeroSliderSection() {
   }
 
   return (
-    <section
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full min-h-[600px] sm:min-h-[650px] lg:min-h-[calc(100vh-77px)] overflow-hidden bg-[#062119] group flex flex-col justify-between"
-    >
-      {/* Cross-fade ảnh tiệc Sinh nhật, Thôi nôi & Đại sảnh thực tế */}
+    <section className="relative w-full min-h-[600px] sm:min-h-[650px] lg:min-h-[calc(100vh-77px)] overflow-hidden bg-[#062119] flex flex-col justify-between">
+      {/* Cross-fade ảnh tiệc Sinh nhật, Thôi nôi & Đại sảnh tự chạy liên tục */}
       {HERO_SLIDES.map((slide, idx) => (
         <img
           key={slide.id}
@@ -110,24 +96,6 @@ export default function HeroSliderSection() {
       {/* Lớp phủ xanh ngọc hoàng gia sâu chuẩn mẫu gốc */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#051F17]/95 via-[#07291F]/84 to-[#051F17]/72 pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#041812] via-transparent to-[#041812]/55 pointer-events-none" />
-
-      {/* Nút điều hướng Slide trái/phải */}
-      <button
-        type="button"
-        onClick={handlePrev}
-        aria-label="Ảnh trước"
-        className="hidden sm:flex absolute left-4 lg:left-7 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-palace-emerald/90 text-white border border-white/20 backdrop-blur-xs items-center justify-center opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-      >
-        <FiChevronLeft className="w-5 h-5" />
-      </button>
-      <button
-        type="button"
-        onClick={handleNext}
-        aria-label="Ảnh tiếp theo"
-        className="hidden sm:flex absolute right-4 lg:right-7 top-[42%] -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-palace-emerald/90 text-white border border-white/20 backdrop-blur-xs items-center justify-center opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-      >
-        <FiChevronRight className="w-5 h-5" />
-      </button>
 
       {/* Khối nội dung chính phía trên */}
       <div className="relative z-10 max-w-[1280px] w-full mx-auto px-6 lg:px-10 pt-14 sm:pt-18 lg:pt-20 pb-10">
@@ -178,7 +146,7 @@ export default function HeroSliderSection() {
       </div>
 
       {/* Thanh giữ ngày & nhận báo giá nhanh màu trắng nổi đáy Hero */}
-      <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-6 lg:px-10 pb-8 sm:pb-10 space-y-3">
+      <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-6 lg:px-10 pb-8 sm:pb-10">
         <form
           onSubmit={handleQuickSubmit}
           className="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border border-palace-gold/30 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end"
@@ -263,24 +231,6 @@ export default function HeroSliderSection() {
             </button>
           </div>
         </form>
-
-        {/* Chấm chuyển slide nhỏ tinh tế */}
-        <div className="flex items-center justify-between text-[11px] text-stone-400 px-1">
-          <span className="truncate">{HERO_SLIDES[activeIndex].caption}</span>
-          <div className="flex items-center gap-1.5 shrink-0 ml-4">
-            {HERO_SLIDES.map((s, idx) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`Xem ảnh ${idx + 1}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === activeIndex ? 'w-6 bg-palace-gold' : 'w-2 bg-white/30 hover:bg-white/60'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )
