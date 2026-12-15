@@ -1,104 +1,64 @@
 import { useState } from 'react'
-import { FiChevronLeft, FiChevronRight, FiGift, FiLayers, FiUsers } from 'react-icons/fi'
-import { LuCircleDot } from 'react-icons/lu'
+import { FiChevronLeft, FiChevronRight, FiMaximize2, FiUser } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { useAppStore } from '../../context/useAppStore'
-
-type FilterMode = 'all' | 'vip' | 'hall'
+import { getRoomSpecs } from '../../data/mockData'
 
 export default function HallSystemSection() {
   const { rooms } = useAppStore()
-  const [filterMode, setFilterMode] = useState<FilterMode>('all')
-  const [activeIndex, setActiveIndex] = useState(3) // Mặc định Spotlight: Hội Trường Lớn HTL
+  const [activeIndex, setActiveIndex] = useState(3) // Mặc định chính giữa: Hội Trường Lớn HTL
 
-  const filteredRooms = rooms.filter((room) => {
-    if (filterMode === 'all') return true
-    return room.category === filterMode
-  })
+  if (rooms.length === 0) return null
 
-  const safeList = filteredRooms.length > 0 ? filteredRooms : rooms
-  const safeIndex = activeIndex % safeList.length
-  const centerRoom = safeList[safeIndex]
-  const leftIndex = (safeIndex - 1 + safeList.length) % safeList.length
-  const rightIndex = (safeIndex + 1) % safeList.length
-  const leftRoom = safeList[leftIndex]
-  const rightRoom = safeList[rightIndex]
-
-  const handleSelectFilter = (mode: FilterMode) => {
-    setFilterMode(mode)
-    setActiveIndex(0)
-  }
+  const safeIndex = activeIndex % rooms.length
+  const centerRoom = rooms[safeIndex]
+  const leftIndex = (safeIndex - 1 + rooms.length) % rooms.length
+  const rightIndex = (safeIndex + 1) % rooms.length
+  const leftRoom = rooms[leftIndex]
+  const rightRoom = rooms[rightIndex]
+  const centerSpecs = getRoomSpecs(centerRoom)
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + safeList.length) % safeList.length)
+    setActiveIndex((prev) => (prev - 1 + rooms.length) % rooms.length)
   }
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % safeList.length)
+    setActiveIndex((prev) => (prev + 1) % rooms.length)
   }
 
-  const vipCount = rooms.filter((r) => r.category === 'vip').length
-  const hallCount = rooms.filter((r) => r.category === 'hall').length
-
-  const filterTabs: { id: FilterMode; label: string }[] = [
-    { id: 'all', label: `Tất cả ${rooms.length} không gian` },
-    { id: 'vip', label: `Tầng 1 & 6: ${vipCount} Phòng VIP (6–20 ng)` },
-    { id: 'hall', label: `Tầng 5 & 7: ${hallCount} Hội trường (≤50 & >50 khách)` },
-  ]
-
   return (
-    <section id="he-thong-phong" className="py-20 lg:py-24 bg-editorial-gray overflow-hidden">
-      {/* 1. Header 2 cột & Bộ lọc nhanh */}
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <div className="lg:col-span-4">
-          <p className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.22em] uppercase text-palace-emerald">
-            <LuCircleDot className="w-3.5 h-3.5 shrink-0" />
+    <section id="he-thong-phong" className="py-18 lg:py-28 bg-[#f3f4f4] overflow-hidden">
+      {/* 1. Header 2 cột tinh giản chuẩn lachongpalace.vn */}
+      <div className="max-w-[1280px] mx-auto px-6 lg:px-10 pb-10 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="lg:col-span-3">
+          <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium tracking-[0.14em] uppercase text-stone-700">
+            <span className="w-1.5 h-1.5 rounded-full bg-palace-emerald shrink-0" />
             <span>CENTRAL SYSTEM</span>
           </p>
-          <div className="mt-3 w-full h-[1.5px] bg-palace-emerald/80" />
+          <div className="mt-2.5 w-full h-[1px] bg-palace-emerald" />
         </div>
 
-        <div className="lg:col-span-8 space-y-4">
-          <h2 className="font-serif text-3xl sm:text-[42px] leading-tight font-medium text-stone-900">
-            Hệ thống phòng tiệc &amp; Phòng VIP (Tầng 1 &amp; Tầng 5 – 7)
+        <div className="lg:col-span-9 lg:pl-6">
+          <h2 className="font-serif text-3xl sm:text-[42px] leading-tight font-normal text-stone-900">
+            Hệ thống phòng tiệc
           </h2>
-          <p className="text-sm sm:text-[15px] text-stone-600 max-w-2xl">
-            {rooms.length} không gian tiêu chuẩn sang trọng đáp ứng trọn vẹn từ tiệc sinh nhật gia
-            đình VIP 6 người tại Tầng 1 đến đại tiệc thôi nôi 300 khách trên Tầng 5 &amp; Tầng 7.
+          <p className="mt-3.5 text-sm sm:text-[15px] leading-7 text-stone-600 max-w-2xl">
+            Hệ thống {rooms.length} phòng tiệc &amp; phòng VIP đa dạng sức chứa tại Lưu Gia Palace
+            đáp ứng trọn vẹn từ tiệc sinh nhật gia đình ấm cúng đến đại tiệc thôi nôi quy mô lớn tại
+            Hải Phòng.
           </p>
-
-          {/* Bộ nút lọc nhanh */}
-          <div className="pt-1 flex flex-wrap items-center gap-2.5">
-            {filterTabs.map((tab) => {
-              const isActive = filterMode === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleSelectFilter(tab.id)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-[13px] transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-palace-emerald text-white font-semibold shadow-sm'
-                      : 'bg-white text-stone-600 border border-stone-200 hover:border-palace-emerald'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              )
-            })}
-          </div>
         </div>
       </div>
 
-      {/* 2. Carousel 3-Up Spotlight */}
-      <div className="mt-12 max-w-[1440px] mx-auto px-4 sm:px-8 relative">
-        {safeList.length > 1 && (
+      {/* 2. Slider 3 ảnh ngang tràn viền chuẩn lachongpalace.vn */}
+      <div className="relative w-full group/slider">
+        {rooms.length > 1 && (
           <>
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Phòng trước đó"
-              className="hidden sm:flex absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-palace-emerald hover:text-white text-stone-800 border border-stone-200 shadow-lg items-center justify-center transition-colors cursor-pointer"
+              className="hidden lg:flex absolute left-4 top-[215px] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-palace-emerald hover:text-white text-stone-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all cursor-pointer"
             >
               <FiChevronLeft className="w-5 h-5" />
             </button>
@@ -106,108 +66,82 @@ export default function HallSystemSection() {
               type="button"
               onClick={handleNext}
               aria-label="Phòng tiếp theo"
-              className="hidden sm:flex absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 hover:bg-palace-emerald hover:text-white text-stone-800 border border-stone-200 shadow-lg items-center justify-center transition-colors cursor-pointer"
+              className="hidden lg:flex absolute right-4 top-[215px] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-palace-emerald hover:text-white text-stone-800 shadow-lg items-center justify-center opacity-0 group-hover/slider:opacity-100 transition-all cursor-pointer"
             >
               <FiChevronRight className="w-5 h-5" />
             </button>
           </>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Thẻ phụ bên trái (click để xoay vào trung tâm) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-2.5 items-start">
+          {/* Ảnh phụ bên trái — ảnh sạch nguyên bản, click để xoay vào giữa */}
           <button
             type="button"
             onClick={() => setActiveIndex(leftIndex)}
-            className="hidden lg:flex lg:col-span-3 relative h-[390px] rounded-2xl overflow-hidden opacity-65 hover:opacity-95 transition-all group cursor-pointer text-left"
+            aria-label={`Xem ${leftRoom.name}`}
+            className="hidden lg:block h-[430px] w-full overflow-hidden bg-stone-200 cursor-pointer group"
           >
             <img
               src={leftRoom.coverImage}
               alt={leftRoom.name}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 text-white">
-              <p className="text-xs uppercase tracking-wider text-palace-gold">
-                Tầng {leftRoom.floor} · {leftRoom.capacityLabel}
-              </p>
-              <h3 className="mt-1 font-serif text-2xl font-medium">{leftRoom.name}</h3>
-            </div>
           </button>
 
-          {/* Thẻ Spotlight trung tâm */}
-          <div className="lg:col-span-6 relative h-[430px] sm:h-[480px] rounded-2xl overflow-hidden shadow-2xl group border border-palace-gold/25">
-            <img
-              src={centerRoom.coverImage}
-              alt={centerRoom.name}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+          {/* Ảnh trung tâm đang chọn + Hộp trắng nổi tràn xuống dưới đáy ảnh */}
+          <div className="relative pb-2">
+            <div className="h-[340px] sm:h-[430px] w-full overflow-hidden bg-stone-200">
+              <img
+                src={centerRoom.coverImage}
+                alt={centerRoom.name}
+                className="w-full h-full object-cover transition-transform duration-700"
+              />
+            </div>
 
-            <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-palace-dark/80 backdrop-blur-xs text-palace-gold text-xs font-semibold border border-palace-gold/40">
-              {safeIndex + 1} / {safeList.length} · Mã {centerRoom.code}
-            </span>
-
-            {/* Floating White Spec Card */}
-            <div className="absolute bottom-4 sm:bottom-5 inset-x-3.5 sm:inset-x-8 bg-white/97 backdrop-blur-sm rounded-xl shadow-2xl p-4 sm:p-6 border border-stone-100">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-palace-emerald">
-                    {centerRoom.category === 'hall'
-                      ? 'ĐẠI SẢNH TIỆC THÔI NÔI & SINH NHẬT'
-                      : 'PHÒNG VIP RIÊNG TƯ'}
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-[28px] font-semibold text-stone-900">
-                    {centerRoom.name} (Tầng {centerRoom.floor})
-                  </h3>
-                </div>
+            {/* White Floating Spec Box chuẩn Lạc Hồng Palace */}
+            <div className="-mt-14 mx-4 sm:mx-6 relative z-10 bg-white rounded-md px-5 py-5 text-center shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <h3 className="font-serif text-xl sm:text-2xl font-normal text-stone-900">
+                  {centerRoom.name}
+                </h3>
                 <Link
                   to={`/rooms/${centerRoom.slug}`}
-                  className="px-5 py-2.5 rounded-lg bg-palace-emerald text-white text-xs sm:text-sm font-semibold hover:bg-palace-green transition-colors shadow-xs"
+                  className="px-4 py-1.5 rounded bg-palace-emerald hover:bg-palace-green text-white text-sm font-medium transition-colors"
                 >
-                  Xem chi tiết
+                  Xem ngay
                 </Link>
               </div>
 
-              <div className="mt-3.5 pt-3.5 border-t border-stone-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-[13px] text-stone-600">
-                <span className="inline-flex items-center gap-1.5">
-                  <FiLayers className="w-4 h-4 text-palace-emerald shrink-0" />
-                  Tầng {centerRoom.floor}
+              <div className="mt-3 flex items-center justify-center gap-7 text-sm sm:text-[15px] text-stone-700">
+                <span className="inline-flex items-center gap-2">
+                  <FiMaximize2 className="w-4 h-4 text-palace-emerald shrink-0" />
+                  <span>{centerSpecs.area}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <FiUsers className="w-4 h-4 text-palace-emerald shrink-0" />
-                  {centerRoom.capacityLabel}
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-medium text-palace-emerald">
-                  <FiGift className="w-4 h-4 shrink-0" />
-                  <span className="line-clamp-1">{centerRoom.highlightPerk}</span>
+                <span className="inline-flex items-center gap-2">
+                  <FiUser className="w-4 h-4 text-palace-emerald shrink-0" />
+                  <span>{centerRoom.maxCapacity} khách</span>
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Thẻ phụ bên phải (click để xoay vào trung tâm) */}
+          {/* Ảnh phụ bên phải — ảnh sạch nguyên bản, click để xoay vào giữa */}
           <button
             type="button"
             onClick={() => setActiveIndex(rightIndex)}
-            className="hidden lg:flex lg:col-span-3 relative h-[390px] rounded-2xl overflow-hidden opacity-65 hover:opacity-95 transition-all group cursor-pointer text-left"
+            aria-label={`Xem ${rightRoom.name}`}
+            className="hidden lg:block h-[430px] w-full overflow-hidden bg-stone-200 cursor-pointer group"
           >
             <img
               src={rightRoom.coverImage}
               alt={rightRoom.name}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 text-white">
-              <p className="text-xs uppercase tracking-wider text-palace-gold">
-                Tầng {rightRoom.floor} · {rightRoom.capacityLabel}
-              </p>
-              <h3 className="mt-1 font-serif text-2xl font-medium">{rightRoom.name}</h3>
-            </div>
           </button>
         </div>
 
-        {/* Điều hướng gọn trên Mobile (< sm) */}
-        <div className="mt-4 flex sm:hidden items-center justify-center gap-3">
+        {/* Nút chuyển phòng gọn cho Mobile (< lg) */}
+        <div className="mt-5 flex lg:hidden items-center justify-center gap-3">
           <button
             type="button"
             onClick={handlePrev}
@@ -217,7 +151,7 @@ export default function HallSystemSection() {
             <FiChevronLeft className="w-4 h-4" />
           </button>
           <span className="text-xs font-medium text-stone-600">
-            {safeIndex + 1} / {safeList.length} không gian
+            {safeIndex + 1} / {rooms.length} phòng tiệc
           </span>
           <button
             type="button"

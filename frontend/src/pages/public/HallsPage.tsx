@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { FiCheckCircle, FiGift, FiLayers, FiUsers } from 'react-icons/fi'
 import { Link, useNavigate } from 'react-router-dom'
 import PageHeroBanner from '../../components/common/PageHeroBanner'
 import HallSystemSection from '../../components/home/HallSystemSection'
+import RoomSpecCard from '../../components/rooms/RoomSpecCard'
 import { useAppStore } from '../../context/useAppStore'
 import type { RoomFloor } from '../../data/mockData'
 
@@ -79,76 +79,26 @@ export default function HallsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredRooms.map((room) => (
-              <article
-                key={room.id}
-                className="rounded-2xl overflow-hidden border border-stone-200/80 bg-white shadow-xs hover:shadow-lg transition-all flex flex-col"
-              >
-                <div className="relative h-56 overflow-hidden bg-stone-100">
-                  <img
-                    src={room.coverImage}
-                    alt={room.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-palace-dark/85 text-palace-gold text-xs font-semibold border border-palace-gold/40">
-                    Tầng {room.floor} · {room.code}
-                  </span>
-                  <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/92 text-palace-green text-[11px] font-semibold">
-                    {room.category === 'vip' ? 'Phòng VIP' : 'Hội trường'}
-                  </span>
+              <div key={room.id} className="space-y-2.5">
+                <RoomSpecCard room={room} variant="compact" linkToDetail />
+                <div className="flex items-center justify-between px-1">
+                  <Link
+                    to={`/rooms/${room.slug}`}
+                    className="text-xs sm:text-sm font-semibold text-palace-emerald hover:underline"
+                  >
+                    Xem ảnh &amp; chi tiết {room.code} →
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => handleBookRoom(room.code, room.category)}
+                    className="px-4 py-2 rounded-lg bg-palace-emerald hover:bg-palace-green text-white text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Giữ phòng này
+                  </button>
                 </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <h3 className="font-serif text-2xl font-semibold text-stone-900">{room.name}</h3>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-stone-600">
-                      <span className="inline-flex items-center gap-1">
-                        <FiLayers className="w-3.5 h-3.5 text-palace-emerald" />
-                        Tầng {room.floor}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <FiUsers className="w-3.5 h-3.5 text-palace-emerald" />
-                        {room.capacityLabel}
-                      </span>
-                    </div>
-                    <p className="text-xs text-stone-500 leading-relaxed line-clamp-2">
-                      {room.tagline}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {room.amenities.slice(0, 3).map((a) => (
-                        <span
-                          key={a}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-editorial-cream text-[11px] text-stone-700"
-                        >
-                          <FiCheckCircle className="w-3 h-3 text-palace-emerald shrink-0" />
-                          {a}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="text-[11.5px] font-medium text-amber-800 flex items-start gap-1.5 pt-1">
-                      <FiGift className="w-3.5 h-3.5 text-palace-gold shrink-0 mt-0.5" />
-                      <span>{room.highlightPerk}</span>
-                    </p>
-                  </div>
-
-                  <div className="pt-3.5 border-t border-stone-100 flex items-center justify-between gap-2">
-                    <Link
-                      to={`/rooms/${room.slug}`}
-                      className="text-xs sm:text-sm font-semibold text-palace-emerald hover:underline"
-                    >
-                      Xem chi tiết →
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => handleBookRoom(room.code, room.category)}
-                      className="px-3.5 py-2 rounded-lg bg-palace-emerald hover:bg-palace-green text-white text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      Giữ phòng này
-                    </button>
-                  </div>
-                </div>
-              </article>
+              </div>
             ))}
           </div>
         </div>

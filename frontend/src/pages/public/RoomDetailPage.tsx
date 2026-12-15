@@ -12,19 +12,24 @@ import {
   FiPhoneCall,
   FiUsers,
   FiX,
-  FiZoomIn,
 } from 'react-icons/fi'
 import { Link, useParams } from 'react-router-dom'
+import RoomSpecCard from '../../components/rooms/RoomSpecCard'
 import { useAppStore } from '../../context/useAppStore'
 import {
   BRAND_INFO,
-  FLOOR_DIRECTORY,
   TIME_SLOTS,
   type RoomFloor,
   type RoomItem,
 } from '../../data/mockData'
 
-const FLOOR_NUMBERS: RoomFloor[] = [1, 5, 6, 7]
+const FLOOR_FILTER_TABS: { id: 'all' | RoomFloor; label: string }[] = [
+  { id: 'all', label: 'Tất cả phòng khác' },
+  { id: 1, label: 'Tầng 1 (VIP)' },
+  { id: 5, label: 'Tầng 5 (Hội trường)' },
+  { id: 6, label: 'Tầng 6 (VIP)' },
+  { id: 7, label: 'Tầng 7 (Hội trường)' },
+]
 
 function isValidVietnamesePhone(phone: string): boolean {
   const cleaned = phone.replace(/[\s.-]/g, '')
@@ -52,16 +57,16 @@ export default function RoomDetailPage() {
 function RoomDetailView({ room }: { room: RoomItem }) {
   const { rooms, decorGallery, addInquiry, pushToast } = useAppStore()
   const galleryImages = [room.coverImage, ...room.gallery].slice(0, 4)
-  const relatedRooms = rooms.filter((r) => r.id !== room.id).slice(0, 3)
 
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [selectedDirectoryFloor, setSelectedDirectoryFloor] = useState<'all' | RoomFloor>('all')
 
-  const directoryRooms =
+  const otherRooms = rooms.filter((r) => r.id !== room.id)
+  const comparedRooms =
     selectedDirectoryFloor === 'all'
-      ? rooms
-      : rooms.filter((r) => r.floor === selectedDirectoryFloor)
+      ? otherRooms.slice(0, 4)
+      : otherRooms.filter((r) => r.floor === selectedDirectoryFloor)
 
   // Quick inquiry form state
   const [customerName, setCustomerName] = useState('')
@@ -171,26 +176,16 @@ function RoomDetailView({ room }: { room: RoomItem }) {
               <p className="text-[15px] leading-relaxed text-stone-600">{room.description}</p>
             </div>
 
-            {/* Ảnh chính & bộ ảnh phụ tương tác */}
-            <div className="space-y-3">
-              <button
-                type="button"
-                onClick={() => setIsLightboxOpen(true)}
-                className="relative w-full overflow-hidden rounded-2xl h-[280px] sm:h-[430px] bg-stone-100 shadow-md group cursor-zoom-in block text-left"
-              >
-                <img
-                  src={galleryImages[activeImageIndex] ?? room.coverImage}
-                  alt={room.name}
-                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
-                />
-                <span className="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-xs text-white text-xs font-medium inline-flex items-center gap-1.5">
-                  <FiZoomIn className="w-3.5 h-3.5" />
-                  <span>
-                    Ảnh {activeImageIndex + 1} / {galleryImages.length}
-                  </span>
-                </span>
-              </button>
+            {/* Bảng ảnh & thông số kỹ thuật chuẩn mẫu Lạc Hồng Palace */}
+            <div className="space-y-3.5">
+              <RoomSpecCard
+                room={room}
+                activeImage={galleryImages[activeImageIndex] ?? room.coverImage}
+                variant="hero"
+                onZoomClick={() => setIsLightboxOpen(true)}
+              />
 
+              {/* Bộ ảnh phụ chuyển góc chụp thực tế */}
               <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
                 {galleryImages.map((img, idx) => (
                   <button
@@ -330,7 +325,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                     <select
                       value={timeSlot}
                       onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full h-11 pl-3 pr-8 rounded-lg bg-white border border-stone-200 text-xs sm:text-sm text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                      className="w-full h-11 pl-3 pr-8 rounded-lg bg-white border border-stone-200 text-xs sm:text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                     >
                       {TIME_SLOTS.map((slot) => (
                         <option key={slot} value={slot}>
@@ -377,175 +372,52 @@ function RoomDetailView({ room }: { room: RoomItem }) {
           </aside>
         </div>
 
-        {/* Khám phá các không gian khác */}
-        <section className="mt-14 pt-10 border-t border-stone-200/80 space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        {/* So sánh thông số các sảnh tiệc & Phòng VIP khác (lưới 2 cột chuẩn ảnh mẫu) */}
+        <section className="mt-14 pt-10 border-t border-stone-200/80 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-palace-emerald">
-                KHÔNG GIAN KHÁC
+                SO SÁNH THÔNG SỐ CÁC PHÒNG KHÁC
               </p>
               <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-                Tham khảo thêm các phòng tiệc &amp; Phòng VIP
+                Tham khảo thêm các sảnh tiệc &amp; Phòng VIP theo tầng
               </h2>
             </div>
+
             <Link
               to="/he-thong-phong"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-palace-emerald hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-palace-emerald hover:underline shrink-0"
             >
               <span>Xem đủ {rooms.length} không gian</span>
               <FiArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {relatedRooms.map((item) => (
-              <Link
-                key={item.id}
-                to={`/rooms/${item.slug}`}
-                className="group rounded-2xl overflow-hidden border border-stone-200/80 bg-white hover:border-palace-emerald/50 hover:shadow-md transition-all"
-              >
-                <div className="aspect-[16/10] overflow-hidden bg-stone-100">
-                  <img
-                    src={item.coverImage}
-                    alt={item.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-4 space-y-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-palace-emerald">
-                    Tầng {item.floor} · {item.capacityLabel}
-                  </p>
-                  <h3 className="font-serif text-xl font-semibold text-stone-900 group-hover:text-palace-emerald transition-colors">
-                    {item.name}
-                  </h3>
-                </div>
-              </Link>
-            ))}
+          {/* Bộ lọc theo tầng */}
+          <div className="flex flex-wrap items-center gap-2">
+            {FLOOR_FILTER_TABS.map((tab) => {
+              const isSelected = selectedDirectoryFloor === tab.id
+              return (
+                <button
+                  key={String(tab.id)}
+                  type="button"
+                  onClick={() => setSelectedDirectoryFloor(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-palace-emerald text-white shadow-xs'
+                      : 'bg-editorial-gray text-stone-600 border border-stone-200 hover:border-palace-emerald'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              )
+            })}
           </div>
 
-          {/* Danh bạ 4 tầng & Chuyển nhanh giữa 10 phòng (đặt trong trang Chi tiết phòng) */}
-          <div className="mt-10 pt-8 border-t border-stone-200/80 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-palace-emerald">
-                SƠ ĐỒ 4 TẦNG &amp; CHUYỂN NHANH {rooms.length} PHÒNG
-              </p>
-              {selectedDirectoryFloor !== 'all' && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedDirectoryFloor('all')}
-                  className="text-xs font-semibold text-palace-emerald hover:underline cursor-pointer"
-                >
-                  Xem đủ {rooms.length} phòng
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {FLOOR_DIRECTORY.map((floor, idx) => {
-                const floorNum = FLOOR_NUMBERS[idx]
-                const isSelectedFloor = selectedDirectoryFloor === floorNum
-                const floorCount = rooms.filter((r) => r.floor === floorNum).length
-                return (
-                  <button
-                    key={floor.floorLabel}
-                    type="button"
-                    onClick={() =>
-                      setSelectedDirectoryFloor(isSelectedFloor ? 'all' : floorNum)
-                    }
-                    className={`text-left rounded-xl p-4 border transition-all cursor-pointer ${
-                      isSelectedFloor
-                        ? 'bg-palace-dark text-white border-palace-gold shadow-md'
-                        : 'bg-editorial-gray/70 border-stone-200/80 hover:border-palace-emerald/60'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <p
-                        className={`text-[11px] font-semibold tracking-wider uppercase ${
-                          isSelectedFloor ? 'text-palace-gold' : 'text-palace-emerald'
-                        }`}
-                      >
-                        {floor.floorLabel}
-                      </p>
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0 ${
-                          isSelectedFloor
-                            ? 'bg-palace-gold/20 text-palace-gold'
-                            : 'bg-white text-stone-600'
-                        }`}
-                      >
-                        {floorCount} phòng
-                      </span>
-                    </div>
-                    <p
-                      className={`mt-1.5 text-xs leading-relaxed font-medium ${
-                        isSelectedFloor ? 'text-stone-200' : 'text-stone-700'
-                      }`}
-                    >
-                      {floor.roomsSummary}
-                    </p>
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              {directoryRooms.map((item) => {
-                const isCurrent = item.id === room.id
-                return (
-                  <Link
-                    key={item.id}
-                    to={`/rooms/${item.slug}`}
-                    className={`rounded-xl p-3.5 border transition-all flex flex-col justify-between gap-2 ${
-                      isCurrent
-                        ? 'bg-palace-dark text-white border-palace-gold shadow-sm'
-                        : 'bg-white border-stone-200/90 hover:border-palace-emerald hover:shadow-xs'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`px-2 py-0.5 rounded text-[11px] font-bold ${
-                            isCurrent
-                              ? 'bg-palace-gold text-palace-dark'
-                              : 'bg-palace-dark text-palace-gold'
-                          }`}
-                        >
-                          {item.code}
-                        </span>
-                        <span
-                          className={`text-[11px] font-medium ${
-                            isCurrent ? 'text-stone-300' : 'text-stone-500'
-                          }`}
-                        >
-                          Tầng {item.floor}
-                        </span>
-                      </div>
-                      <p
-                        className={`mt-2 font-serif text-base font-semibold ${
-                          isCurrent ? 'text-white' : 'text-stone-900'
-                        }`}
-                      >
-                        {item.name}
-                      </p>
-                      <p
-                        className={`mt-0.5 text-[11.5px] ${
-                          isCurrent ? 'text-stone-300' : 'text-stone-600'
-                        }`}
-                      >
-                        {item.capacityLabel}
-                      </p>
-                    </div>
-                    <span
-                      className={`text-[11.5px] font-semibold ${
-                        isCurrent ? 'text-palace-gold' : 'text-palace-emerald'
-                      }`}
-                    >
-                      {isCurrent ? 'Đang xem phòng này' : 'Xem chi tiết →'}
-                    </span>
-                  </Link>
-                )
-              })}
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {comparedRooms.map((item) => (
+              <RoomSpecCard key={item.id} room={item} variant="compact" linkToDetail />
+            ))}
           </div>
         </section>
       </div>

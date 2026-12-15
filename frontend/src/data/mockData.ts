@@ -1,6 +1,21 @@
 export type RoomFloor = 1 | 5 | 6 | 7
 export type RoomCategory = 'vip' | 'hall'
 
+export interface RoomSpecs {
+  area: string
+  dimensions: string
+  ceilingHeight: string
+  ledResolution: string
+  ledSize: string
+  stageSize: string
+  layouts: {
+    banquet: number
+    classroom: number
+    theater: number
+    uShape: number
+  }
+}
+
 export interface RoomItem {
   id: string
   code: string
@@ -17,6 +32,26 @@ export interface RoomItem {
   highlightPerk: string
   coverImage: string
   gallery: string[]
+  specs?: RoomSpecs
+}
+
+export function getRoomSpecs(room: RoomItem): RoomSpecs {
+  if (room.specs) return room.specs
+  const isHall = room.category === 'hall'
+  return {
+    area: isHall ? `${Math.max(110, Math.round(room.maxCapacity * 1.4))}m²` : `${Math.max(28, room.maxCapacity * 3)}m²`,
+    dimensions: isHall ? '12,0 x 20,0m' : '5,0 x 6,5m',
+    ceilingHeight: isHall ? '3,5m' : '3,0m',
+    ledResolution: isHall ? '1792 x 768' : 'Smart TV 4K 65"',
+    ledSize: isHall ? '500 x 250' : 'Backdrop 220x220',
+    stageSize: isHall ? '650 x 300' : 'Góc Decor riêng',
+    layouts: {
+      banquet: room.maxCapacity,
+      classroom: Math.round(room.maxCapacity * 0.9),
+      theater: Math.round(room.maxCapacity * 1.4),
+      uShape: Math.max(8, Math.round(room.maxCapacity * 0.6)),
+    },
+  }
 }
 
 export interface DecorConcept {
@@ -136,6 +171,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-02.jpg',
     gallery: ['/assets/spaces/vip-room-4.jpg', '/assets/decor/decor-05.jpg', '/assets/decor/decor-11.jpg'],
+    specs: {
+      area: '28m²',
+      dimensions: '4,5 x 6,2m',
+      ceilingHeight: '3,0m',
+      ledResolution: 'Smart TV 4K 55"',
+      ledSize: 'Backdrop 200x220',
+      stageSize: 'Góc Decor mini',
+      layouts: { banquet: 10, classroom: 12, theater: 16, uShape: 10 },
+    },
   },
   {
     id: 'room-v2',
@@ -154,6 +198,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-03.jpg',
     gallery: ['/assets/spaces/vip-room-4.jpg', '/assets/decor/decor-01.jpg', '/assets/decor/decor-06.jpg'],
+    specs: {
+      area: '34m²',
+      dimensions: '5,0 x 6,8m',
+      ceilingHeight: '3,0m',
+      ledResolution: 'Smart TV 4K 65"',
+      ledSize: 'Backdrop 220x220',
+      stageSize: 'Góc Decor riêng',
+      layouts: { banquet: 12, classroom: 16, theater: 20, uShape: 12 },
+    },
   },
   {
     id: 'room-v3',
@@ -172,6 +225,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Chỉ 2–3 bàn đạt bill 6tr nhận ngay trọn gói Decor 0đ',
     coverImage: '/assets/spaces/vip-room-4.jpg',
     gallery: ['/assets/decor/decor-05.jpg', '/assets/decor/decor-01.jpg', '/assets/decor/decor-10.jpg'],
+    specs: {
+      area: '56m²',
+      dimensions: '6,5 x 8,6m',
+      ceilingHeight: '3,1m',
+      ledResolution: 'Smart TV 4K 75"',
+      ledSize: 'Backdrop 280x240',
+      stageSize: 'Bục Decor 300x120',
+      layouts: { banquet: 20, classroom: 24, theater: 36, uShape: 18 },
+    },
   },
   {
     id: 'room-htl',
@@ -190,6 +252,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Decor 0đ (bill ≥ 6tr) + Tặng Chú hề hoạt náo (từ ≥ 6 bàn)',
     coverImage: '/assets/decor/decor-01.jpg',
     gallery: ['/assets/decor/decor-07.jpg', '/assets/decor/decor-08.jpg', '/assets/decor/decor-09.jpg'],
+    specs: {
+      area: '420m²',
+      dimensions: '15,0 x 28,0m',
+      ceilingHeight: '3,6m',
+      ledResolution: '1792 x 768',
+      ledSize: '500 x 250',
+      stageSize: '700 x 300',
+      layouts: { banquet: 300, classroom: 260, theater: 420, uShape: 160 },
+    },
   },
   {
     id: 'room-htn',
@@ -208,6 +279,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Free trọn gói Backdrop Decor 0đ (bill chưa thuế ≥ 6.000.000đ)',
     coverImage: '/assets/decor/decor-07.jpg',
     gallery: ['/assets/decor/decor-08.jpg', '/assets/decor/decor-11.jpg', '/assets/decor/decor-01.jpg'],
+    specs: {
+      area: '115m²',
+      dimensions: '8,5 x 13,5m',
+      ceilingHeight: '3,4m',
+      ledResolution: '1280 x 720',
+      ledSize: '360 x 220',
+      stageSize: '450 x 200',
+      layouts: { banquet: 50, classroom: 60, theater: 90, uShape: 40 },
+    },
   },
   {
     id: 'room-v5',
@@ -226,6 +306,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-05.jpg',
     gallery: ['/assets/decor/decor-06.jpg', '/assets/decor/decor-10.jpg', '/assets/spaces/vip-room-4.jpg'],
+    specs: {
+      area: '30m²',
+      dimensions: '4,8 x 6,2m',
+      ceilingHeight: '3,0m',
+      ledResolution: 'Smart TV 4K 55"',
+      ledSize: 'Backdrop 200x220',
+      stageSize: 'Góc Decor mini',
+      layouts: { banquet: 10, classroom: 12, theater: 16, uShape: 10 },
+    },
   },
   {
     id: 'room-v6',
@@ -244,6 +333,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Free mang rượu nấu, rượu ngâm · Decor 0đ từ bill 6tr',
     coverImage: '/assets/decor/decor-11.jpg',
     gallery: ['/assets/decor/decor-05.jpg', '/assets/decor/decor-02.jpg', '/assets/decor/decor-03.jpg'],
+    specs: {
+      area: '30m²',
+      dimensions: '4,8 x 6,2m',
+      ceilingHeight: '3,0m',
+      ledResolution: 'Smart TV 4K 55"',
+      ledSize: 'Backdrop 200x220',
+      stageSize: 'Góc Decor mini',
+      layouts: { banquet: 10, classroom: 12, theater: 16, uShape: 10 },
+    },
   },
   {
     id: 'room-v7',
@@ -262,6 +360,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Tặng trọn gói Decor 0đ khi tổng bill chưa thuế ≥ 6.000.000đ',
     coverImage: '/assets/decor/decor-09.jpg',
     gallery: ['/assets/decor/decor-07.jpg', '/assets/decor/decor-10.jpg', '/assets/spaces/vip-room-4.jpg'],
+    specs: {
+      area: '58m²',
+      dimensions: '6,8 x 8,5m',
+      ceilingHeight: '3,1m',
+      ledResolution: 'Smart TV 4K 75"',
+      ledSize: 'Backdrop 280x240',
+      stageSize: 'Bục Decor 300x120',
+      layouts: { banquet: 20, classroom: 26, theater: 38, uShape: 20 },
+    },
   },
   {
     id: 'room-htl-2',
@@ -280,6 +387,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Decor 0đ (bill ≥ 6tr) + Tặng Chú hề hoạt náo (từ ≥ 6 bàn)',
     coverImage: '/assets/decor/decor-06.jpg',
     gallery: ['/assets/decor/decor-08.jpg', '/assets/decor/decor-09.jpg', '/assets/decor/decor-01.jpg'],
+    specs: {
+      area: '440m²',
+      dimensions: '15,5 x 28,4m',
+      ceilingHeight: '3,8m',
+      ledResolution: '1792 x 768',
+      ledSize: '520 x 250',
+      stageSize: '750 x 320',
+      layouts: { banquet: 300, classroom: 280, theater: 450, uShape: 180 },
+    },
   },
   {
     id: 'room-htn-2',
@@ -298,6 +414,15 @@ export const MOCK_ROOMS: RoomItem[] = [
     highlightPerk: 'Free trọn gói Backdrop Decor 0đ (bill chưa thuế ≥ 6.000.000đ)',
     coverImage: '/assets/decor/decor-08.jpg',
     gallery: ['/assets/decor/decor-01.jpg', '/assets/decor/decor-09.jpg', '/assets/decor/decor-10.jpg'],
+    specs: {
+      area: '120m²',
+      dimensions: '9,0 x 13,3m',
+      ceilingHeight: '3,4m',
+      ledResolution: '1280 x 720',
+      ledSize: '360 x 220',
+      stageSize: '460 x 200',
+      layouts: { banquet: 50, classroom: 64, theater: 96, uShape: 42 },
+    },
   },
 ]
 
