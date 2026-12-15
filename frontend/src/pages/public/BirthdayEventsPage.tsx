@@ -9,7 +9,7 @@ const WORKFLOW_STEPS = [
   {
     step: '01',
     title: 'Chọn phòng phù hợp quy mô',
-    desc: 'Từ Phòng VIP V1–V7 (1–3 bàn) ấm cúng đến Hội trường HTN/HTL (3–30 bàn) có sân khấu riêng.',
+    desc: 'Từ Phòng VIP V1–V7 (1–3 bàn) ấm cúng đến Hội trường nhỏ & Hội trường lớn (3–30 bàn) có sân khấu riêng.',
   },
   {
     step: '02',

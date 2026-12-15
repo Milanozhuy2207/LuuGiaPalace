@@ -279,7 +279,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 Đặt tư vấn {room.name}
               </h2>
               <p className="mt-1 text-xs font-medium text-amber-800">
-                Đang chọn: Tầng {room.floor} · Mã {room.code} · {room.capacityLabel}
+                Đang chọn: Tầng {room.floor} · {room.name} · {room.capacityLabel}
               </p>
             </div>
 
@@ -475,7 +475,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
           href="#dat-tu-van-phong"
           className="flex-1 py-2.5 rounded-lg bg-palace-coral text-white text-xs font-semibold text-center"
         >
-          Giữ lịch {room.code} (Tầng {room.floor})
+          Giữ lịch {room.name} (Tầng {room.floor})
         </a>
       </div>
     </div>

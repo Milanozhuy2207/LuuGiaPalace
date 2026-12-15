@@ -22,8 +22,8 @@ export default function HomePage() {
       {/* 3. 4 đặc quyền, không phụ phí chuẩn Ảnh 3 */}
       <PerksSection />
 
-      {/* 4. Bảng giá thành mẫu Decor & phụ kiện minh bạch */}
-      <DecorPricingSection />
+      {/* 4. Bảng giá thành mẫu Decor (ẩn bảng phụ kiện đi kèm ở trang chủ) */}
+      <DecorPricingSection showAddonsTable={false} />
 
       {/* 5. Bộ sưu tập Decor 0 Đồng chuẩn Ảnh 2 */}
       <DecorShowcaseSection defaultLimit={8} />

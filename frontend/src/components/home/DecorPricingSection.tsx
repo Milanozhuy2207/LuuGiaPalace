@@ -3,7 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { useAppStore } from '../../context/useAppStore'
 import { DECOR_ADDON_PRICES, DECOR_PRICING_TIERS } from '../../data/mockData'
 
-export default function DecorPricingSection() {
+interface DecorPricingSectionProps {
+  showAddonsTable?: boolean
+}
+
+export default function DecorPricingSection({ showAddonsTable = true }: DecorPricingSectionProps) {
   const { prefillBooking } = useAppStore()
   const navigate = useNavigate()
 
@@ -124,33 +128,35 @@ export default function DecorPricingSection() {
           ))}
         </div>
 
-        {/* Bảng giá hạng mục phụ kiện & dịch vụ tiệc đi kèm */}
-        <div className="rounded-2xl bg-white border border-stone-200/80 shadow-xs overflow-hidden">
-          <div className="px-6 py-4 bg-[#FAF9F5] border-b border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-serif text-xl sm:text-2xl font-semibold text-palace-green">
-              Bảng giá chi tiết dịch vụ &amp; phụ kiện tiệc bé đi kèm
-            </h3>
-            <span className="text-xs font-medium text-palace-emerald">
-              Cam kết rõ ràng — không phụ thu ẩn
-            </span>
-          </div>
-          <div className="divide-y divide-stone-100">
-            {DECOR_ADDON_PRICES.map((row) => (
-              <div
-                key={row.name}
-                className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-stone-50/70 transition-colors"
-              >
-                <div className="space-y-0.5">
-                  <p className="text-sm font-semibold text-stone-900">{row.name}</p>
-                  <p className="text-xs text-stone-500">{row.note}</p>
+        {/* Bảng giá hạng mục phụ kiện & dịch vụ tiệc đi kèm (chỉ hiển thị trên trang /bang-gia) */}
+        {showAddonsTable && (
+          <div className="rounded-2xl bg-white border border-stone-200/80 shadow-xs overflow-hidden">
+            <div className="px-6 py-4 bg-[#FAF9F5] border-b border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-palace-green">
+                Bảng giá chi tiết dịch vụ &amp; phụ kiện tiệc bé đi kèm
+              </h3>
+              <span className="text-xs font-medium text-palace-emerald">
+                Cam kết rõ ràng — không phụ thu ẩn
+              </span>
+            </div>
+            <div className="divide-y divide-stone-100">
+              {DECOR_ADDON_PRICES.map((row) => (
+                <div
+                  key={row.name}
+                  className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-stone-50/70 transition-colors"
+                >
+                  <div className="space-y-0.5">
+                    <p className="text-sm font-semibold text-stone-900">{row.name}</p>
+                    <p className="text-xs text-stone-500">{row.note}</p>
+                  </div>
+                  <span className="text-sm font-bold text-palace-emerald whitespace-nowrap">
+                    {row.price}
+                  </span>
                 </div>
-                <span className="text-sm font-bold text-palace-emerald whitespace-nowrap">
-                  {row.price}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   )

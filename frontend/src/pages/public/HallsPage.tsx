@@ -88,7 +88,7 @@ export default function HallsPage() {
                     to={`/rooms/${room.slug}`}
                     className="text-xs sm:text-sm font-semibold text-palace-emerald hover:underline"
                   >
-                    Xem ảnh &amp; chi tiết {room.code} →
+                    Xem ảnh &amp; chi tiết {room.name} →
                   </Link>
                   <button
                     type="button"

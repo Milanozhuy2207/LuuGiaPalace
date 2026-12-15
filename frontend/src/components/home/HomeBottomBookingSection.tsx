@@ -7,7 +7,7 @@ const TABLE_PRESETS = [
   { value: '1 – 2 bàn (Phòng VIP)', roomCode: 'V3', floor: 'Tầng 1', tables: 2 },
   { value: '3 – 5 bàn (Hội trường nhỏ · Decor 0đ)', roomCode: 'HTN', floor: 'Tầng 5', tables: 4 },
   { value: '6 – 10 bàn (Tặng Chú hề + Decor 0đ)', roomCode: 'HTL', floor: 'Tầng 5', tables: 8 },
-  { value: 'Trên 10 bàn (Đại sảnh HTL / HTL 2)', roomCode: 'HTL 2', floor: 'Tầng 7', tables: 14 },
+  { value: 'Trên 10 bàn (Hội trường lớn Tầng 5 & 7)', roomCode: 'HTL 2', floor: 'Tầng 7', tables: 14 },
 ]
 
 const SHIFT_SLOTS = [

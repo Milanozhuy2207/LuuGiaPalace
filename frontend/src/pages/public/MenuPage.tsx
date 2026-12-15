@@ -30,7 +30,7 @@ const SUGGESTED_SETS = [
   {
     name: 'Set Đại Tiệc Hội Nghị & Gala',
     price: 'Từ 3.200.000đ / bàn 10 khách',
-    badge: 'Hội trường HTL / HTL 2',
+    badge: 'Hội trường lớn (Tầng 5 & 7)',
     highlights: [
       'Thực đơn cao cấp tiếp khách doanh nghiệp & đối tác',
       'Phục vụ đồng loạt nhanh chóng cho 10 – 30 bàn tiệc',

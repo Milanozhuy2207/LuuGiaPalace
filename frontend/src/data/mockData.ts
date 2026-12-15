@@ -239,7 +239,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     id: 'room-htl',
     code: 'HTL',
     slug: 'hoi-truong-lon-htl',
-    name: 'Hội Trường Lớn HTL',
+    name: 'Hội Trường Lớn',
     floor: 5,
     category: 'hall',
     minCapacity: 51,
@@ -266,7 +266,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     id: 'room-htn',
     code: 'HTN',
     slug: 'hoi-truong-nho-htn',
-    name: 'Hội Trường Nhỏ HTN',
+    name: 'Hội Trường Nhỏ',
     floor: 5,
     category: 'hall',
     minCapacity: 20,
@@ -274,7 +274,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     capacityLabel: '3 – 5 bàn (30 – 50 khách)',
     tagline: 'Sảnh tiệc vừa vặn 3 – 5 bàn cho tiệc thôi nôi & sinh nhật bé ấm cúng',
     description:
-      'Tọa lạc tại Tầng 5, Hội trường nhỏ HTN được bố mẹ chọn nhiều nhất cho tiệc thôi nôi, sinh nhật 3 – 5 bàn với góc đèn chùm pha lê và cửa kính thoáng đẹp, chụp ảnh gia đình cực sáng.',
+      'Tọa lạc tại Tầng 5, Hội trường nhỏ Tầng 5 được bố mẹ chọn nhiều nhất cho tiệc thôi nôi, sinh nhật 3 – 5 bàn với góc đèn chùm pha lê và cửa kính thoáng đẹp, chụp ảnh gia đình cực sáng.',
     amenities: ['Bục sân khấu & Phông Decor lớn', 'Âm thanh & Micro tổ chức nghi thức', 'View kính sáng đẹp', 'Thang máy lên thẳng sảnh'],
     highlightPerk: 'Free trọn gói Backdrop Decor 0đ (bill chưa thuế ≥ 6.000.000đ)',
     coverImage: '/assets/decor/decor-07.jpg',
@@ -374,7 +374,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     id: 'room-htl-2',
     code: 'HTL 2',
     slug: 'hoi-truong-lon-htl-2',
-    name: 'Hội Trường Lớn HTL 2',
+    name: 'Hội Trường Lớn 2',
     floor: 7,
     category: 'hall',
     minCapacity: 51,
@@ -401,7 +401,7 @@ export const MOCK_ROOMS: RoomItem[] = [
     id: 'room-htn-2',
     code: 'HTN 2',
     slug: 'hoi-truong-nho-htn-2',
-    name: 'Hội Trường Nhỏ HTN 2',
+    name: 'Hội Trường Nhỏ 2',
     floor: 7,
     category: 'hall',
     minCapacity: 20,
@@ -433,7 +433,7 @@ export const FLOOR_DIRECTORY = [
   },
   {
     floorLabel: 'TẦNG 5 · KHU HỘI TRƯỜNG 1',
-    roomsSummary: 'Hội trường lớn HTL (6–30 bàn) · Hội trường nhỏ HTN (3–5 bàn)',
+    roomsSummary: 'Hội trường lớn (6–30 bàn) · Hội trường nhỏ (3–5 bàn)',
   },
   {
     floorLabel: 'TẦNG 6 · KHU PHÒNG VIP 2',
@@ -441,7 +441,7 @@ export const FLOOR_DIRECTORY = [
   },
   {
     floorLabel: 'TẦNG 7 · KHU HỘI TRƯỜNG 2',
-    roomsSummary: 'Hội trường lớn HTL 2 (6–30 bàn) · Hội trường nhỏ HTN 2 (3–5 bàn)',
+    roomsSummary: 'Hội trường lớn 2 (6–30 bàn) · Hội trường nhỏ 2 (3–5 bàn)',
   },
 ]
 
@@ -459,7 +459,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông tròn lâu đài công chúa, bóng hồng phấn, chibi bé & trụ bánh Gallery',
     image: '/assets/decor/decor-01.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
+    recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
     id: 'decor-2',
@@ -473,7 +473,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Khung vòm phối mây pastel xanh – hồng đào dịu nhẹ kèm chibi bé gái dễ thương',
     image: '/assets/decor/decor-02.jpg',
-    recommendedRooms: 'V3, HTN, HTN 2',
+    recommendedRooms: 'VIP V3, Hội trường nhỏ (T5 & T7)',
   },
   {
     id: 'decor-3',
@@ -487,7 +487,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Bảng màu be – nâu caramel hiện đại với cánh bướm nổi và trụ ảnh gia đình',
     image: '/assets/decor/decor-03.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
+    recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
     id: 'decor-4',
@@ -501,7 +501,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (≥ 5 bàn) · Nâng cấp +1tr',
     subtitle: 'Vòm 3 lớp tông kem bơ – hồng phấn tinh tế kèm 3 trụ Gallery và chibi bé',
     image: '/assets/decor/decor-11.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
+    recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
     id: 'decor-5',
@@ -515,7 +515,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông tròn kết bóng xanh baby – vàng pastel tươi sáng kèm mô hình rồng con',
     image: '/assets/decor/decor-08.jpg',
-    recommendedRooms: 'HTN, HTN 2, HTL, HTL 2',
+    recommendedRooms: 'Hội trường nhỏ & Hội trường lớn',
   },
   {
     id: 'decor-6',
@@ -529,7 +529,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông vòm xanh pastel nổi bật trên nền tường xanh phào vàng sang trọng',
     image: '/assets/decor/decor-05.jpg',
-    recommendedRooms: 'V3, V5, V7, HTN',
+    recommendedRooms: 'VIP V3, V5, V7, Hội trường nhỏ',
   },
   {
     id: 'decor-7',
@@ -543,7 +543,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Tông xanh da trời dịu mắt cùng trụ Gallery ảnh gia đình ấm áp về đêm',
     image: '/assets/decor/decor-09.jpg',
-    recommendedRooms: 'V7, HTN, HTL',
+    recommendedRooms: 'VIP V7, Hội trường nhỏ & lớn',
   },
   {
     id: 'decor-8',
@@ -557,7 +557,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (≥ 6 bàn) · Nâng cấp +1.2tr',
     subtitle: 'Tông xanh rêu – kem vàng cực sang kết hợp vòm bóng 3D và 2 chibi cỡ lớn',
     image: '/assets/decor/decor-10.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
+    recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
     id: 'decor-9',
@@ -571,7 +571,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (≥ 5 bàn) · Nâng cấp +1tr',
     subtitle: 'Phông đôi màu xanh bơ kết hợp vòm bóng cam đất – trắng kem và bộ chữ tên bé nổi',
     image: '/assets/decor/decor-06.jpg',
-    recommendedRooms: 'V3, V7, HTN, HTL',
+    recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
     id: 'decor-10',
@@ -585,7 +585,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     promoPriceLabel: '0đ (≥ 6 bàn) · Nâng cấp +1.5tr',
     subtitle: 'Vòm đôi nơ lụa khổng lồ dưới ánh đèn chùm pha lê và khung cửa kính Hải Phòng',
     image: '/assets/decor/decor-07.jpg',
-    recommendedRooms: 'V7, HTN, HTL, HTL 2',
+    recommendedRooms: 'VIP V7, Hội trường nhỏ & lớn (T5 & T7)',
   },
 ]
 
@@ -695,9 +695,9 @@ export const MOCK_REVIEWS: CustomerReview[] = [
   {
     id: 'rev-1',
     quote:
-      'Gia đình mình đặt tiệc thôi nôi 8 bàn cho bé gái tại Đại sảnh HTL Tầng 5 Lưu Gia Palace, ai đến cũng khen không gian đèn chùm sang trọng, view kính nhìn xuống phố cực đẹp. Đồ ăn hải sản lên nóng hổi đầy đặn, đặc biệt được tặng miễn phí trọn bộ phông Decor Lâu Đài Hồng in tên bé và chú hề vặn bóng nên các bé thích mê!',
+      'Gia đình mình đặt tiệc thôi nôi 8 bàn cho bé gái tại Hội trường lớn Tầng 5 Lưu Gia Palace, ai đến cũng khen không gian đèn chùm sang trọng, view kính nhìn xuống phố cực đẹp. Đồ ăn hải sản lên nóng hổi đầy đặn, đặc biệt được tặng miễn phí trọn bộ phông Decor Lâu Đài Hồng in tên bé và chú hề vặn bóng nên các bé thích mê!',
     author: 'Chị Nguyễn Minh Trang (Mẹ bé Linh Đan)',
-    context: 'Tiệc thôi nôi bé gái 8 bàn · Hội Trường Lớn HTL (Tầng 5)',
+    context: 'Tiệc thôi nôi bé gái 8 bàn · Hội Trường Lớn (Tầng 5)',
     rating: 5,
   },
   {
@@ -711,9 +711,9 @@ export const MOCK_REVIEWS: CustomerReview[] = [
   {
     id: 'rev-3',
     quote:
-      'Mình rất ưng cách tư vấn rõ ràng ở Lưu Gia Palace: gửi số điện thoại 5 phút sau là bạn Sale gửi ngay ảnh phòng trống, bảng giá thực đơn và 10 mẫu Decor để chọn. Hôm tổ chức ở HTN Tầng 5 mọi thứ dựng sẵn đẹp hơn ảnh mẫu, gia đình chỉ việc đến dự và chụp hình thôi!',
+      'Mình rất ưng cách tư vấn rõ ràng ở Lưu Gia Palace: gửi số điện thoại 5 phút sau là bạn Sale gửi ngay ảnh phòng trống, bảng giá thực đơn và 10 mẫu Decor để chọn. Hôm tổ chức ở Hội trường nhỏ Tầng 5 mọi thứ dựng sẵn đẹp hơn ảnh mẫu, gia đình chỉ việc đến dự và chụp hình thôi!',
     author: 'Chị Trần Thảo Vy (Mẹ bé Minh An)',
-    context: 'Tiệc thôi nôi bé gái 5 bàn · Hội Trường Nhỏ HTN (Tầng 5)',
+    context: 'Tiệc thôi nôi bé gái 5 bàn · Hội Trường Nhỏ (Tầng 5)',
     rating: 5,
   },
 ]

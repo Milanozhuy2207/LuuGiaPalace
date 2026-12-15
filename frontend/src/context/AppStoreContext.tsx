@@ -48,7 +48,7 @@ const INITIAL_STAFF: StaffMember[] = [
 
 const STORAGE_KEYS = {
   inquiries: 'lgp_inquiries_v2',
-  rooms: 'lgp_rooms_v4',
+  rooms: 'lgp_rooms_v5',
   staff: 'lgp_staff_v1',
   auth: 'lgp_auth_v1',
 }
@@ -343,7 +343,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           promoPriceLabel: '0đ (bill ≥ 6tr)',
           subtitle: 'Ảnh trang trí thực tế vừa được cập nhật từ Lưu Gia Portal',
           image: file.url,
-          recommendedRooms: 'V3, V7, HTN, HTL',
+          recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
         }))
         setDecorGallery((prev) => [...additions, ...prev])
       } else if (target === 'menu') {

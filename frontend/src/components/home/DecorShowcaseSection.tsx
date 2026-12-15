@@ -133,14 +133,6 @@ export default function DecorShowcaseSection({ defaultLimit = 8 }: DecorShowcase
                       {item.badgeText}
                     </span>
                   </div>
-
-                  {/* Hiển thị minh bạch giá trị mẫu & mức ưu đãi 0đ */}
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs">
-                    <span className="font-bold text-palace-emerald">{item.promoPriceLabel}</span>
-                    <span className="text-[11px] text-stone-400 line-through">
-                      {item.listPrice}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between gap-2">
@@ -203,8 +195,7 @@ export default function DecorShowcaseSection({ defaultLimit = 8 }: DecorShowcase
 
           <div className="mt-4 max-w-xl text-center space-y-2">
             <p className="text-xs font-bold text-palace-gold">
-              {lightboxItem.code} · Giá trị mẫu {lightboxItem.listPrice} →{' '}
-              {lightboxItem.promoPriceLabel}
+              {lightboxItem.code} · {lightboxItem.badgeText} · Phù hợp: {lightboxItem.recommendedRooms}
             </p>
             <p className="text-sm sm:text-base font-semibold text-white">{lightboxItem.title}</p>
             <p className="text-xs text-stone-300">{lightboxItem.subtitle}</p>
