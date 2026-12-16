@@ -155,7 +155,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const selectDecorForBooking = useCallback(
     (concept: DecorConcept) => {
       setBookingNote(
-        `Quan tâm mẫu ${concept.code} — ${concept.title} (${concept.listPrice} → ${concept.promoPriceLabel}) · Phù hợp ${concept.recommendedRooms}.`,
+        `Quan tâm mẫu ${concept.code} — ${concept.title} (${concept.promoPriceLabel}) · Phù hợp ${concept.recommendedRooms}.`,
       )
       setBookingEventType(concept.categoryKey === 'girl' ? 'be-gai' : 'be-trai')
       pushToast(`Đã chọn mẫu "${concept.title}" vào form đặt tiệc!`, 'info')
@@ -234,8 +234,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     (id: string) => {
       const saleLabel = authUser
         ? `Sale ${authUser.fullName.split(' ').slice(-2).join(' ')}`
-        : 'Sale Minh Anh'
-      const authorName = authUser ? authUser.fullName : 'Minh Anh'
+        : 'Sale Demo 01'
+      const authorName = authUser ? authUser.fullName : 'Sale Demo 01'
       setInquiries((prev) =>
         prev.map((item) =>
           item.id === id

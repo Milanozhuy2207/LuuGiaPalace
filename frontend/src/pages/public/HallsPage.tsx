@@ -30,11 +30,11 @@ export default function HallsPage() {
   return (
     <div>
       <PageHeroBanner
-        eyebrow="SỰ KIỆN · HỆ THỐNG 10 KHÔNG GIAN"
-        title="Hệ thống 10 Phòng VIP & Hội trường (Tầng 1 & Tầng 5 – 7)"
+        eyebrow="SỰ KIỆN · 6 PHÒNG VIP & 4 HỘI TRƯỜNG"
+        title="Hệ thống 6 Phòng VIP & 4 Hội trường (Tầng 1 & Tầng 5 – 7)"
         subtitle="Từ không gian VIP 6 – 20 khách kín đáo tại Tầng 1 & Tầng 6 đến Hội trường nhỏ (dưới 50 khách) và Hội trường lớn (trên 50 khách) trên Tầng 5 & Tầng 7."
         backgroundImage="/assets/spaces/vip-room-2.webp"
-        breadcrumbs={[{ label: 'Sự kiện' }, { label: 'Hệ thống 10 phòng' }]}
+        breadcrumbs={[{ label: 'Sự kiện' }, { label: '6 Phòng VIP & 4 Hội trường' }]}
       />
 
       {/* Carousel Spotlight tương tác */}

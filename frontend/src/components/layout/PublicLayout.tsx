@@ -298,7 +298,7 @@ export default function PublicLayout() {
                     className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
                   >
                     <FiChevronRight className="w-3.5 h-3.5 text-palace-emerald shrink-0" />
-                    <span>Hệ thống 10 phòng tiệc (Tầng 1 &amp; 5–7)</span>
+                    <span>6 Phòng VIP &amp; 4 Hội trường (Tầng 1 &amp; 5–7)</span>
                   </Link>
                 </li>
                 <li>

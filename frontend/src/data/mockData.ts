@@ -674,14 +674,7 @@ export const DECOR_ADDON_PRICES: DecorAddonPrice[] = [
   },
 ]
 
-export const SAMPLE_MENU_PAGES = [
-  { pageNumber: 1, title: 'Đồ uống & Chính sách miễn phí rượu quê', image: '/assets/menu/menu-01.jpg' },
-  { pageNumber: 2, title: 'Thực đơn Khai vị & Soup hải sản', image: '/assets/menu/menu-02.jpg' },
-  { pageNumber: 3, title: 'Món Hải sản, Nem cua bể & Đặc sản', image: '/assets/menu/menu-03.jpg' },
-  { pageNumber: 4, title: 'Hải sản tươi sống Hải Phòng (Trang 4)', image: '/assets/menu/menu-04.jpg' },
-  { pageNumber: 5, title: 'Món tiệc chọn sẵn (Trang 5)', image: '/assets/menu/menu-05.jpg' },
-  { pageNumber: 6, title: 'Lẩu & Món chính đại tiệc (Trang 6)', image: '/assets/menu/menu-06.jpg' },
-]
+export const SAMPLE_MENU_PAGES: { pageNumber: number; title: string; image: string }[] = []
 
 export const TIME_SLOTS = [
   '10:00',

@@ -199,7 +199,7 @@ export default function AdminLayout() {
           <div className="p-3.5 rounded-xl bg-palace-green/90 border border-white/10 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-white truncate">
-                {authUser?.fullName ?? 'Nguyễn Minh Anh'}
+                {authUser?.fullName ?? 'Nhân viên Sale Demo 01'}
               </p>
               <p className="text-[11px] text-palace-gold">
                 Role: {isAdmin ? 'Admin / Quản trị viên' : 'Sale Tư vấn / Lễ tân'}

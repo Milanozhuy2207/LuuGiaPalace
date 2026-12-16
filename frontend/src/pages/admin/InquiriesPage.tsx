@@ -31,7 +31,7 @@ export default function InquiriesPage() {
   const [selectedLeadId, setSelectedLeadId] = useState<string>(inquiries[0]?.id ?? '')
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false)
 
-  const myShortName = authUser ? authUser.fullName.split(' ').slice(-2).join(' ') : 'Minh Anh'
+  const myShortName = authUser ? authUser.fullName.split(' ').slice(-2).join(' ') : 'Demo 01'
   const isAdmin = authUser?.role === 'admin'
 
   const filteredLeads = useMemo(() => {
