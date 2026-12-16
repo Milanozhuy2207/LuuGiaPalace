@@ -322,7 +322,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
 
             {/* Bộ sưu tập Mẫu Decor 0đ chọn trực tiếp trong trang Chi tiết phòng */}
             <div id="chon-mau-decor" className="space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-palace-emerald">
                     BỘ SƯU TẬP DECOR 0 ĐỒNG
@@ -341,7 +341,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 </div>
 
                 {/* Bộ lọc Bé gái / Bé trai / Sinh nhật */}
-                <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[#F4F2EC] border border-stone-200/80 self-start">
+                <div className="inline-flex flex-wrap sm:flex-nowrap shrink-0 items-center gap-1 p-1 rounded-full bg-[#F4F2EC] border border-stone-200/80 self-start">
                   {DECOR_FILTER_TABS.map((tab) => {
                     const isActive = decorFilter === tab.id
                     return (
@@ -352,7 +352,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                           setDecorFilter(tab.id)
                           setShowAllDecor(false)
                         }}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                           isActive
                             ? 'bg-palace-green text-white shadow-xs'
                             : 'text-stone-600 hover:text-palace-green'
@@ -527,7 +527,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 placeholder={`Số khách / Số bàn (VD: ${room.capacityLabel})`}
                 className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
               />
-              <div className="grid grid-cols-2 gap-2.5 items-end">
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-2.5 items-end">
                 <div className="space-y-1">
                   <label className="block text-[11px] font-medium text-stone-500">
                     Ngày dự kiến

@@ -89,11 +89,11 @@ export default function PerksSection() {
                 <FiClock className="w-5 h-5" />
               </span>
               <div className="space-y-2">
-                <p className="font-serif text-4xl font-semibold text-palace-gold">5 phút</p>
+                <p className="font-serif text-4xl font-semibold text-palace-gold">Tư vấn 1-1</p>
                 <h3 className="text-base font-bold text-white">Báo giá &amp; ảnh phòng trống</h3>
                 <p className="text-xs sm:text-[13.5px] text-stone-200/90 leading-relaxed">
-                  Để lại số điện thoại, Sale gửi qua Zalo kèm ảnh phòng trống &amp; gợi ý thực đơn
-                  theo ngân sách.
+                  Để lại số điện thoại, Sale gửi qua Zalo trong khung giờ 09h00 – 22h30 kèm ảnh
+                  phòng trống &amp; gợi ý thực đơn.
                 </p>
               </div>
             </div>

@@ -238,7 +238,7 @@ export default function BookingContactSection() {
                 <select
                   value={bookingEventType}
                   onChange={(e) => setBookingEventType(e.target.value)}
-                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                 >
                   <option value="be-trai">Sinh nhật bé trai</option>
                   <option value="be-gai">Sinh nhật bé gái</option>
@@ -262,12 +262,12 @@ export default function BookingContactSection() {
               <select
                 value={bookingRoomCode}
                 onChange={(e) => setBookingRoomCode(e.target.value)}
-                className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
               >
                 <option value="">-- Chọn Hạng phòng / Hội trường muốn tham khảo --</option>
                 {rooms.map((room) => (
                   <option key={room.id} value={room.code}>
-                    Tầng {room.floor} — {room.name} ({room.capacityLabel})
+                    Tầng {room.floor} — {room.name} · {room.capacityLabel}
                   </option>
                 ))}
               </select>
@@ -438,7 +438,7 @@ export default function BookingContactSection() {
         </div>
 
         {/* CỘT PHẢI (5 cột): Thẻ Liên hệ nền tối + Bản đồ */}
-        <div className="lg:col-span-5 rounded-2xl bg-palace-dark text-white p-7 sm:p-9 border border-palace-gold/30 shadow-xl space-y-6">
+        <div className="relative z-0 isolate lg:col-span-5 rounded-2xl bg-palace-dark text-white p-7 sm:p-9 border border-palace-gold/30 shadow-xl space-y-6">
           <div className="space-y-2">
             <p className="text-xs font-medium tracking-[0.22em] uppercase text-palace-emerald">
               [ CONTACT ]
