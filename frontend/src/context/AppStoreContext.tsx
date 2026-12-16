@@ -207,7 +207,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         customerName: input.customerName.trim(),
         phone: input.phone.trim(),
         eventType: input.eventType,
-        guestCountLabel: input.guestCountLabel.trim() || 'Chưa rõ số bàn',
+        guestCountLabel: input.guestCountLabel.trim() || 'Chưa rõ số lượng khách',
         roomCode: input.roomCode || 'HTL',
         roomFloorLabel: input.roomFloorLabel || 'Tầng 5',
         expectedDate: input.expectedDate,

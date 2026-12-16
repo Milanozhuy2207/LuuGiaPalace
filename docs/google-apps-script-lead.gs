@@ -32,7 +32,7 @@ function doPost(e) {
         'Họ tên khách',
         'Số điện thoại',
         'Loại tiệc',
-        'Quy mô / Số bàn',
+        'Số lượng khách',
         'Phòng quan tâm',
         'Tầng',
         'Ngày dự kiến',

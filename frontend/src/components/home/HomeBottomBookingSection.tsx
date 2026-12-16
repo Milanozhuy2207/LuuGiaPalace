@@ -4,6 +4,8 @@ import { useAppStore } from '../../context/useAppStore'
 import { BRAND_INFO } from '../../data/mockData'
 import {
   buildZaloSummaryText,
+  estimateGuestCount,
+  normalizeGuestCountLabel,
   submitLeadToServer,
   type LeadSubmissionResult,
 } from '../../services/leadService'
@@ -16,13 +18,6 @@ import {
 } from '../../utils/date'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import LeadFeedbackBanner from '../common/LeadFeedbackBanner'
-
-const TABLE_PRESETS = [
-  { value: '1 – 2 bàn (Phòng VIP)', roomCode: 'V3', floor: 'Tầng 1', tables: 2 },
-  { value: '3 – 5 bàn (Hội trường nhỏ · dưới 50 khách)', roomCode: 'HTN', floor: 'Tầng 5', tables: 4 },
-  { value: '6 – 10 bàn (Hội trường lớn · trên 50 khách)', roomCode: 'HTL', floor: 'Tầng 5', tables: 8 },
-  { value: 'Trên 10 bàn (Hội trường lớn Tầng 5 & 7)', roomCode: 'HTL 2', floor: 'Tầng 7', tables: 12 },
-]
 
 const SHIFT_SLOTS = [
   'Trưa (11h00)',
@@ -41,7 +36,7 @@ export default function HomeBottomBookingSection() {
   const [dateIso, setDateIso] = useState(() => getDefaultPartyDateIso(7))
   const [timeShift, setTimeShift] = useState(SHIFT_SLOTS[0])
   const [partyCategory, setPartyCategory] = useState<'be-trai' | 'be-gai'>('be-trai')
-  const [tablePreset, setTablePreset] = useState(TABLE_PRESETS[0].value)
+  const [guestCount, setGuestCount] = useState('')
   const [consentAccepted, setConsentAccepted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
@@ -70,11 +65,14 @@ export default function HomeBottomBookingSection() {
       return
     }
 
-    const preset = TABLE_PRESETS.find((t) => t.value === tablePreset) ?? TABLE_PRESETS[0]
+    const numericGuests = estimateGuestCount(guestCount)
+    const normalizedGuestLabel = normalizeGuestCountLabel(guestCount)
+    const roomCode = numericGuests > 50 ? 'HTL' : numericGuests > 20 ? 'HTN' : 'V3'
+    const roomFloorLabel = numericGuests > 20 ? 'Tầng 5' : 'Tầng 1'
     const eventLabel = partyCategory === 'be-trai' ? 'Sinh nhật bé trai' : 'Sinh nhật bé gái'
     const vnDate = formatIsoToVn(dateIso)
     const promoNote =
-      preset.tables >= 6
+      numericGuests >= 60
         ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề + Free mang rượu'
         : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Free mang rượu'
 
@@ -83,15 +81,15 @@ export default function HomeBottomBookingSection() {
       customerName: parentName.trim(),
       phone: phone.trim(),
       eventType: eventLabel,
-      guestCountLabel: preset.value,
-      roomCode: preset.roomCode,
-      roomFloorLabel: preset.floor,
+      guestCountLabel: normalizedGuestLabel,
+      roomCode,
+      roomFloorLabel,
       expectedDate: vnDate,
       timeSlot: timeShift,
       promoNote,
       note:
         bookingNote.trim() ||
-        `Đặt tiệc ${eventLabel} ngày ${vnDate} (${timeShift}) — ${preset.value}.`,
+        `Đặt tiệc ${eventLabel} ngày ${vnDate} (${timeShift}) — ${normalizedGuestLabel}.`,
       source: 'Form Đặt tiệc cho bé (Trang chủ)',
       consentAccepted: true,
     }
@@ -118,6 +116,7 @@ export default function HomeBottomBookingSection() {
       })
       setParentName('')
       setPhone('')
+      setGuestCount('')
       setBookingNote('')
       setConsentAccepted(false)
       pushToast(`Đã gửi yêu cầu giữ lịch #${payload.leadId} tới Lưu Gia Palace!`, 'success')
@@ -216,7 +215,7 @@ export default function HomeBottomBookingSection() {
               </div>
             </div>
 
-            {/* Hàng 3: Loại tiệc (Sinh nhật bé trai / Sinh nhật bé gái) + Số bàn */}
+            {/* Hàng 3: Loại tiệc (Sinh nhật bé trai / Sinh nhật bé gái) + Số lượng khách */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <span className="block text-xs font-semibold text-stone-700">Loại tiệc</span>
@@ -247,24 +246,18 @@ export default function HomeBottomBookingSection() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="bottom-tables" className="block text-xs font-semibold text-stone-700">
-                  Số bàn dự kiến (10 khách/bàn)
+                <label htmlFor="bottom-guests" className="block text-xs font-semibold text-stone-700">
+                  Số lượng khách dự kiến
                 </label>
-                <div className="relative">
-                  <select
-                    id="bottom-tables"
-                    value={tablePreset}
-                    onChange={(e) => setTablePreset(e.target.value)}
-                    className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
-                  >
-                    {TABLE_PRESETS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.value}
-                      </option>
-                    ))}
-                  </select>
-                  <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
-                </div>
+                <input
+                  id="bottom-guests"
+                  type="text"
+                  inputMode="numeric"
+                  value={guestCount}
+                  onChange={(e) => setGuestCount(e.target.value)}
+                  placeholder="Ví dụ: 35 khách"
+                  className="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                />
               </div>
             </div>
 

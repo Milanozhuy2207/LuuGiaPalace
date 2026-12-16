@@ -13,6 +13,8 @@ import { useAppStore } from '../../context/useAppStore'
 import { BRAND_INFO, TIME_SLOTS } from '../../data/mockData'
 import {
   buildZaloSummaryText,
+  estimateGuestCount,
+  normalizeGuestCountLabel,
   submitLeadToServer,
   type LeadSubmissionResult,
 } from '../../services/leadService'
@@ -25,18 +27,6 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
   'be-gai': 'Sinh nhật bé gái',
   'thoi-noi': 'Tiệc thôi nôi bé',
   vip: 'Tiệc sinh nhật Phòng VIP',
-}
-
-function estimateTableCount(raw: string): number {
-  const lower = raw.toLowerCase()
-  const tableMatch = lower.match(/(\d+)\s*bàn/)
-  if (tableMatch) return Number(tableMatch[1])
-  const guestMatch = lower.match(/(\d+)/)
-  if (guestMatch) {
-    const num = Number(guestMatch[1])
-    return num >= 15 ? Math.ceil(num / 10) : num
-  }
-  return 0
 }
 
 function buildCalendarCells(year: number, monthIndex: number): (number | null)[] {
@@ -81,7 +71,7 @@ export default function BookingContactSection() {
   const defaultDate = useMemo(() => getDefaultCalendarDate(7), [])
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
-  const [guestCount, setGuestCount] = useState('6 bàn (60 khách)')
+  const [guestCount, setGuestCount] = useState('')
   const [viewYear, setViewYear] = useState(defaultDate.year)
   const [viewMonth, setViewMonth] = useState(defaultDate.month)
   const [selectedDate, setSelectedDate] = useState(defaultDate)
@@ -97,8 +87,8 @@ export default function BookingContactSection() {
     [viewYear, viewMonth],
   )
 
-  const estimatedTables = useMemo(() => estimateTableCount(guestCount), [guestCount])
-  const qualifiesClown = estimatedTables >= 6
+  const estimatedGuests = useMemo(() => estimateGuestCount(guestCount), [guestCount])
+  const qualifiesClown = estimatedGuests >= 60
 
   const formattedSelectedDate = `${String(selectedDate.day).padStart(2, '0')}/${String(
     selectedDate.month + 1,
@@ -145,6 +135,10 @@ export default function BookingContactSection() {
     }
 
     const pickedRoom = rooms.find((r) => r.code === bookingRoomCode)
+    const normalizedGuestLabel = normalizeGuestCountLabel(
+      guestCount,
+      pickedRoom?.capacityLabel ?? 'Chưa rõ số lượng khách',
+    )
     const promoNote = qualifiesClown
       ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề'
       : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)'
@@ -154,7 +148,7 @@ export default function BookingContactSection() {
       customerName: customerName.trim(),
       phone: phone.trim(),
       eventType: EVENT_TYPE_LABELS[bookingEventType] ?? 'Tổ chức sự kiện',
-      guestCountLabel: guestCount,
+      guestCountLabel: normalizedGuestLabel,
       roomCode: pickedRoom?.code ?? (bookingRoomCode || 'HTL'),
       roomFloorLabel: pickedRoom ? `Tầng ${pickedRoom.floor}` : 'Tầng 5',
       expectedDate: formattedSelectedDate,
@@ -189,6 +183,7 @@ export default function BookingContactSection() {
       })
       setCustomerName('')
       setPhone('')
+      setGuestCount('')
       setBookingNote('')
       setConsentAccepted(false)
       pushToast(`Đã gửi yêu cầu tư vấn #${payload.leadId} tới Lưu Gia Palace!`, 'success')
@@ -232,7 +227,7 @@ export default function BookingContactSection() {
               />
             </div>
 
-            {/* Hàng 2: Loại tiệc + Số lượng khách / Số bàn */}
+            {/* Hàng 2: Loại tiệc + Số lượng khách */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="relative">
                 <select
@@ -250,9 +245,10 @@ export default function BookingContactSection() {
 
               <input
                 type="text"
+                inputMode="numeric"
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
-                placeholder="Số lượng khách hoặc số bàn (VD: 60 khách - 6 bàn) *"
+                placeholder="Số lượng khách dự kiến (VD: 40 khách)"
                 className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
             </div>
@@ -375,14 +371,14 @@ export default function BookingContactSection() {
                   <FiGift className="w-4 h-4 text-palace-emerald shrink-0 mt-0.5" />
                   {qualifiesClown ? (
                     <span>
-                      <strong>Quyền lợi dự kiến ({estimatedTables} bàn):</strong> Đủ điều kiện nhận{' '}
+                      <strong>Quyền lợi dự kiến ({normalizeGuestCountLabel(guestCount)}):</strong> Đủ điều kiện nhận{' '}
                       <strong>Gói Decor 0 Đồng</strong> (bill từ 6tr trở lên chưa bao gồm thuế VAT)
                       + <strong>Tặng Chú hề hoạt náo</strong>!
                     </span>
                   ) : (
                     <span>
                       <strong>Gợi ý ưu đãi:</strong> Decor tặng từ bill{' '}
-                      <strong>6.000.000đ trở lên (chưa bao gồm thuế VAT)</strong> (đặt từ ≥ 6 bàn
+                      <strong>6.000.000đ trở lên (chưa bao gồm thuế VAT)</strong> (tiệc từ 60 khách
                       tặng thêm Chú hề).
                     </span>
                   )}

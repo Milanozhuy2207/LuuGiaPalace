@@ -49,12 +49,42 @@ export function buildZaloSummaryText(payload: LeadSubmissionPayload): string {
     .join('\n')
 }
 
+export function normalizeGuestCountLabel(
+  raw: string,
+  fallback = 'Chưa rõ số lượng khách',
+): string {
+  const cleaned = raw.replace(/~\s*/g, '').replace(/\s{2,}/g, ' ').trim()
+  if (!cleaned) return fallback
+  // Nếu khách chỉ điền số hoặc khoảng số (VD: "35", "30-40", "30 - 40") thì tự gắn "khách"
+  if (/^\d+(\s*[-–]\s*\d+)?$/.test(cleaned)) {
+    return `${cleaned.replace(/\s*[-–]\s*/, ' – ')} khách`
+  }
+  if (/\d+\s*người$/i.test(cleaned)) {
+    return cleaned.replace(/người$/i, 'khách').replace(/\s{2,}/g, ' ').trim()
+  }
+  return cleaned
+}
+
+export function estimateGuestCount(raw: string): number {
+  const lower = raw.toLowerCase().replace(/~/g, '').trim()
+  if (!lower) return 0
+  const overMatch = lower.match(/(?:trên|>)\s*(\d+)/)
+  if (overMatch) return Number(overMatch[1]) + 10
+  const tableMatch = lower.match(/(\d+)\s*bàn/)
+  if (tableMatch) return Number(tableMatch[1]) * 10
+  const nums = lower.match(/\d+/g)
+  if (nums && nums.length > 0) {
+    return Math.max(...nums.map(Number))
+  }
+  return 0
+}
+
 export async function submitLeadToServer(
   payload: LeadSubmissionPayload,
 ): Promise<LeadSubmissionResult> {
   const sanitizedPayload: LeadSubmissionPayload = {
     ...payload,
-    guestCountLabel: payload.guestCountLabel.replace(/~\s*/g, '').replace(/\s{2,}/g, ' ').trim(),
+    guestCountLabel: normalizeGuestCountLabel(payload.guestCountLabel),
   }
   const zaloUrl = buildZaloLeadUrl(sanitizedPayload)
 

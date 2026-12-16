@@ -28,6 +28,7 @@ import {
 } from '../../data/mockData'
 import {
   buildZaloSummaryText,
+  normalizeGuestCountLabel,
   submitLeadToServer,
   type LeadSubmissionResult,
 } from '../../services/leadService'
@@ -168,7 +169,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
       customerName: customerName.trim(),
       phone: phone.trim(),
       eventType,
-      guestCountLabel: guestCount.trim() || room.capacityLabel,
+      guestCountLabel: normalizeGuestCountLabel(guestCount, room.capacityLabel),
       roomCode: room.code,
       roomFloorLabel: `Tầng ${room.floor}`,
       expectedDate: vnDate,
@@ -522,9 +523,10 @@ function RoomDetailView({ room }: { room: RoomItem }) {
               />
               <input
                 type="text"
+                inputMode="numeric"
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
-                placeholder={`Số khách / Số bàn (VD: ${room.capacityLabel})`}
+                placeholder={`Số lượng khách dự kiến (VD: ${room.capacityLabel})`}
                 className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
               />
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-2.5 items-end">

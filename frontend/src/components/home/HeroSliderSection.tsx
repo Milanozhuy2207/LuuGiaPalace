@@ -5,6 +5,8 @@ import { useAppStore } from '../../context/useAppStore'
 import { HERO_SLIDES } from '../../data/mockData'
 import {
   buildZaloSummaryText,
+  estimateGuestCount,
+  normalizeGuestCountLabel,
   submitLeadToServer,
   type LeadSubmissionResult,
 } from '../../services/leadService'
@@ -28,7 +30,7 @@ export default function HeroSliderSection() {
   // Quick booking bar state (mặc định ngày hôm nay + 7, chặn chọn ngày đã qua)
   const [partyDate, setPartyDate] = useState(() => getDefaultPartyDateIso(7))
   const [partyType, setPartyType] = useState<'be-trai' | 'be-gai'>('be-trai')
-  const [tableCount, setTableCount] = useState('')
+  const [guestCount, setGuestCount] = useState('')
   const [phone, setPhone] = useState('')
   const [consentAccepted, setConsentAccepted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -55,9 +57,10 @@ export default function HeroSliderSection() {
     }
 
     if (!phone.trim()) {
+      const normalizedGuests = guestCount.trim() ? normalizeGuestCountLabel(guestCount) : ''
       prefillBooking({
         eventType: partyType,
-        note: `Quan tâm tiệc ${eventLabel} ngày ${formatIsoToVn(partyDate)}${tableCount ? `, dự kiến ${tableCount}` : ''}.`,
+        note: `Quan tâm tiệc ${eventLabel} ngày ${formatIsoToVn(partyDate)}${normalizedGuests ? `, dự kiến ${normalizedGuests}` : ''}.`,
       })
       navigate('/lien-he')
       return
@@ -74,11 +77,12 @@ export default function HeroSliderSection() {
     }
 
     const vnDate = formatIsoToVn(partyDate)
-    const numericTables = Number((tableCount.match(/\d+/) ?? ['0'])[0])
-    const roomCode = numericTables >= 6 ? 'HTL' : numericTables >= 3 ? 'HTN' : 'V3'
-    const roomFloorLabel = numericTables >= 3 ? 'Tầng 5' : 'Tầng 1'
+    const numericGuests = estimateGuestCount(guestCount)
+    const normalizedGuestLabel = normalizeGuestCountLabel(guestCount)
+    const roomCode = numericGuests > 50 ? 'HTL' : numericGuests > 20 ? 'HTN' : 'V3'
+    const roomFloorLabel = numericGuests > 20 ? 'Tầng 5' : 'Tầng 1'
     const promoNote =
-      numericTables >= 6
+      numericGuests >= 60
         ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề + Free mang rượu'
         : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Free mang rượu'
 
@@ -87,13 +91,13 @@ export default function HeroSliderSection() {
       customerName: `Phụ huynh (${phone.trim()})`,
       phone: phone.trim(),
       eventType: eventLabel,
-      guestCountLabel: tableCount.trim() || 'Chưa rõ số bàn',
+      guestCountLabel: normalizedGuestLabel,
       roomCode,
       roomFloorLabel,
       expectedDate: vnDate,
       timeSlot: '18:00',
       promoNote,
-      note: `Đặt nhanh từ thanh Hero: ${eventLabel} ngày ${vnDate}, quy mô ${tableCount || 'tư vấn thêm'}.`,
+      note: `Đặt nhanh từ thanh Hero: ${eventLabel} ngày ${vnDate}, quy mô ${guestCount.trim() ? normalizedGuestLabel : 'tư vấn thêm'}.`,
       source: 'Thanh đặt nhanh Hero',
       consentAccepted: true,
     }
@@ -119,7 +123,7 @@ export default function HeroSliderSection() {
         source: payload.source,
       })
       setPhone('')
-      setTableCount('')
+      setGuestCount('')
       setConsentAccepted(false)
       pushToast(`Đã gửi yêu cầu giữ lịch #${payload.leadId} tới Lưu Gia Palace!`, 'success')
     }
@@ -239,17 +243,18 @@ export default function HeroSliderSection() {
 
             <div className="lg:col-span-2 space-y-1">
               <label
-                htmlFor="hero-tables"
+                htmlFor="hero-guests"
                 className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
               >
-                Số bàn (10 khách/bàn)
+                Số lượng khách
               </label>
               <input
-                id="hero-tables"
+                id="hero-guests"
                 type="text"
-                value={tableCount}
-                onChange={(e) => setTableCount(e.target.value)}
-                placeholder="Ví dụ: 6 bàn"
+                inputMode="numeric"
+                value={guestCount}
+                onChange={(e) => setGuestCount(e.target.value)}
+                placeholder="Ví dụ: 40 khách"
                 className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
             </div>
