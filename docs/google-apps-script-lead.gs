@@ -6,6 +6,7 @@
  * Cách triển khai: xem file docs/HUONG_DAN_NOI_GOOGLE_SHEET_TELEGRAM.md
  */
 
+const SPREADSHEET_ID = '1h_aAWviNM9z8pwvaTxMwalE-08T1MRrS3SXUKD3BzRY'
 const SHEET_NAME = 'Leads'
 // Điền thông tin Telegram Bot (để trống nếu chỉ muốn lưu Google Sheet)
 const TELEGRAM_BOT_TOKEN = '' // VD: 123456789:AAHxxxxxxxxxxxxxxxxxxxxxxxx
@@ -20,7 +21,8 @@ function doPost(e) {
       return jsonResponse({ ok: false, error: 'Thiếu số điện thoại hoặc xác nhận đồng ý liên hệ.' })
     }
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet()
+    const ss =
+      SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(SPREADSHEET_ID)
     let sheet = ss.getSheetByName(SHEET_NAME)
     if (!sheet) {
       sheet = ss.insertSheet(SHEET_NAME)
