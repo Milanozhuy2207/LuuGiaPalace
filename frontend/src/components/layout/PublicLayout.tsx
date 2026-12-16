@@ -20,12 +20,36 @@ const HEADER_NAV_ITEMS = [
 export default function PublicLayout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isTypingInput, setIsTypingInput] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 18)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Ẩn cụm nút Zalo/Gọi nổi khi đang gõ vào ô nhập liệu trên điện thoại để không che form
+  useEffect(() => {
+    const isFormField = (el: EventTarget | null) =>
+      el instanceof HTMLInputElement ||
+      el instanceof HTMLTextAreaElement ||
+      el instanceof HTMLSelectElement
+
+    const onFocusIn = (e: FocusEvent) => {
+      if (isFormField(e.target)) setIsTypingInput(true)
+    }
+    const onFocusOut = () => {
+      window.setTimeout(() => {
+        setIsTypingInput(isFormField(document.activeElement))
+      }, 120)
+    }
+    document.addEventListener('focusin', onFocusIn)
+    document.addEventListener('focusout', onFocusOut)
+    return () => {
+      document.removeEventListener('focusin', onFocusIn)
+      document.removeEventListener('focusout', onFocusOut)
+    }
   }, [])
 
   useEffect(() => {
@@ -314,20 +338,32 @@ export default function PublicLayout() {
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
             <p className="font-serif text-sm text-palace-gold tracking-wider">LƯU GIA PALACE</p>
             <p>Nhà hàng &amp; trung tâm tiệc thôi nôi, sinh nhật bé — 35 Nguyễn Đức Cảnh, Hải Phòng</p>
-            <a
-              href={BRAND_INFO.facebookUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-palace-gold transition-colors"
-            >
-              Facebook Lưu Gia Palace
-            </a>
+            <div className="flex items-center gap-4">
+              <Link
+                to="/chinh-sach-bao-mat"
+                className="hover:text-palace-gold transition-colors underline underline-offset-4"
+              >
+                Chính sách bảo mật
+              </Link>
+              <a
+                href={BRAND_INFO.facebookUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-palace-gold transition-colors"
+              >
+                Facebook Lưu Gia Palace
+              </a>
+            </div>
           </div>
         </div>
       </footer>
 
-      {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (ZALO XANH + GỌI ĐIỆN CORAL) */}
-      <div className="fixed bottom-20 right-4 lg:bottom-8 lg:right-6 z-40 flex flex-col items-center gap-2.5">
+      {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (ZALO XANH + GỌI ĐIỆN CORAL — tự ẩn trên Mobile khi đang gõ ô nhập) */}
+      <div
+        className={`fixed bottom-20 right-4 lg:bottom-8 lg:right-6 z-40 flex-col items-center gap-2.5 ${
+          isTypingInput ? 'hidden lg:flex' : 'flex'
+        }`}
+      >
         <a
           href={`https://zalo.me/${BRAND_INFO.hotlinePrimary.replace(/\s/g, '')}`}
           target="_blank"

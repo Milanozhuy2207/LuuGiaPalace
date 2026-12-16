@@ -16,41 +16,42 @@ import {
   type ToastItem,
 } from './useAppStore'
 
+// Dữ liệu tài khoản demo hoàn toàn giả lập — chỉ dùng khi bật VITE_ENABLE_DEMO_ADMIN=true
 const INITIAL_STAFF: StaffMember[] = [
   {
-    id: 'u-1',
-    fullName: 'Nguyễn Minh Anh',
-    email: 'admin@luugiapalace.vn',
-    phone: '038 983 9719',
+    id: 'u-demo-1',
+    fullName: 'Quản trị viên Demo',
+    email: 'demo.admin@example.com',
+    phone: '0900 000 001',
     role: 'admin',
     isActive: true,
-    password: 'Admin@123',
+    password: 'DemoOnly!ChangeMe',
   },
   {
-    id: 'u-2',
-    fullName: 'Trần Tuấn Kiệt',
-    email: 'kiet.sale@luugiapalace.vn',
-    phone: '079 628 8729',
+    id: 'u-demo-2',
+    fullName: 'Nhân viên Sale Demo 01',
+    email: 'demo.sale1@example.com',
+    phone: '0900 000 002',
     role: 'sale',
     isActive: true,
-    password: 'Sale@123',
+    password: 'DemoOnly!ChangeMe',
   },
   {
-    id: 'u-3',
-    fullName: 'Phạm Thu Hương',
-    email: 'huong.sale@luugiapalace.vn',
-    phone: '0904 118 229',
+    id: 'u-demo-3',
+    fullName: 'Nhân viên Sale Demo 02',
+    email: 'demo.sale2@example.com',
+    phone: '0900 000 003',
     role: 'sale',
     isActive: true,
-    password: 'Sale@123',
+    password: 'DemoOnly!ChangeMe',
   },
 ]
 
 const STORAGE_KEYS = {
-  inquiries: 'lgp_inquiries_v2',
-  rooms: 'lgp_rooms_v6',
-  staff: 'lgp_staff_v1',
-  auth: 'lgp_auth_v1',
+  inquiries: 'lgp_inquiries_v3',
+  rooms: 'lgp_rooms_v7',
+  staff: 'lgp_staff_v2',
+  auth: 'lgp_auth_v2',
 }
 
 function loadFromStorage<T>(key: string, fallback: T): T {

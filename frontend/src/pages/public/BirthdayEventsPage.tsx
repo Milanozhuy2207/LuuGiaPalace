@@ -50,7 +50,7 @@ export default function BirthdayEventsPage() {
         eyebrow="SỰ KIỆN · THÔI NÔI & SINH NHẬT"
         title="Tổ chức tiệc Thôi nôi & Sinh nhật trọn gói 0 lo âu"
         subtitle="Không gian sang trọng, ấm cúng cùng ưu đãi tặng trọn gói Decor 0 Đồng (hóa đơn chưa thuế từ 6 triệu) và Chú hề hoạt náo vui nhộn cho tiệc từ 6 bàn trở lên."
-        backgroundImage="/assets/decor/decor-01.jpg"
+        backgroundImage="/assets/decor/decor-01.webp"
         breadcrumbs={[{ label: 'Sự kiện', to: '/he-thong-phong' }, { label: 'Thôi nôi & Sinh nhật' }]}
       />
 

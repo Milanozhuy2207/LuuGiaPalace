@@ -2,17 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { FiAlertCircle, FiChevronDown, FiPhoneIncoming, FiX } from 'react-icons/fi'
 import { useAppStore } from '../../context/useAppStore'
 import { TIME_SLOTS } from '../../data/mockData'
+import { formatIsoToVn, getDefaultPartyDateIso } from '../../utils/date'
 
 interface HotlineLeadModalProps {
   isOpen: boolean
   onClose: () => void
   onCreated?: (id: string) => void
-}
-
-function formatIsoToVn(isoDate: string): string {
-  const [y, m, d] = isoDate.split('-')
-  if (!y || !m || !d) return isoDate
-  return `${d}/${m}/${y}`
 }
 
 export default function HotlineLeadModal({ isOpen, onClose, onCreated }: HotlineLeadModalProps) {
@@ -22,7 +17,7 @@ export default function HotlineLeadModal({ isOpen, onClose, onCreated }: Hotline
   const [eventType, setEventType] = useState('Tiệc thôi nôi / Sinh nhật bé')
   const [guestCountLabel, setGuestCountLabel] = useState('60 khách (~6 bàn)')
   const [roomCode, setRoomCode] = useState('HTL')
-  const [dateIso, setDateIso] = useState('2026-12-20')
+  const [dateIso, setDateIso] = useState(() => getDefaultPartyDateIso(7))
   const [timeSlot, setTimeSlot] = useState('18:00')
   const [initialNote, setInitialNote] = useState('')
   const [error, setError] = useState('')

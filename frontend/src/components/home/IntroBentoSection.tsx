@@ -6,17 +6,17 @@ import { BRAND_INFO } from '../../data/mockData'
 
 const BENTO_IMAGES = [
   {
-    src: '/assets/decor/decor-05.jpg',
+    src: '/assets/spaces/vip-room-1.webp',
     alt: 'Không gian phòng tiệc tường xanh phào vàng thực tế tại Lưu Gia Palace',
     caption: 'Phòng tiệc tường xanh phào vàng & đèn chùm cổ điển đặc trưng Lưu Gia Palace',
   },
   {
-    src: '/assets/decor/decor-07.jpg',
+    src: '/assets/spaces/vip-room-2.webp',
     alt: 'Góc Decor sinh nhật dưới đèn chùm pha lê & cửa kính view thành phố',
     caption: 'Sảnh sự kiện view kính toàn cảnh Hải Phòng lung linh ánh đèn chùm pha lê',
   },
   {
-    src: '/assets/decor/decor-09.jpg',
+    src: '/assets/spaces/vip-room-4.webp',
     alt: 'Trang trí tiệc thôi nôi bé trai view phố đêm Hải Phòng',
     caption: 'Trọn gói trang trí thôi nôi & sinh nhật 0 Đồng từ hóa đơn chưa thuế 6.000.000đ',
   },
@@ -56,7 +56,7 @@ export default function IntroBentoSection() {
 
           <p className="text-[15px] leading-relaxed text-stone-600">
             Tọa lạc tại trung tâm phố Nguyễn Đức Cảnh, <strong>Lưu Gia Palace</strong> sở hữu tổ hợp{' '}
-            <strong>10 Phòng VIP riêng tư và Đại sảnh hội trường</strong> tại{' '}
+            <strong>6 Phòng VIP riêng tư và 4 Hội trường (10 không gian)</strong> tại{' '}
             <strong>Tầng 1 và Tầng 5 – 7</strong> với sức chứa linh hoạt từ phòng VIP 6 khách đến
             hội trường lớn trên 50 khách. Đặc
             biệt tặng trọn gói trang trí <strong>Decor 0 Đồng</strong> (hóa đơn chưa thuế từ

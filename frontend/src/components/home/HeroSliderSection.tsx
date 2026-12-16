@@ -1,31 +1,40 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { FiChevronDown } from 'react-icons/fi'
+import { FiAlertCircle, FiChevronDown } from 'react-icons/fi'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAppStore } from '../../context/useAppStore'
 import { HERO_SLIDES } from '../../data/mockData'
-
-function isValidVietnamesePhone(phone: string): boolean {
-  const cleaned = phone.replace(/[\s.-]/g, '')
-  return /^0(3|5|7|8|9)\d{8}$/.test(cleaned)
-}
-
-function formatIsoToVn(isoDate: string): string {
-  const [y, m, d] = isoDate.split('-')
-  if (!y || !m || !d) return isoDate
-  return `${d}/${m}/${y}`
-}
+import {
+  buildZaloSummaryText,
+  submitLeadToServer,
+  type LeadSubmissionResult,
+} from '../../services/leadService'
+import {
+  formatIsoToVn,
+  getDefaultPartyDateIso,
+  getTodayIso,
+  isPastIsoDate,
+  isValidVietnamesePhone,
+} from '../../utils/date'
+import ConsentCheckbox from '../common/ConsentCheckbox'
+import LeadFeedbackBanner from '../common/LeadFeedbackBanner'
 
 export default function HeroSliderSection() {
   const { addInquiry, prefillBooking, pushToast } = useAppStore()
   const navigate = useNavigate()
 
   const [activeIndex, setActiveIndex] = useState(0)
+  const todayIso = getTodayIso()
 
-  // Quick booking bar state
-  const [partyDate, setPartyDate] = useState('2026-12-20')
+  // Quick booking bar state (mặc định ngày hôm nay + 7, chặn chọn ngày đã qua)
+  const [partyDate, setPartyDate] = useState(() => getDefaultPartyDateIso(7))
   const [partyType, setPartyType] = useState<'be-trai' | 'be-gai'>('be-trai')
   const [tableCount, setTableCount] = useState('')
   const [phone, setPhone] = useState('')
+  const [consentAccepted, setConsentAccepted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [submitResult, setSubmitResult] = useState<LeadSubmissionResult | null>(null)
+  const [lastSummary, setLastSummary] = useState('')
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -34,9 +43,16 @@ export default function HeroSliderSection() {
     return () => window.clearInterval(timer)
   }, [])
 
-  const handleQuickSubmit = (e: FormEvent) => {
+  const handleQuickSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    setFormError('')
+    setSubmitResult(null)
     const eventLabel = partyType === 'be-trai' ? 'Sinh nhật bé trai' : 'Sinh nhật bé gái'
+
+    if (isPastIsoDate(partyDate)) {
+      setFormError('Ngày tổ chức không được nhỏ hơn hôm nay. Vui lòng chọn ngày khác.')
+      return
+    }
 
     if (!phone.trim()) {
       prefillBooking({
@@ -48,81 +64,112 @@ export default function HeroSliderSection() {
     }
 
     if (!isValidVietnamesePhone(phone)) {
-      pushToast('Số điện thoại chưa đúng định dạng Việt Nam (10 số).', 'error')
+      setFormError('Số điện thoại chưa đúng định dạng Việt Nam (10 số, bắt đầu 03/05/07/08/09).')
+      return
+    }
+
+    if (!consentAccepted) {
+      setFormError('Vui lòng đánh dấu đồng ý cho Lưu Gia Palace liên hệ tư vấn trước khi gửi.')
       return
     }
 
     const vnDate = formatIsoToVn(partyDate)
     const numericTables = Number((tableCount.match(/\d+/) ?? ['0'])[0])
-    const created = addInquiry({
+    const roomCode = numericTables >= 6 ? 'HTL' : numericTables >= 3 ? 'HTN' : 'V3'
+    const roomFloorLabel = numericTables >= 3 ? 'Tầng 5' : 'Tầng 1'
+    const promoNote =
+      numericTables >= 6
+        ? 'Đủ ĐK: Trọn gói Decor 0đ + Tặng Chú hề + Free mang rượu'
+        : 'Tư vấn gói Decor 0đ (bill ≥ 6tr) + Free mang rượu'
+
+    const payload = {
+      leadId: `LGP-${Date.now().toString().slice(-5)}`,
       customerName: `Phụ huynh (${phone.trim()})`,
       phone: phone.trim(),
       eventType: eventLabel,
       guestCountLabel: tableCount.trim() || 'Chưa rõ số bàn',
-      roomCode: numericTables >= 6 ? 'HTL' : numericTables >= 3 ? 'HTN' : 'V3',
-      roomFloorLabel: numericTables >= 3 ? 'Tầng 5' : 'Tầng 1',
+      roomCode,
+      roomFloorLabel,
       expectedDate: vnDate,
       timeSlot: '18:00',
-      promoNote:
-        numericTables >= 6
-          ? 'Đủ ĐK: Trọn gói Decor 0đ + Tặng Chú hề + Free mang rượu'
-          : 'Tư vấn gói Decor 0đ (bill ≥ 6tr) + Free mang rượu',
-      initialNote: `Đặt nhanh từ thanh Hero: ${eventLabel} ngày ${vnDate}, quy mô ${tableCount || 'tư vấn thêm'}.`,
+      promoNote,
+      note: `Đặt nhanh từ thanh Hero: ${eventLabel} ngày ${vnDate}, quy mô ${tableCount || 'tư vấn thêm'}.`,
       source: 'Thanh đặt nhanh Hero',
-    })
+      consentAccepted: true,
+    }
 
-    setPhone('')
-    setTableCount('')
-    pushToast(
-      `Đã giữ lịch #${created.id}! Sale sẽ gọi & gửi báo giá Zalo trong 5 phút.`,
-      'success',
-    )
+    setLastSummary(buildZaloSummaryText(payload))
+    setIsSubmitting(true)
+    const result = await submitLeadToServer(payload)
+    setIsSubmitting(false)
+    setSubmitResult(result)
+
+    if (result.status === 'sent') {
+      addInquiry({
+        customerName: payload.customerName,
+        phone: payload.phone,
+        eventType: payload.eventType,
+        guestCountLabel: payload.guestCountLabel,
+        roomCode: payload.roomCode,
+        roomFloorLabel: payload.roomFloorLabel,
+        expectedDate: payload.expectedDate,
+        timeSlot: payload.timeSlot,
+        promoNote: payload.promoNote,
+        initialNote: payload.note,
+        source: payload.source,
+      })
+      setPhone('')
+      setTableCount('')
+      setConsentAccepted(false)
+      pushToast(`Đã gửi yêu cầu giữ lịch #${payload.leadId} tới Lưu Gia Palace!`, 'success')
+    }
   }
 
   return (
-    <section className="relative w-full min-h-[600px] sm:min-h-[650px] lg:min-h-[calc(100vh-77px)] overflow-hidden bg-[#062119] flex flex-col justify-between">
-      {/* Cross-fade ảnh tiệc Sinh nhật, Thôi nôi & Đại sảnh tự chạy liên tục */}
+    <section className="relative w-full min-h-[620px] sm:min-h-[660px] lg:min-h-[calc(100vh-77px)] overflow-hidden bg-[#062119] flex flex-col justify-between">
+      {/* Cross-fade ảnh không gian tiệc thực tế sáng rõ, tự chạy liên tục */}
       {HERO_SLIDES.map((slide, idx) => (
         <img
           key={slide.id}
           src={slide.image}
           alt={slide.caption}
+          fetchPriority={idx === 0 ? 'high' : 'auto'}
           className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-1000 ${
-            idx === activeIndex ? 'opacity-36 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+            idx === activeIndex ? 'opacity-80 scale-100' : 'opacity-0 scale-105 pointer-events-none'
           }`}
         />
       ))}
 
-      {/* Lớp phủ xanh ngọc hoàng gia sâu chuẩn mẫu gốc */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#051F17]/95 via-[#07291F]/84 to-[#051F17]/72 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#041812] via-transparent to-[#041812]/55 pointer-events-none" />
+      {/* Lớp phủ chuyển sắc nhẹ bên phải để hiện rõ ảnh tiệc sáng đẹp trong 3 giây đầu */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#041B13]/92 via-[#06241B]/66 to-[#041B13]/20 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#041812]/90 via-transparent to-[#041812]/38 pointer-events-none" />
 
       {/* Khối nội dung chính phía trên */}
-      <div className="relative z-10 max-w-[1280px] w-full mx-auto px-6 lg:px-10 pt-14 sm:pt-18 lg:pt-20 pb-10">
+      <div className="relative z-10 max-w-[1280px] w-full mx-auto px-6 lg:px-10 pt-14 sm:pt-18 lg:pt-20 pb-8">
         <div className="max-w-2xl space-y-5">
           <p className="text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase text-palace-gold">
             35 NGUYỄN ĐỨC CẢNH · LÊ CHÂN · HẢI PHÒNG
           </p>
 
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-[68px] leading-[1.06] font-medium text-white">
+          <h1 className="font-serif text-4xl sm:text-6xl lg:text-[68px] leading-[1.06] font-medium text-white drop-shadow-sm">
             Tiệc thôi nôi &amp; sinh nhật bé{' '}
             <span className="italic text-palace-gold font-normal">trọn gói</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-stone-200/90 leading-relaxed max-w-xl">
-            Bố mẹ chỉ cần đến dự. Phòng VIP riêng tư đến hội trường lớn trên 50 khách, decor in tên
-            bé, chú hề hoạt náo và hải sản Hải Phòng lên bàn nóng hổi.
+          <p className="text-sm sm:text-base text-stone-100 leading-relaxed max-w-xl">
+            Bố mẹ chỉ cần đến dự. Hệ thống 6 Phòng VIP &amp; 4 Hội trường (từ 1 bàn đến trên 50
+            khách), decor in tên bé, chú hề hoạt náo và hải sản Hải Phòng lên bàn nóng hổi.
           </p>
 
-          {/* 3 viên ưu đãi viền vàng mảnh chuẩn ảnh mẫu */}
+          {/* 3 viên ưu đãi viền vàng mảnh */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
-            <span className="px-3.5 py-1.5 rounded-full bg-white/6 border border-palace-gold/40 text-xs font-medium text-palace-gold">
+            <span className="px-3.5 py-1.5 rounded-full bg-[#062119]/75 backdrop-blur-xs border border-palace-gold/45 text-xs font-medium text-palace-gold">
               Decor 0đ · bill từ 6 triệu
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white/6 border border-palace-gold/40 text-xs font-medium text-palace-gold">
+            <span className="px-3.5 py-1.5 rounded-full bg-[#062119]/75 backdrop-blur-xs border border-palace-gold/45 text-xs font-medium text-palace-gold">
               Tặng chú hề · tiệc từ 6 bàn
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-white/6 border border-palace-gold/40 text-xs font-medium text-palace-gold">
+            <span className="px-3.5 py-1.5 rounded-full bg-[#062119]/75 backdrop-blur-xs border border-palace-gold/45 text-xs font-medium text-palace-gold">
               Free mang rượu
             </span>
           </div>
@@ -133,13 +180,13 @@ export default function HeroSliderSection() {
               href="#dat-ban-cho-be"
               className="px-6 py-3.5 rounded-full bg-palace-gold hover:bg-[#e1bd48] text-palace-dark text-xs sm:text-sm font-bold shadow-lg transition-colors"
             >
-              Nhận báo giá trong 5 phút
+              Nhận báo giá nhanh
             </a>
             <Link
-              to="/decor-0-dong"
-              className="px-6 py-3.5 rounded-full bg-white/8 hover:bg-white/15 border border-white/25 text-white text-xs sm:text-sm font-semibold transition-colors"
+              to="/he-thong-phong"
+              className="px-6 py-3.5 rounded-full bg-[#062119]/65 hover:bg-[#062119]/90 backdrop-blur-xs border border-white/30 text-white text-xs sm:text-sm font-semibold transition-colors"
             >
-              Xem mẫu decor
+              Xem phòng &amp; mẫu decor
             </Link>
           </div>
         </div>
@@ -149,87 +196,106 @@ export default function HeroSliderSection() {
       <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-6 lg:px-10 pb-8 sm:pb-10">
         <form
           onSubmit={handleQuickSubmit}
-          className="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border border-palace-gold/30 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end"
+          className="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border border-palace-gold/30 space-y-3"
         >
-          <div className="lg:col-span-2 space-y-1">
-            <label
-              htmlFor="hero-party-date"
-              className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
-            >
-              Ngày tiệc
-            </label>
-            <input
-              id="hero-party-date"
-              type="date"
-              value={partyDate}
-              onChange={(e) => setPartyDate(e.target.value)}
-              className="w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 font-medium focus:outline-none focus:border-palace-emerald"
-            />
-          </div>
-
-          <div className="lg:col-span-3 space-y-1">
-            <label
-              htmlFor="hero-party-type"
-              className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
-            >
-              Loại tiệc
-            </label>
-            <div className="relative">
-              <select
-                id="hero-party-type"
-                value={partyType}
-                onChange={(e) => setPartyType(e.target.value as 'be-trai' | 'be-gai')}
-                className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm leading-[42px] text-stone-800 font-medium appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+            <div className="lg:col-span-2 space-y-1">
+              <label
+                htmlFor="hero-party-date"
+                className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
               >
-                <option value="be-trai">Sinh nhật bé trai</option>
-                <option value="be-gai">Sinh nhật bé gái</option>
-              </select>
-              <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                Ngày tiệc
+              </label>
+              <input
+                id="hero-party-date"
+                type="date"
+                min={todayIso}
+                value={partyDate}
+                onChange={(e) => setPartyDate(e.target.value)}
+                className="w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 font-medium focus:outline-none focus:border-palace-emerald"
+              />
+            </div>
+
+            <div className="lg:col-span-3 space-y-1">
+              <label
+                htmlFor="hero-party-type"
+                className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
+              >
+                Loại tiệc
+              </label>
+              <div className="relative">
+                <select
+                  id="hero-party-type"
+                  value={partyType}
+                  onChange={(e) => setPartyType(e.target.value as 'be-trai' | 'be-gai')}
+                  className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm leading-[42px] text-stone-800 font-medium appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                >
+                  <option value="be-trai">Sinh nhật bé trai</option>
+                  <option value="be-gai">Sinh nhật bé gái</option>
+                </select>
+                <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+              </div>
+            </div>
+
+            <div className="lg:col-span-2 space-y-1">
+              <label
+                htmlFor="hero-tables"
+                className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
+              >
+                Số bàn (10 khách/bàn)
+              </label>
+              <input
+                id="hero-tables"
+                type="text"
+                value={tableCount}
+                onChange={(e) => setTableCount(e.target.value)}
+                placeholder="Ví dụ: 6 bàn"
+                className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+              />
+            </div>
+
+            <div className="lg:col-span-2 space-y-1">
+              <label
+                htmlFor="hero-phone"
+                className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
+              >
+                Số điện thoại / Zalo
+              </label>
+              <input
+                id="hero-phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="09xx xxx xxx"
+                className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+              />
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-3">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full h-11 px-5 rounded-xl bg-palace-green hover:bg-palace-emerald disabled:opacity-60 text-palace-gold hover:text-white text-xs sm:text-[13px] font-bold tracking-wide uppercase transition-colors cursor-pointer shadow-md"
+              >
+                {isSubmitting ? 'Đang gửi yêu cầu...' : 'Giữ ngày & nhận báo giá'}
+              </button>
             </div>
           </div>
 
-          <div className="lg:col-span-2 space-y-1">
-            <label
-              htmlFor="hero-tables"
-              className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
-            >
-              Số bàn (10 khách/bàn)
-            </label>
-            <input
-              id="hero-tables"
-              type="text"
-              value={tableCount}
-              onChange={(e) => setTableCount(e.target.value)}
-              placeholder="Ví dụ: 8 bàn"
-              className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
-            />
-          </div>
+          <ConsentCheckbox
+            id="hero-consent"
+            checked={consentAccepted}
+            onChange={setConsentAccepted}
+          />
 
-          <div className="lg:col-span-2 space-y-1">
-            <label
-              htmlFor="hero-phone"
-              className="block text-[10.5px] font-bold tracking-wider uppercase text-stone-400"
-            >
-              Số điện thoại / Zalo
-            </label>
-            <input
-              id="hero-phone"
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="09xx xxx xxx"
-              className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
-            />
-          </div>
+          {formError && (
+            <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+              <FiAlertCircle className="w-4 h-4 shrink-0" />
+              <span>{formError}</span>
+            </div>
+          )}
 
-          <div className="sm:col-span-2 lg:col-span-3">
-            <button
-              type="submit"
-              className="w-full h-11 px-5 rounded-xl bg-palace-green hover:bg-palace-emerald text-palace-gold hover:text-white text-xs sm:text-[13px] font-bold tracking-wide uppercase transition-colors cursor-pointer shadow-md"
-            >
-              Giữ ngày &amp; nhận báo giá
-            </button>
-          </div>
+          <LeadFeedbackBanner result={submitResult} summaryText={lastSummary} />
         </form>
       </div>
     </section>

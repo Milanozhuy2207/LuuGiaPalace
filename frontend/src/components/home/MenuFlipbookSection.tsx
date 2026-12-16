@@ -47,7 +47,7 @@ export default function MenuFlipbookSection({ showFullPageLink = false }: MenuFl
         className="hidden xl:block pointer-events-none absolute -left-24 top-16 w-[320px] h-[360px] rounded-full overflow-hidden opacity-25 blur-[0.5px]"
       >
         <img
-          src="/assets/spaces/food-seafood-1.jpg"
+          src="/assets/spaces/food-seafood-1.webp"
           alt=""
           className="w-full h-full object-cover"
         />
@@ -58,7 +58,7 @@ export default function MenuFlipbookSection({ showFullPageLink = false }: MenuFl
         className="hidden xl:block pointer-events-none absolute -right-24 top-36 w-[320px] h-[360px] rounded-full overflow-hidden opacity-25 blur-[0.5px]"
       >
         <img
-          src="/assets/spaces/food-seafood-2.jpg"
+          src="/assets/spaces/food-seafood-2.webp"
           alt=""
           className="w-full h-full object-cover"
         />

@@ -13,7 +13,7 @@ export default function DecorPage() {
         eyebrow="SỰ KIỆN · DECOR 0 ĐỒNG"
         title="Bộ sưu tập & Bảng giá mẫu Decor Thôi nôi, Sinh nhật bé"
         subtitle="Chọn trực tiếp mẫu trang trí đã thi công tại Lưu Gia Palace — miễn phí trọn gói Decor 0đ cho hóa đơn chưa thuế từ 6.000.000đ và tặng Chú hề hoạt náo cho tiệc từ 6 bàn."
-        backgroundImage="/assets/decor/decor-08.jpg"
+        backgroundImage="/assets/decor/decor-08.webp"
         breadcrumbs={[{ label: 'Sự kiện', to: '/he-thong-phong' }, { label: 'Decor 0 Đồng' }]}
       />
 

@@ -1,7 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import {
   FiAlertCircle,
-  FiCheckCircle,
   FiChevronDown,
   FiChevronLeft,
   FiChevronRight,
@@ -12,6 +11,14 @@ import {
 } from 'react-icons/fi'
 import { useAppStore } from '../../context/useAppStore'
 import { BRAND_INFO, TIME_SLOTS } from '../../data/mockData'
+import {
+  buildZaloSummaryText,
+  submitLeadToServer,
+  type LeadSubmissionResult,
+} from '../../services/leadService'
+import { isValidVietnamesePhone } from '../../utils/date'
+import ConsentCheckbox from '../common/ConsentCheckbox'
+import LeadFeedbackBanner from '../common/LeadFeedbackBanner'
 
 const EVENT_TYPE_LABELS: Record<string, string> = {
   'be-trai': 'Sinh nhật bé trai',
@@ -32,11 +39,6 @@ function estimateTableCount(raw: string): number {
   return 0
 }
 
-function isValidVietnamesePhone(phone: string): boolean {
-  const cleaned = phone.replace(/[\s.-]/g, '')
-  return /^0(3|5|7|8|9)\d{8}$/.test(cleaned)
-}
-
 function buildCalendarCells(year: number, monthIndex: number): (number | null)[] {
   const firstDay = new Date(year, monthIndex, 1).getDay() // 0=CN..6=T7
   const mondayOffset = (firstDay + 6) % 7 // 0=T2..6=CN
@@ -46,6 +48,21 @@ function buildCalendarCells(year: number, monthIndex: number): (number | null)[]
     cells.push(d)
   }
   return cells
+}
+
+function getDefaultCalendarDate(daysAhead = 7) {
+  const d = new Date()
+  d.setHours(0, 0, 0, 0)
+  d.setDate(d.getDate() + daysAhead)
+  return { year: d.getFullYear(), month: d.getMonth(), day: d.getDate() }
+}
+
+function isCalendarDayPast(year: number, month: number, day: number): boolean {
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const target = new Date(year, month, day)
+  target.setHours(0, 0, 0, 0)
+  return target < today
 }
 
 export default function BookingContactSection() {
@@ -61,15 +78,19 @@ export default function BookingContactSection() {
     setBookingEventType,
   } = useAppStore()
 
+  const defaultDate = useMemo(() => getDefaultCalendarDate(7), [])
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
-  const [guestCount, setGuestCount] = useState('65 khách (~7 bàn)')
-  const [viewYear, setViewYear] = useState(2026)
-  const [viewMonth, setViewMonth] = useState(11) // 0-indexed: 11 = Tháng 12
-  const [selectedDate, setSelectedDate] = useState({ year: 2026, month: 11, day: 20 })
+  const [guestCount, setGuestCount] = useState('6 bàn (~60 khách)')
+  const [viewYear, setViewYear] = useState(defaultDate.year)
+  const [viewMonth, setViewMonth] = useState(defaultDate.month)
+  const [selectedDate, setSelectedDate] = useState(defaultDate)
   const [selectedSlot, setSelectedSlot] = useState('18:00')
+  const [consentAccepted, setConsentAccepted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
-  const [submittedCode, setSubmittedCode] = useState<string | null>(null)
+  const [submitResult, setSubmitResult] = useState<LeadSubmissionResult | null>(null)
+  const [lastSummary, setLastSummary] = useState('')
 
   const calendarCells = useMemo(
     () => buildCalendarCells(viewYear, viewMonth),
@@ -101,10 +122,10 @@ export default function BookingContactSection() {
     }
   }
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setFormError('')
-    setSubmittedCode(null)
+    setSubmitResult(null)
 
     if (!customerName.trim()) {
       setFormError('Vui lòng nhập họ và tên để Sale xưng hô thuận tiện.')
@@ -114,15 +135,24 @@ export default function BookingContactSection() {
       setFormError('Số điện thoại chưa đúng định dạng Việt Nam (10 số, bắt đầu bằng 03/05/07/08/09).')
       return
     }
+    if (isCalendarDayPast(selectedDate.year, selectedDate.month, selectedDate.day)) {
+      setFormError('Ngày tổ chức không được nhỏ hơn hôm nay. Vui lòng chọn ngày khác.')
+      return
+    }
+    if (!consentAccepted) {
+      setFormError('Vui lòng đánh dấu đồng ý cho Lưu Gia Palace liên hệ tư vấn trước khi gửi.')
+      return
+    }
 
     const pickedRoom = rooms.find((r) => r.code === bookingRoomCode)
     const promoNote = qualifiesClown
       ? 'Đủ ĐK: Free Decor 0đ + Tặng Chú hề'
       : 'Tư vấn set menu ≥ 6tr nhận Free Decor 0đ'
 
-    const created = addInquiry({
-      customerName,
-      phone,
+    const payload = {
+      leadId: `LGP-${Date.now().toString().slice(-5)}`,
+      customerName: customerName.trim(),
+      phone: phone.trim(),
       eventType: EVENT_TYPE_LABELS[bookingEventType] ?? 'Tổ chức sự kiện',
       guestCountLabel: guestCount,
       roomCode: pickedRoom?.code ?? (bookingRoomCode || 'HTL'),
@@ -130,16 +160,39 @@ export default function BookingContactSection() {
       expectedDate: formattedSelectedDate,
       timeSlot: selectedSlot,
       promoNote,
-      initialNote:
-        bookingNote || `Khách hẹn ${formattedSelectedDate} lúc ${selectedSlot} từ trang Đặt lịch.`,
+      note:
+        bookingNote.trim() ||
+        `Khách hẹn ${formattedSelectedDate} lúc ${selectedSlot} từ trang Đặt lịch.`,
       source: 'Website Đặt lịch',
-    })
+      consentAccepted: true,
+    }
 
-    setSubmittedCode(created.id)
-    setCustomerName('')
-    setPhone('')
-    setBookingNote('')
-    pushToast(`Đã gửi yêu cầu tư vấn (${created.id}) tới đội ngũ Sale!`, 'success')
+    setLastSummary(buildZaloSummaryText(payload))
+    setIsSubmitting(true)
+    const result = await submitLeadToServer(payload)
+    setIsSubmitting(false)
+    setSubmitResult(result)
+
+    if (result.status === 'sent') {
+      addInquiry({
+        customerName: payload.customerName,
+        phone: payload.phone,
+        eventType: payload.eventType,
+        guestCountLabel: payload.guestCountLabel,
+        roomCode: payload.roomCode,
+        roomFloorLabel: payload.roomFloorLabel,
+        expectedDate: payload.expectedDate,
+        timeSlot: payload.timeSlot,
+        promoNote: payload.promoNote,
+        initialNote: payload.note,
+        source: payload.source,
+      })
+      setCustomerName('')
+      setPhone('')
+      setBookingNote('')
+      setConsentAccepted(false)
+      pushToast(`Đã gửi yêu cầu tư vấn #${payload.leadId} tới Lưu Gia Palace!`, 'success')
+    }
   }
 
   return (
@@ -253,26 +306,31 @@ export default function BookingContactSection() {
                 </div>
 
                 <div className="mt-2 grid grid-cols-7 gap-1 text-center text-xs">
-                  {calendarCells.map((day, idx) =>
-                    day === null ? (
-                      <span key={`empty-${idx}`} />
-                    ) : (
+                  {calendarCells.map((day, idx) => {
+                    if (day === null) return <span key={`empty-${idx}`} />
+                    const isPast = isCalendarDayPast(viewYear, viewMonth, day)
+                    const isSelected =
+                      selectedDate.year === viewYear &&
+                      selectedDate.month === viewMonth &&
+                      selectedDate.day === day
+                    return (
                       <button
                         key={`${viewYear}-${viewMonth}-${day}`}
                         type="button"
+                        disabled={isPast}
                         onClick={() => setSelectedDate({ year: viewYear, month: viewMonth, day })}
-                        className={`h-8 rounded-md transition-colors cursor-pointer ${
-                          selectedDate.year === viewYear &&
-                          selectedDate.month === viewMonth &&
-                          selectedDate.day === day
-                            ? 'bg-palace-emerald text-white font-semibold shadow-xs ring-1 ring-palace-gold/60'
-                            : 'text-stone-200 hover:bg-white/10'
+                        className={`h-8 rounded-md transition-colors ${
+                          isPast
+                            ? 'text-stone-600/50 cursor-not-allowed line-through'
+                            : isSelected
+                              ? 'bg-palace-emerald text-white font-semibold shadow-xs ring-1 ring-palace-gold/60 cursor-pointer'
+                              : 'text-stone-200 hover:bg-white/10 cursor-pointer'
                         }`}
                       >
                         {day}
                       </button>
-                    ),
-                  )}
+                    )
+                  })}
                 </div>
               </div>
 
@@ -332,13 +390,25 @@ export default function BookingContactSection() {
               </div>
             </div>
 
-            {/* Ghi chú yêu cầu đặc biệt */}
-            <textarea
-              rows={3}
-              value={bookingNote}
-              onChange={(e) => setBookingNote(e.target.value)}
-              placeholder="Yêu cầu đặc biệt (ví dụ: mẫu Decor màu xanh cho bé trai 1 tuổi, cần báo giá menu hải sản 3 triệu/bàn...)"
-              className="w-full p-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+            {/* Ghi chú yêu cầu tự nguyện (nhắc không nhập thông tin sức khỏe nhạy cảm) */}
+            <div className="space-y-1">
+              <textarea
+                rows={3}
+                value={bookingNote}
+                onChange={(e) => setBookingNote(e.target.value)}
+                placeholder="Ghi chú thêm (mẫu decor quan tâm, lưu ý sắp xếp phòng — không bắt buộc)"
+                className="w-full p-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+              />
+              <p className="text-[11px] text-stone-500">
+                Tên bé là thông tin không bắt buộc; quý khách vui lòng không ghi thông tin sức khỏe
+                chi tiết vào ô ghi chú.
+              </p>
+            </div>
+
+            <ConsentCheckbox
+              id="contact-consent"
+              checked={consentAccepted}
+              onChange={setConsentAccepted}
             />
 
             {/* Báo lỗi validate */}
@@ -349,31 +419,20 @@ export default function BookingContactSection() {
               </div>
             )}
 
-            {/* Trạng thái gửi yêu cầu thành công */}
-            {submittedCode && (
-              <div className="p-4 rounded-xl bg-emerald-50 border border-palace-emerald/45 flex items-start gap-3 text-sm text-palace-green">
-                <FiCheckCircle className="w-5 h-5 text-palace-emerald shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold">
-                    Đã tiếp nhận yêu cầu giữ lịch #{submittedCode} của anh/chị!
-                  </p>
-                  <p className="mt-0.5 text-xs text-stone-600">
-                    Sale Lưu Gia Palace sẽ gọi xác nhận phòng trống ({formattedSelectedDate} lúc{' '}
-                    {selectedSlot}) và gửi mẫu Decor + thực đơn qua Zalo trong vòng 5 phút.
-                  </p>
-                </div>
-              </div>
-            )}
+            {/* Trạng thái gửi yêu cầu thật / fallback Zalo rõ ràng */}
+            <LeadFeedbackBanner result={submitResult} summaryText={lastSummary} />
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-lg bg-palace-coral hover:bg-[#d65342] text-white font-semibold text-sm tracking-wide shadow-md transition-colors cursor-pointer"
+              disabled={isSubmitting}
+              className="w-full py-3.5 rounded-lg bg-palace-coral hover:bg-[#d65342] disabled:opacity-60 text-white font-semibold text-sm tracking-wide shadow-md transition-colors cursor-pointer"
             >
-              Gửi yêu cầu nhận tư vấn &amp; giữ ưu đãi
+              {isSubmitting ? 'Đang gửi yêu cầu...' : 'Gửi yêu cầu nhận tư vấn & giữ ưu đãi'}
             </button>
 
             <p className="text-xs text-stone-500">
-              *Thông thường, bộ phận Sale Lưu Gia Palace sẽ liên hệ phản hồi trong vòng 5 phút.
+              Bộ phận tư vấn Lưu Gia Palace tiếp nhận và phản hồi trong khung giờ 09h00 – 22h30 hằng
+              ngày.
             </p>
           </form>
         </div>

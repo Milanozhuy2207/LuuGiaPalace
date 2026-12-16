@@ -30,7 +30,7 @@ export default function VipRoomsPage() {
         eyebrow="PRIVATE DINING · VIP ROOMS"
         title="Hệ thống 6 Phòng VIP riêng tư (Tầng 1 & Tầng 6)"
         subtitle="Không gian khép kín sang trọng, cách âm riêng tư, bàn tròn xoay VIP cùng dịch vụ phục vụ tận bàn cho bữa cơm gia đình 6 – 20 người và tiếp đón đối tác quan trọng."
-        backgroundImage="/assets/spaces/vip-room-4.jpg"
+        backgroundImage="/assets/spaces/vip-room-4.webp"
         breadcrumbs={[{ label: 'Phòng VIP' }]}
       />
 

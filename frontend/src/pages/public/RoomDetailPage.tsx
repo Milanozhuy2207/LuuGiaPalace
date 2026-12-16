@@ -15,6 +15,8 @@ import {
   FiZoomIn,
 } from 'react-icons/fi'
 import { Link, useParams } from 'react-router-dom'
+import ConsentCheckbox from '../../components/common/ConsentCheckbox'
+import LeadFeedbackBanner from '../../components/common/LeadFeedbackBanner'
 import RoomSpecCard from '../../components/rooms/RoomSpecCard'
 import { useAppStore } from '../../context/useAppStore'
 import {
@@ -24,6 +26,18 @@ import {
   type RoomFloor,
   type RoomItem,
 } from '../../data/mockData'
+import {
+  buildZaloSummaryText,
+  submitLeadToServer,
+  type LeadSubmissionResult,
+} from '../../services/leadService'
+import {
+  formatIsoToVn,
+  getDefaultPartyDateIso,
+  getTodayIso,
+  isPastIsoDate,
+  isValidVietnamesePhone,
+} from '../../utils/date'
 
 type DecorFilterKey = 'all' | 'girl' | 'boy' | 'birthday'
 
@@ -41,17 +55,6 @@ const FLOOR_FILTER_TABS: { id: 'all' | RoomFloor; label: string }[] = [
   { id: 6, label: 'Tầng 6 (VIP)' },
   { id: 7, label: 'Tầng 7 (Hội trường)' },
 ]
-
-function isValidVietnamesePhone(phone: string): boolean {
-  const cleaned = phone.replace(/[\s.-]/g, '')
-  return /^0(3|5|7|8|9)\d{8}$/.test(cleaned)
-}
-
-function formatIsoToVn(isoDate: string): string {
-  const [y, m, d] = isoDate.split('-')
-  if (!y || !m || !d) return isoDate
-  return `${d}/${m}/${y}`
-}
 
 export default function RoomDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -89,14 +92,18 @@ function RoomDetailView({ room }: { room: RoomItem }) {
       ? otherRooms.slice(0, 4)
       : otherRooms.filter((r) => r.floor === selectedDirectoryFloor)
 
-  // Quick inquiry form state
+  // Quick inquiry form state (mặc định ngày hôm nay + 7, chặn chọn ngày đã qua)
+  const todayIso = getTodayIso()
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
   const [guestCount, setGuestCount] = useState('')
-  const [dateIso, setDateIso] = useState('2026-12-20')
+  const [dateIso, setDateIso] = useState(() => getDefaultPartyDateIso(7))
   const [timeSlot, setTimeSlot] = useState('18:00')
+  const [consentAccepted, setConsentAccepted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
-  const [submittedCode, setSubmittedCode] = useState<string | null>(null)
+  const [submitResult, setSubmitResult] = useState<LeadSubmissionResult | null>(null)
+  const [lastSummary, setLastSummary] = useState('')
 
   useEffect(() => {
     if (!isLightboxOpen && !decorLightboxItem) return
@@ -116,10 +123,10 @@ function RoomDetailView({ room }: { room: RoomItem }) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [isLightboxOpen, decorLightboxItem, galleryImages.length])
 
-  const handleQuickSubmit = (e: FormEvent) => {
+  const handleQuickSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setFormError('')
-    setSubmittedCode(null)
+    setSubmitResult(null)
 
     if (!customerName.trim()) {
       setFormError('Vui lòng nhập họ và tên của bạn.')
@@ -129,39 +136,73 @@ function RoomDetailView({ room }: { room: RoomItem }) {
       setFormError('Số điện thoại chưa đúng định dạng Việt Nam (10 số).')
       return
     }
+    if (isPastIsoDate(dateIso)) {
+      setFormError('Ngày dự kiến không được nhỏ hơn hôm nay. Vui lòng chọn ngày khác.')
+      return
+    }
+    if (!consentAccepted) {
+      setFormError('Vui lòng đánh dấu đồng ý cho Lưu Gia Palace liên hệ tư vấn trước khi gửi.')
+      return
+    }
 
     const vnDate = formatIsoToVn(dateIso)
     const decorDetail = selectedDecor
       ? ` Chọn mẫu Decor [${selectedDecor.code}] ${selectedDecor.title} (${selectedDecor.badgeText}).`
       : ''
-    const created = addInquiry({
-      customerName,
-      phone,
-      eventType:
-        selectedDecor?.categoryKey === 'girl'
-          ? 'Sinh nhật bé gái'
-          : selectedDecor?.categoryKey === 'boy'
-            ? 'Sinh nhật bé trai'
-            : room.category === 'vip'
-              ? 'Đặt Phòng VIP riêng tư'
-              : 'Tiệc Thôi nôi & Sinh nhật bé',
+    const eventType =
+      selectedDecor?.categoryKey === 'girl'
+        ? 'Sinh nhật bé gái'
+        : selectedDecor?.categoryKey === 'boy'
+          ? 'Sinh nhật bé trai'
+          : room.category === 'vip'
+            ? 'Đặt Phòng VIP riêng tư'
+            : 'Tiệc Thôi nôi & Sinh nhật bé'
+    const promoNote = selectedDecor
+      ? `Mẫu [${selectedDecor.code}] ${selectedDecor.title} · ${room.highlightPerk}`
+      : room.highlightPerk
+
+    const payload = {
+      leadId: `LGP-${Date.now().toString().slice(-5)}`,
+      customerName: customerName.trim(),
+      phone: phone.trim(),
+      eventType,
       guestCountLabel: guestCount.trim() || room.capacityLabel,
       roomCode: room.code,
       roomFloorLabel: `Tầng ${room.floor}`,
       expectedDate: vnDate,
       timeSlot,
-      promoNote: selectedDecor
-        ? `Mẫu [${selectedDecor.code}] ${selectedDecor.title} · ${room.highlightPerk}`
-        : room.highlightPerk,
-      initialNote: `Khách đặt tư vấn trực tiếp tại trang ${room.name} (Tầng ${room.floor}) cho ngày ${vnDate} lúc ${timeSlot}.${decorDetail}`,
+      promoNote,
+      note: `Khách đặt tư vấn trực tiếp tại trang ${room.name} (Tầng ${room.floor}) cho ngày ${vnDate} lúc ${timeSlot}.${decorDetail}`,
       source: `Trang phòng ${room.code}`,
-    })
+      consentAccepted: true,
+    }
 
-    setSubmittedCode(created.id)
-    setCustomerName('')
-    setPhone('')
-    setGuestCount('')
-    pushToast(`Đã gửi yêu cầu giữ lịch ${room.name} (#${created.id})!`, 'success')
+    setLastSummary(buildZaloSummaryText(payload))
+    setIsSubmitting(true)
+    const result = await submitLeadToServer(payload)
+    setIsSubmitting(false)
+    setSubmitResult(result)
+
+    if (result.status === 'sent') {
+      addInquiry({
+        customerName: payload.customerName,
+        phone: payload.phone,
+        eventType: payload.eventType,
+        guestCountLabel: payload.guestCountLabel,
+        roomCode: payload.roomCode,
+        roomFloorLabel: payload.roomFloorLabel,
+        expectedDate: payload.expectedDate,
+        timeSlot: payload.timeSlot,
+        promoNote: payload.promoNote,
+        initialNote: payload.note,
+        source: payload.source,
+      })
+      setCustomerName('')
+      setPhone('')
+      setGuestCount('')
+      setConsentAccepted(false)
+      pushToast(`Đã gửi yêu cầu giữ lịch ${room.name} (#${payload.leadId})!`, 'success')
+    }
   }
 
   return (
@@ -289,7 +330,11 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                   </h2>
                   <p className="mt-1 text-xs sm:text-sm text-stone-500">
                     Bố mẹ chọn sẵn concept yêu thích bên dưới để đính kèm luôn vào yêu cầu giữ lịch
-                    phòng — in tên bé miễn phí, Sale tư vấn báo giá chi tiết.
+                    phòng — in tên bé miễn phí, Sale tư vấn báo giá chi tiết.{' '}
+                    <span className="italic">
+                      (Mẫu decor thực hiện phối hợp cùng đối tác trang trí; mặt và tên trẻ em được
+                      làm mờ để bảo vệ quyền riêng tư).
+                    </span>
                   </p>
                 </div>
 
@@ -487,6 +532,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                   </label>
                   <input
                     type="date"
+                    min={todayIso}
                     value={dateIso}
                     onChange={(e) => setDateIso(e.target.value)}
                     className="w-full h-11 px-3 rounded-lg border border-stone-200 text-xs sm:text-sm leading-none text-stone-700 focus:outline-none focus:border-palace-emerald"
@@ -520,6 +566,12 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 </span>
               </div>
 
+              <ConsentCheckbox
+                id="room-detail-consent"
+                checked={consentAccepted}
+                onChange={setConsentAccepted}
+              />
+
               {formError && (
                 <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2">
                   <FiAlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -527,21 +579,14 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 </div>
               )}
 
-              {submittedCode && (
-                <div className="p-3 rounded-lg bg-emerald-50 border border-palace-emerald/40 text-xs text-palace-green flex items-start gap-2">
-                  <FiCheckCircle className="w-4 h-4 text-palace-emerald shrink-0 mt-0.5" />
-                  <span>
-                    Đã giữ yêu cầu <strong>#{submittedCode}</strong> cho {room.name}. Sale sẽ liên
-                    hệ qua Zalo trong 5 phút!
-                  </span>
-                </div>
-              )}
+              <LeadFeedbackBanner result={submitResult} summaryText={lastSummary} />
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-lg bg-palace-coral hover:bg-[#d65342] text-white text-sm font-semibold transition-colors cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full py-3 rounded-lg bg-palace-coral hover:bg-[#d65342] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
               >
-                Gửi thông tin cho Sale tư vấn
+                {isSubmitting ? 'Đang gửi yêu cầu...' : 'Gửi thông tin cho Sale tư vấn'}
               </button>
             </form>
           </aside>
