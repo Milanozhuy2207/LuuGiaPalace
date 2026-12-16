@@ -6,17 +6,17 @@ import { BRAND_INFO } from '../../data/mockData'
 
 const REAL_SPACE_HIGHLIGHTS = [
   {
-    src: '/assets/spaces/vip-room-1.webp',
+    src: '/media/spaces/vip-room-1.webp',
     title: 'Phòng VIP bàn dài tường phào vàng',
     caption: 'Không gian khép kín riêng tư với góc setup bóng sinh nhật',
   },
   {
-    src: '/assets/spaces/vip-room-2.webp',
+    src: '/media/spaces/vip-room-2.webp',
     title: 'Không gian bàn tròn view cửa kính thành phố',
     caption: 'Ánh sáng tự nhiên thoáng đẹp cho bữa tiệc gia đình & thôi nôi',
   },
   {
-    src: '/assets/spaces/vip-room-4.webp',
+    src: '/media/spaces/vip-room-4.webp',
     title: 'Phòng VIP chuẩn bị sẵn góc backdrop cho bé',
     caption: 'Thuận tiện đón tiếp ông bà và khách mời gia đình nội ngoại',
   },
@@ -44,7 +44,7 @@ export default function TestimonialsPage() {
         eyebrow="KHÁCH HÀNG & ĐÁNH GIÁ XÁC THỰC"
         title="Đánh giá công khai từ khách hàng tại Lưu Gia Palace"
         subtitle="Xem nhận xét thực tế của các gia đình trên Google Maps & Fanpage chính thức, cùng hình ảnh không gian phòng tiệc thực tế tại 35 Nguyễn Đức Cảnh, Hải Phòng."
-        backgroundImage="/assets/spaces/vip-room-1.webp"
+        backgroundImage="/media/spaces/vip-room-1.webp"
         breadcrumbs={[{ label: 'Đánh giá' }]}
       />
 

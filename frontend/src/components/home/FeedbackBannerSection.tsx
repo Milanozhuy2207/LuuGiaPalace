@@ -8,7 +8,7 @@ export default function FeedbackBannerSection() {
       className="relative py-20 lg:py-24 bg-palace-dark text-white overflow-hidden"
     >
       <img
-        src="/assets/spaces/vip-room-2.webp"
+        src="/media/spaces/vip-room-2.webp"
         alt="Không gian tổ chức tiệc gia đình tại Lưu Gia Palace Hải Phòng"
         className="absolute inset-0 w-full h-full object-cover opacity-25"
       />

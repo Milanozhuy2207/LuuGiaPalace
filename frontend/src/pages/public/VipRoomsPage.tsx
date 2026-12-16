@@ -30,7 +30,7 @@ export default function VipRoomsPage() {
         eyebrow="PRIVATE DINING · VIP ROOMS"
         title="Hệ thống 6 Phòng VIP riêng tư (Tầng 1 & Tầng 6)"
         subtitle="Không gian khép kín sang trọng, cách âm riêng tư, bàn tròn xoay VIP cùng dịch vụ phục vụ tận bàn cho bữa cơm gia đình 6 – 20 người và tiếp đón đối tác quan trọng."
-        backgroundImage="/assets/spaces/vip-room-4.webp"
+        backgroundImage="/media/spaces/vip-room-4.webp"
         breadcrumbs={[{ label: 'Phòng VIP' }]}
       />
 
@@ -108,10 +108,10 @@ export default function VipRoomsPage() {
           {/* 4 ảnh không gian Phòng VIP thực tế không lặp lại */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             {[
-              { src: '/assets/spaces/vip-room-1.webp', label: 'VIP bàn dài tường phào vàng' },
-              { src: '/assets/spaces/vip-room-2.webp', label: 'VIP bàn tròn view kính phố' },
-              { src: '/assets/spaces/vip-room-3.webp', label: 'VIP ốp gỗ ấm cúng riêng tư' },
-              { src: '/assets/spaces/vip-room-4.webp', label: 'VIP lớn có góc setup Decor' },
+              { src: '/media/spaces/vip-room-1.webp', label: 'VIP bàn dài tường phào vàng' },
+              { src: '/media/spaces/vip-room-2.webp', label: 'VIP bàn tròn view kính phố' },
+              { src: '/media/spaces/vip-room-3.webp', label: 'VIP ốp gỗ ấm cúng riêng tư' },
+              { src: '/media/spaces/vip-room-4.webp', label: 'VIP lớn có góc setup Decor' },
             ].map((photo) => (
               <div
                 key={photo.src}

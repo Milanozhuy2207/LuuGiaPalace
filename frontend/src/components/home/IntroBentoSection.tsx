@@ -6,17 +6,17 @@ import { BRAND_INFO } from '../../data/mockData'
 
 const BENTO_IMAGES = [
   {
-    src: '/assets/spaces/vip-room-1.webp',
+    src: '/media/spaces/vip-room-1.webp',
     alt: 'Không gian phòng tiệc tường xanh phào vàng thực tế tại Lưu Gia Palace',
     caption: 'Phòng tiệc tường xanh phào vàng & đèn chùm cổ điển đặc trưng Lưu Gia Palace',
   },
   {
-    src: '/assets/spaces/vip-room-2.webp',
+    src: '/media/spaces/vip-room-2.webp',
     alt: 'Góc Decor sinh nhật dưới đèn chùm pha lê & cửa kính view thành phố',
     caption: 'Sảnh sự kiện view kính toàn cảnh Hải Phòng lung linh ánh đèn chùm pha lê',
   },
   {
-    src: '/assets/spaces/vip-room-4.webp',
+    src: '/media/spaces/vip-room-4.webp',
     alt: 'Trang trí tiệc thôi nôi bé trai view phố đêm Hải Phòng',
     caption: 'Decor tặng từ bill 6.000.000đ trở lên (chưa bao gồm thuế VAT)',
   },

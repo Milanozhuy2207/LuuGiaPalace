@@ -132,27 +132,27 @@ export const BRAND_INFO = {
 export const HERO_SLIDES = [
   {
     id: 'slide-1',
-    image: '/assets/spaces/vip-room-1.webp',
+    image: '/media/spaces/vip-room-1.webp',
     caption: 'Phòng VIP tiệc sinh nhật phào chỉ vàng sang trọng với bàn tiệc dài và đèn chùm ấm cúng',
   },
   {
     id: 'slide-2',
-    image: '/assets/spaces/vip-room-2.webp',
+    image: '/media/spaces/vip-room-2.webp',
     caption: 'Không gian bàn tròn tiệc gia đình tầm nhìn kính thành phố Hải Phòng thoáng đẹp',
   },
   {
     id: 'slide-3',
-    image: '/assets/spaces/vip-room-4.webp',
+    image: '/media/spaces/vip-room-4.webp',
     caption: 'Phòng VIP riêng tư setup sẵn phông bóng sinh nhật trọn gói cho đại gia đình',
   },
   {
     id: 'slide-4',
-    image: '/assets/spaces/hall-grand-1.webp',
+    image: '/media/spaces/hall-grand-1.webp',
     caption: 'Đại sảnh tiệc đèn chùm pha lê sang trọng cho tiệc thôi nôi trên 50 khách',
   },
   {
     id: 'slide-5',
-    image: '/assets/spaces/vip-room-3.webp',
+    image: '/media/spaces/vip-room-3.webp',
     caption: 'Phòng VIP ốp gỗ ấm cúng riêng tư cho bữa tiệc gia đình thân mật',
   },
 ]
@@ -174,8 +174,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Phòng VIP khép kín ấm cúng ngay Tầng 1, thuận tiện di chuyển cho ông bà và bé nhỏ, phù hợp tiệc sinh nhật thân mật 1 bàn gia đình có góc dựng backdrop nhỏ xinh.',
     amenities: ['Phòng riêng khép kín', 'Điều hòa mát sâu', 'Hỗ trợ bóng & nến sinh nhật', 'Phục vụ riêng'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-    coverImage: '/assets/spaces/vip-room-3.webp',
-    gallery: ['/assets/spaces/vip-room-1.webp', '/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-4.webp'],
+    coverImage: '/media/spaces/vip-room-3.webp',
+    gallery: ['/media/spaces/vip-room-1.webp', '/media/spaces/vip-room-2.webp', '/media/spaces/vip-room-4.webp'],
     specs: {
       area: '28m²',
       dimensions: '4,5 x 6,2m',
@@ -201,8 +201,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Sức chứa tiêu chuẩn 10 – 12 khách trong không gian riêng tư tường phào vàng tại Tầng 1, lý tưởng cho tiệc mừng đầy tháng, thôi nôi nhỏ hoặc sinh nhật bé cùng gia đình nội ngoại.',
     amenities: ['Bàn tiệc VIP 12 ghế', 'Cách âm riêng tư', 'Góc chụp ảnh Decor', 'Điều hòa riêng'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-    coverImage: '/assets/spaces/vip-room-2.webp',
-    gallery: ['/assets/spaces/vip-room-1.webp', '/assets/spaces/vip-room-3.webp', '/assets/spaces/vip-room-4.webp'],
+    coverImage: '/media/spaces/vip-room-2.webp',
+    gallery: ['/media/spaces/vip-room-1.webp', '/media/spaces/vip-room-3.webp', '/media/spaces/vip-room-4.webp'],
     specs: {
       area: '34m²',
       dimensions: '5,0 x 6,8m',
@@ -228,8 +228,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Không gian VIP rộng rãi nhất Tầng 1 dành cho đại gia đình 12 – 20 người. Có khoảng trống chuẩn đẹp ngay đầu bàn để lắp phông trang trí sinh nhật bé trai / bé gái full bóng & bàn Gallery.',
     amenities: ['Góc lắp Backdrop lớn', '2 – 3 bàn tiệc', 'Âm thanh riêng', 'Cách âm kín đáo'],
     highlightPerk: 'Chỉ 2–3 bàn đạt bill từ 6tr trở lên (chưa bao gồm thuế VAT) nhận ngay Decor 0đ',
-    coverImage: '/assets/spaces/vip-room-4.webp',
-    gallery: ['/assets/spaces/vip-room-1.webp', '/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-3.webp'],
+    coverImage: '/media/spaces/vip-room-4.webp',
+    gallery: ['/media/spaces/vip-room-1.webp', '/media/spaces/vip-room-2.webp', '/media/spaces/vip-room-3.webp'],
     specs: {
       area: '56m²',
       dimensions: '6,5 x 8,6m',
@@ -255,8 +255,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Đại sảnh chủ lực tại Tầng 5 với hệ thống đèn chùm pha lê lộng lẫy, cửa kính thành phố, sân khấu lớn in tên bé, màn hình LED chiếu video hành trình khôn lớn của bé và khu vui chơi cho chú hề hoạt náo.',
     amenities: ['Sân khấu & Màn LED chiếu ảnh bé', 'Không gian Chú hề hoạt náo', 'View kính thành phố', 'Khu bàn Gallery đón khách'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề (từ ≥ 6 bàn)',
-    coverImage: '/assets/spaces/hall-grand-1.webp',
-    gallery: ['/assets/spaces/hall-chandelier-3.webp', '/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-1.webp'],
+    coverImage: '/media/spaces/hall-grand-1.webp',
+    gallery: ['/media/spaces/hall-chandelier-3.webp', '/media/spaces/vip-room-2.webp', '/media/spaces/vip-room-1.webp'],
     specs: {
       area: '165m²',
       dimensions: '11,0 x 15,0m',
@@ -282,8 +282,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Tọa lạc tại Tầng 5, Hội trường nhỏ Tầng 5 được bố mẹ chọn nhiều nhất cho tiệc thôi nôi, sinh nhật 3 – 5 bàn với góc đèn chùm pha lê và cửa kính thoáng đẹp, chụp ảnh gia đình cực sáng.',
     amenities: ['Bục sân khấu & Phông Decor lớn', 'Âm thanh & Micro tổ chức nghi thức', 'View kính sáng đẹp', 'Thang máy lên thẳng sảnh'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-    coverImage: '/assets/spaces/vip-room-2.webp',
-    gallery: ['/assets/spaces/hall-chandelier-3.webp', '/assets/spaces/vip-room-1.webp', '/assets/spaces/hall-grand-1.webp'],
+    coverImage: '/media/spaces/vip-room-2.webp',
+    gallery: ['/media/spaces/hall-chandelier-3.webp', '/media/spaces/vip-room-1.webp', '/media/spaces/hall-grand-1.webp'],
     specs: {
       area: '85m²',
       dimensions: '7,5 x 11,5m',
@@ -309,8 +309,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Không gian VIP Tầng 6 tách biệt yên tĩnh với tường xanh cổ vịt phào chỉ vàng sang trọng, cực tôn tông màu bóng pastel xanh – hồng – kem khi chụp ảnh sinh nhật bé.',
     amenities: ['Tường xanh phào vàng sang trọng', 'Bàn tiệc VIP riêng tư', 'Điều hòa riêng', 'Free mang rượu vào phòng'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-    coverImage: '/assets/spaces/vip-room-1.webp',
-    gallery: ['/assets/spaces/vip-room-3.webp', '/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-4.webp'],
+    coverImage: '/media/spaces/vip-room-1.webp',
+    gallery: ['/media/spaces/vip-room-3.webp', '/media/spaces/vip-room-2.webp', '/media/spaces/vip-room-4.webp'],
     specs: {
       area: '30m²',
       dimensions: '4,8 x 6,2m',
@@ -336,8 +336,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Thiết kế đồng bộ chuẩn Hoàng gia tại Tầng 6 với ánh sáng vàng ấm áp, đủ không gian đặt bàn bánh kem, hoa tươi và khung chibi xinh xắn cho bé.',
     amenities: ['Không gian ấm áp cho bé', 'Cách âm tuyệt đối', 'Điều hòa riêng', 'Free mang rượu vào phòng'],
     highlightPerk: 'Free mang rượu nấu, rượu ngâm · Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-    coverImage: '/assets/spaces/vip-room-3.webp',
-    gallery: ['/assets/spaces/vip-room-1.webp', '/assets/spaces/vip-room-4.webp', '/assets/spaces/vip-room-2.webp'],
+    coverImage: '/media/spaces/vip-room-3.webp',
+    gallery: ['/media/spaces/vip-room-1.webp', '/media/spaces/vip-room-4.webp', '/media/spaces/vip-room-2.webp'],
     specs: {
       area: '30m²',
       dimensions: '4,8 x 6,2m',
@@ -363,8 +363,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Phòng VIP quy mô 12 – 20 khách trên Tầng 6, sở hữu góc cửa kính ngắm trọn thành phố Hải Phòng về đêm và khu vực dựng Backdrop sinh nhật, bàn Gallery riêng cho bé.',
     amenities: ['View kính thành phố về đêm', 'Góc lắp Backdrop Decor rộng', '2 – 3 bàn tiệc', 'Âm thanh riêng'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-    coverImage: '/assets/spaces/vip-room-4.webp',
-    gallery: ['/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-1.webp', '/assets/spaces/vip-room-3.webp'],
+    coverImage: '/media/spaces/vip-room-4.webp',
+    gallery: ['/media/spaces/vip-room-2.webp', '/media/spaces/vip-room-1.webp', '/media/spaces/vip-room-3.webp'],
     specs: {
       area: '58m²',
       dimensions: '6,8 x 8,5m',
@@ -390,8 +390,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Đại sảnh sự kiện trên tầng cao nhất (Tầng 7) với không gian rộng thoáng, sân khấu màn LED lớn chiếu clip sinh nhật bé và khu vực rộng rãi cho chú hề hoạt náo, bốc đồ thôi nôi.',
     amenities: ['Sảnh tầng cao thoáng rộng', 'Sân khấu & Màn LED lớn', 'Khu hoạt náo cho các bé', 'Sảnh check-in chụp hình'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề (từ ≥ 6 bàn)',
-    coverImage: '/assets/spaces/hall-chandelier-3.webp',
-    gallery: ['/assets/spaces/hall-grand-1.webp', '/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-1.webp'],
+    coverImage: '/media/spaces/hall-chandelier-3.webp',
+    gallery: ['/media/spaces/hall-grand-1.webp', '/media/spaces/vip-room-2.webp', '/media/spaces/vip-room-1.webp'],
     specs: {
       area: '175m²',
       dimensions: '11,5 x 15,2m',
@@ -417,8 +417,8 @@ export const MOCK_ROOMS: RoomItem[] = [
       'Không gian tiệc vừa vặn 3 – 5 bàn trên Tầng 7 dành riêng cho tiệc thôi nôi, sinh nhật gia đình cần không gian riêng tư, sân khấu dựng mẫu Decor cỡ lớn và âm thanh chuẩn.',
     amenities: ['Riêng tư trọn khu Tầng 7', 'Sân khấu trang trí Decor', 'Âm thanh & Micro', 'Thang máy tốc độ cao'],
     highlightPerk: 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-    coverImage: '/assets/spaces/vip-room-1.webp',
-    gallery: ['/assets/spaces/vip-room-2.webp', '/assets/spaces/hall-chandelier-3.webp', '/assets/spaces/hall-grand-1.webp'],
+    coverImage: '/media/spaces/vip-room-1.webp',
+    gallery: ['/media/spaces/vip-room-2.webp', '/media/spaces/hall-chandelier-3.webp', '/media/spaces/hall-grand-1.webp'],
     specs: {
       area: '90m²',
       dimensions: '8,0 x 11,2m',
@@ -463,7 +463,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '3.000.000đ',
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông tròn lâu đài công chúa, bóng hồng phấn, góc chibi & trụ bánh Gallery',
-    image: '/assets/decor/decor-01.webp',
+    image: '/media/decor/decor-01.webp',
     recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
@@ -477,7 +477,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '3.000.000đ',
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Khung vòm phối mây pastel xanh – hồng đào dịu nhẹ cùng góc trụ bánh kem',
-    image: '/assets/decor/decor-02.webp',
+    image: '/media/decor/decor-02.webp',
     recommendedRooms: 'VIP V3, Hội trường nhỏ (T5 & T7)',
   },
   {
@@ -491,7 +491,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '3.200.000đ',
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Bảng màu be – nâu caramel hiện đại với cánh bướm nổi và trụ ảnh gia đình',
-    image: '/assets/decor/decor-03.webp',
+    image: '/media/decor/decor-03.webp',
     recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
@@ -505,7 +505,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '4.200.000đ',
     promoPriceLabel: '0đ (≥ 5 bàn) · Nâng cấp +1tr',
     subtitle: 'Vòm 3 lớp tông kem bơ – hồng phấn tinh tế kèm 3 trụ Gallery và bàn bánh',
-    image: '/assets/decor/decor-11.webp',
+    image: '/media/decor/decor-11.webp',
     recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
@@ -519,7 +519,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '3.000.000đ',
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông tròn kết bóng xanh baby – vàng pastel tươi sáng kèm mô hình rồng con',
-    image: '/assets/decor/decor-08.webp',
+    image: '/media/decor/decor-08.webp',
     recommendedRooms: 'Hội trường nhỏ & Hội trường lớn',
   },
   {
@@ -533,7 +533,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '3.000.000đ',
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Phông vòm xanh pastel nổi bật trên nền tường xanh phào vàng sang trọng',
-    image: '/assets/decor/decor-05.webp',
+    image: '/media/decor/decor-05.webp',
     recommendedRooms: 'VIP V3, V5, V7, Hội trường nhỏ',
   },
   {
@@ -547,7 +547,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '3.200.000đ',
     promoPriceLabel: '0đ (bill ≥ 6tr)',
     subtitle: 'Tông xanh da trời dịu mắt cùng trụ Gallery ảnh gia đình ấm áp về đêm',
-    image: '/assets/decor/decor-09.webp',
+    image: '/media/decor/decor-09.webp',
     recommendedRooms: 'VIP V7, Hội trường nhỏ & lớn',
   },
   {
@@ -561,7 +561,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '4.500.000đ',
     promoPriceLabel: '0đ (≥ 6 bàn) · Nâng cấp +1.2tr',
     subtitle: 'Tông xanh rêu – kem vàng kết hợp vòm bóng 3D và bộ trụ Gallery đón khách',
-    image: '/assets/decor/decor-10.webp',
+    image: '/media/decor/decor-10.webp',
     recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
@@ -575,7 +575,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '4.200.000đ',
     promoPriceLabel: '0đ (≥ 5 bàn) · Nâng cấp +1tr',
     subtitle: 'Phông đôi màu xanh bơ kết hợp vòm bóng cam đất – trắng kem nổi bật',
-    image: '/assets/decor/decor-06.webp',
+    image: '/media/decor/decor-06.webp',
     recommendedRooms: 'VIP V3, V7, Hội trường nhỏ & lớn',
   },
   {
@@ -589,7 +589,7 @@ export const REAL_DECOR_GALLERY: DecorConcept[] = [
     listPrice: '4.800.000đ',
     promoPriceLabel: '0đ (≥ 6 bàn) · Nâng cấp +1.5tr',
     subtitle: 'Vòm đôi nơ lụa dưới ánh đèn chùm pha lê và khung cửa kính Hải Phòng',
-    image: '/assets/decor/decor-07.webp',
+    image: '/media/decor/decor-07.webp',
     recommendedRooms: 'VIP V7, Hội trường nhỏ & lớn (T5 & T7)',
   },
 ]

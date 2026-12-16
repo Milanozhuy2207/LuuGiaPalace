@@ -9,7 +9,7 @@ export default function PerksPage() {
         eyebrow="ƯU ĐÃI · KHÔNG PHỤ PHÍ"
         title="4 đặc quyền tặng kèm khi đặt tiệc Thôi nôi & Sinh nhật bé"
         subtitle="Decor tặng từ bill 6 triệu trở lên (chưa bao gồm thuế VAT), tặng Chú hề hoạt náo (tiệc ≥ 6 bàn), Free mang rượu nấu/rượu ngâm vào phòng và tư vấn báo giá trực tiếp qua Zalo."
-        backgroundImage="/assets/spaces/vip-room-4.webp"
+        backgroundImage="/media/spaces/vip-room-4.webp"
         breadcrumbs={[{ label: 'Ưu đãi' }]}
       />
 

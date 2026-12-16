@@ -54,8 +54,8 @@ export default function RoomFormModal({ isOpen, initialRoom, onClose }: RoomForm
         `Không gian ${name.trim()} tại Tầng ${floor}, phù hợp cho tiệc sinh nhật, thôi nôi và sự kiện.`,
       amenities: amenities.length > 0 ? amenities : ['Phục vụ riêng', 'Điều hòa riêng'],
       highlightPerk: highlightPerk.trim() || 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
-      coverImage: initialRoom?.coverImage ?? '/assets/spaces/vip-room-1.webp',
-      gallery: initialRoom?.gallery ?? ['/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-4.webp'],
+      coverImage: initialRoom?.coverImage ?? '/media/spaces/vip-room-1.webp',
+      gallery: initialRoom?.gallery ?? ['/media/spaces/vip-room-2.webp', '/media/spaces/vip-room-4.webp'],
     })
     onClose()
   }

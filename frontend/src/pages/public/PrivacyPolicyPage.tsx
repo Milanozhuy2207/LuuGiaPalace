@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
         eyebrow="PHÁP LÝ & BẢO MẬT · LUẬT 91/2025/QH15"
         title="Chính sách bảo mật & Bảo vệ dữ liệu cá nhân"
         subtitle="Minh bạch về loại thông tin Lưu Gia Palace tiếp nhận, mục đích sử dụng, thời hạn lưu trữ và quyền yêu cầu chỉnh sửa hoặc xóa dữ liệu của khách hàng."
-        backgroundImage="/assets/spaces/vip-room-1.webp"
+        backgroundImage="/media/spaces/vip-room-1.webp"
         breadcrumbs={[{ label: 'Chính sách bảo mật' }]}
       />
 

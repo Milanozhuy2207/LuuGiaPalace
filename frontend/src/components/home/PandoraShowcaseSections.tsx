@@ -11,7 +11,7 @@ const HALL_STRIPS = [
     capacity: 'Trên 50 khách (từ 6 bàn trở lên)',
     summary:
       'Đại sảnh đèn chùm pha lê tầm nhìn kính thành phố, sân khấu màn LED lớn chiếu hành trình bé và không gian rộng cho chú hề hoạt náo.',
-    image: '/assets/spaces/hall-grand-1.webp',
+    image: '/media/spaces/hall-grand-1.webp',
     to: '/rooms/hoi-truong-lon-htl',
     cta: 'Xem thông số & chọn Decor',
   },
@@ -22,7 +22,7 @@ const HALL_STRIPS = [
     capacity: 'Dưới 50 khách (3 – 5 bàn)',
     summary:
       'Không gian tiệc vừa vặn được nhiều bố mẹ lựa chọn cho tiệc thôi nôi, sinh nhật gia đình cần không gian sáng đẹp và góc chụp ảnh riêng.',
-    image: '/assets/spaces/vip-room-2.webp',
+    image: '/media/spaces/vip-room-2.webp',
     to: '/rooms/hoi-truong-nho-htn',
     cta: 'Xem thông số & chọn Decor',
   },
@@ -33,7 +33,7 @@ const HALL_STRIPS = [
     capacity: '6 – 20 khách (1 – 3 bàn)',
     summary:
       'Phòng VIP khép kín tường xanh phào vàng sang trọng, cách âm riêng tư, có góc dựng Backdrop sinh nhật trọn gói cho đại gia đình.',
-    image: '/assets/spaces/vip-room-4.webp',
+    image: '/media/spaces/vip-room-4.webp',
     to: '/he-thong-phong',
     cta: 'Khám phá đủ 10 không gian',
   },
@@ -46,7 +46,7 @@ const SERVICE_SLIDES = [
     subtitle: 'LƯU GIA PALACE · 35 NGUYỄN ĐỨC CẢNH',
     description:
       'Trung tâm tổ chức tiệc thôi nôi, sinh nhật bé và tiệc gia đình tại trung tâm Hải Phòng với 6 Phòng VIP & 4 Hội trường (10 không gian) trên Tầng 1 và Tầng 5 – 7.',
-    image: '/assets/spaces/vip-room-1.webp',
+    image: '/media/spaces/vip-room-1.webp',
     to: '/gioi-thieu',
     cta: 'Xem câu chuyện Lưu Gia',
   },
@@ -56,7 +56,7 @@ const SERVICE_SLIDES = [
     subtitle: 'BỐ MẸ CHỈ CẦN ĐẾN DỰ',
     description:
       'Trọn gói từ phòng riêng, sân khấu in tên bé, phông bóng Gallery đến chú hề hoạt náo vặn bóng & dẫn nghi thức bốc đồ thôi nôi đầy cảm xúc.',
-    image: '/assets/decor/decor-01.webp',
+    image: '/media/decor/decor-01.webp',
     to: '/he-thong-phong',
     cta: 'Chọn phòng & mẫu Decor',
   },
@@ -66,7 +66,7 @@ const SERVICE_SLIDES = [
     subtitle: 'HƠN 100 MÓN ĐẶC SẢN HẢI PHÒNG',
     description:
       'Hải sản tươi sống chế biến nóng trực tiếp tại bếp Lưu Gia, cân bằng giữa món đãi khách và thực đơn riêng các bé yêu thích.',
-    image: '/assets/spaces/food-seafood-1.webp',
+    image: '/media/spaces/food-seafood-1.webp',
     to: '/thuc-don',
     cta: 'Khám phá Thực đơn',
   },
@@ -76,7 +76,7 @@ const SERVICE_SLIDES = [
     subtitle: 'MINH BẠCH TRÊN GOOGLE MAPS & FANPAGE',
     description:
       'Xem trực tiếp nhận xét công khai từ các gia đình đã tổ chức tiệc thôi nôi, sinh nhật cho bé tại Lưu Gia Palace Hải Phòng.',
-    image: '/assets/spaces/vip-room-3.webp',
+    image: '/media/spaces/vip-room-3.webp',
     to: '/khach-hang',
     cta: 'Xem đánh giá thực tế',
   },
@@ -283,7 +283,7 @@ export function PandoraPromoBand() {
   return (
     <section className="relative min-h-[460px] lg:min-h-[520px] flex items-center overflow-hidden bg-[#051a13] border-t border-white/10">
       <img
-        src="/assets/spaces/vip-room-4.webp"
+        src="/media/spaces/vip-room-4.webp"
         alt="Ưu đãi trọn gói tiệc thôi nôi & sinh nhật tại Lưu Gia Palace"
         loading="lazy"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-60"
