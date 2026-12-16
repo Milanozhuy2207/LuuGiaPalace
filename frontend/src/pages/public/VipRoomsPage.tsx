@@ -60,7 +60,8 @@ export default function VipRoomsPage() {
             <div>
               <p className="text-sm font-semibold text-palace-green">Free Decor 0đ &amp; Miễn phí rượu quê</p>
               <p className="mt-0.5 text-xs text-stone-600">
-                Phòng V3 &amp; V7 (2–3 bàn) dễ dàng đạt bill 6tr nhận trọn gói Backdrop sinh nhật 0đ.
+                Phòng V3 &amp; V7 (2–3 bàn) dễ dàng đạt bill từ 6tr trở lên (chưa bao gồm thuế VAT)
+                nhận ngay gói Decor tặng 0đ.
               </p>
             </div>
           </div>

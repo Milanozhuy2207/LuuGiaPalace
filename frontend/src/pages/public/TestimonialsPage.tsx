@@ -29,7 +29,7 @@ const COMMITMENT_POINTS = [
   },
   {
     title: 'Ưu đãi ghi rõ điều kiện',
-    desc: 'Decor 0đ (hóa đơn chưa thuế từ 6.000.000đ), tặng Chú hề hoạt náo (từ 6 bàn) và miễn phí mang rượu nấu, rượu ngâm.',
+    desc: 'Decor tặng từ bill 6.000.000đ trở lên (chưa bao gồm thuế VAT), tặng Chú hề hoạt náo (từ 6 bàn) và miễn phí mang rượu nấu, rượu ngâm.',
   },
   {
     title: 'Minh bạch đánh giá thật',

@@ -75,8 +75,8 @@ export default function HomeBottomBookingSection() {
     const vnDate = formatIsoToVn(dateIso)
     const promoNote =
       preset.tables >= 6
-        ? 'Đủ ĐK: Trọn gói Decor 0đ + Tặng Chú hề + Free mang rượu'
-        : 'Tư vấn gói Decor 0đ (bill ≥ 6tr) + Free mang rượu'
+        ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề + Free mang rượu'
+        : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Free mang rượu'
 
     const payload = {
       leadId: `LGP-${Date.now().toString().slice(-5)}`,

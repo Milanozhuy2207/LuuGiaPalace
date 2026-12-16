@@ -564,7 +564,8 @@ function RoomDetailView({ room }: { room: RoomItem }) {
               <div className="p-3 rounded-lg bg-editorial-cream text-xs text-stone-700 flex items-start gap-2">
                 <FiGift className="w-4 h-4 text-palace-emerald shrink-0 mt-0.5" />
                 <span>
-                  <strong>Ưu đãi:</strong> Free Decor từ bill 6tr · Tặng Chú hề từ ≥ 6 bàn.
+                  <strong>Ưu đãi:</strong> Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) ·
+                  Tặng Chú hề từ ≥ 6 bàn.
                 </span>
               </div>
 

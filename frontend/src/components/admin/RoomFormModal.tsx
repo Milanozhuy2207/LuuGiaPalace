@@ -19,7 +19,7 @@ export default function RoomFormModal({ isOpen, initialRoom, onClose }: RoomForm
   const [tagline] = useState(initialRoom?.tagline ?? '')
   const [description, setDescription] = useState(initialRoom?.description ?? '')
   const [highlightPerk, setHighlightPerk] = useState(
-    initialRoom?.highlightPerk ?? 'Free Decor 0 Đồng khi tổng bill chưa thuế ≥ 6.000.000đ',
+    initialRoom?.highlightPerk ?? 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
   )
   const [amenitiesText, setAmenitiesText] = useState(
     initialRoom?.amenities.join(', ') ?? 'Âm thanh riêng, Điều hòa mát sâu, Góc dựng Backdrop',
@@ -53,7 +53,7 @@ export default function RoomFormModal({ isOpen, initialRoom, onClose }: RoomForm
         description.trim() ||
         `Không gian ${name.trim()} tại Tầng ${floor}, phù hợp cho tiệc sinh nhật, thôi nôi và sự kiện.`,
       amenities: amenities.length > 0 ? amenities : ['Phục vụ riêng', 'Điều hòa riêng'],
-      highlightPerk: highlightPerk.trim() || 'Free Decor 0 Đồng từ bill 6tr',
+      highlightPerk: highlightPerk.trim() || 'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)',
       coverImage: initialRoom?.coverImage ?? '/assets/spaces/vip-room-1.webp',
       gallery: initialRoom?.gallery ?? ['/assets/spaces/vip-room-2.webp', '/assets/spaces/vip-room-4.webp'],
     })

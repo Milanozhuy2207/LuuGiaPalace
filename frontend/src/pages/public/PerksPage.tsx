@@ -8,7 +8,7 @@ export default function PerksPage() {
       <PageHeroBanner
         eyebrow="ƯU ĐÃI · KHÔNG PHỤ PHÍ"
         title="4 đặc quyền tặng kèm khi đặt tiệc Thôi nôi & Sinh nhật bé"
-        subtitle="Trọn gói Decor 0đ in tên bé (bill ≥ 6 triệu), tặng Chú hề hoạt náo (tiệc ≥ 6 bàn), Free mang rượu nấu/rượu ngâm vào phòng và báo giá qua Zalo trong 5 phút."
+        subtitle="Decor tặng từ bill 6 triệu trở lên (chưa bao gồm thuế VAT), tặng Chú hề hoạt náo (tiệc ≥ 6 bàn), Free mang rượu nấu/rượu ngâm vào phòng và tư vấn báo giá trực tiếp qua Zalo."
         backgroundImage="/assets/spaces/vip-room-4.webp"
         breadcrumbs={[{ label: 'Ưu đãi' }]}
       />

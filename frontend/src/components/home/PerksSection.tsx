@@ -39,7 +39,7 @@ export default function PerksSection() {
               </div>
             </div>
             <p className="pt-4 border-t border-stone-100 text-xs font-semibold text-palace-emerald">
-              Hóa đơn từ 6.000.000đ (chưa thuế)
+              Hóa đơn từ 6.000.000đ trở lên (chưa bao gồm thuế VAT)
             </p>
           </article>
 

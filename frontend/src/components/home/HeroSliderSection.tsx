@@ -79,8 +79,8 @@ export default function HeroSliderSection() {
     const roomFloorLabel = numericTables >= 3 ? 'Tầng 5' : 'Tầng 1'
     const promoNote =
       numericTables >= 6
-        ? 'Đủ ĐK: Trọn gói Decor 0đ + Tặng Chú hề + Free mang rượu'
-        : 'Tư vấn gói Decor 0đ (bill ≥ 6tr) + Free mang rượu'
+        ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề + Free mang rượu'
+        : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Free mang rượu'
 
     const payload = {
       leadId: `LGP-${Date.now().toString().slice(-5)}`,
@@ -164,7 +164,7 @@ export default function HeroSliderSection() {
           {/* 3 viên ưu đãi viền vàng mảnh */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <span className="px-3.5 py-1.5 rounded-full bg-[#062119]/75 backdrop-blur-xs border border-palace-gold/45 text-xs font-medium text-palace-gold">
-              Decor 0đ · bill từ 6 triệu
+              Decor tặng từ bill 6tr (chưa gồm VAT)
             </span>
             <span className="px-3.5 py-1.5 rounded-full bg-[#062119]/75 backdrop-blur-xs border border-palace-gold/45 text-xs font-medium text-palace-gold">
               Tặng chú hề · tiệc từ 6 bàn

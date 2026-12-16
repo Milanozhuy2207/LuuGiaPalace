@@ -18,7 +18,7 @@ const BENTO_IMAGES = [
   {
     src: '/assets/spaces/vip-room-4.webp',
     alt: 'Trang trí tiệc thôi nôi bé trai view phố đêm Hải Phòng',
-    caption: 'Trọn gói trang trí thôi nôi & sinh nhật 0 Đồng từ hóa đơn chưa thuế 6.000.000đ',
+    caption: 'Decor tặng từ bill 6.000.000đ trở lên (chưa bao gồm thuế VAT)',
   },
 ]
 
@@ -59,8 +59,8 @@ export default function IntroBentoSection() {
             <strong>6 Phòng VIP riêng tư và 4 Hội trường (10 không gian)</strong> tại{' '}
             <strong>Tầng 1 và Tầng 5 – 7</strong> với sức chứa linh hoạt từ phòng VIP 6 khách đến
             hội trường lớn trên 50 khách. Đặc
-            biệt tặng trọn gói trang trí <strong>Decor 0 Đồng</strong> (hóa đơn chưa thuế từ
-            6.000.000đ) và tặng <strong>Chú hề hoạt náo</strong> vui nhộn cho tiệc từ 6 bàn trở lên.
+            biệt tặng trọn gói trang trí <strong>Decor 0 Đồng</strong> (từ bill 6.000.000đ trở lên,
+            chưa bao gồm thuế VAT) và tặng <strong>Chú hề hoạt náo</strong> vui nhộn cho tiệc từ 6 bàn trở lên.
           </p>
 
           <ul className="space-y-3 pt-1 text-[14.5px] font-medium text-stone-800">

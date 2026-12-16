@@ -5,7 +5,7 @@ import { BRAND_INFO } from '../../data/mockData'
 
 const BRAND_HIGHLIGHTS = [
   '6 Phòng VIP & 4 Hội trường (10 không gian) tại Tầng 1 & Tầng 5 – 7: từ Phòng VIP 1 bàn đến Hội trường lớn trên 50 khách',
-  'Trọn gói Decor 0đ in tên bé theo chủ đề Sinh nhật bé trai / bé gái (hóa đơn chưa thuế từ 6tr)',
+  'Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) — in tên bé theo chủ đề Sinh nhật bé trai / bé gái',
   'Tặng Chú hề hoạt náo vặn bóng (tiệc ≥ 6 bàn) & Free mang rượu nấu, rượu ngâm vào phòng',
 ]
 
@@ -95,7 +95,7 @@ export default function BrandIntroSection() {
               <p className="font-serif text-3xl sm:text-4xl font-semibold text-palace-green">
                 0 Đồng
               </p>
-              <p className="mt-0.5 text-xs text-stone-500">Decor trọn gói từ 6tr</p>
+              <p className="mt-0.5 text-xs text-stone-500">Decor tặng từ bill 6tr (chưa gồm VAT)</p>
             </div>
           </div>
 

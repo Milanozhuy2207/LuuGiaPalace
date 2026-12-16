@@ -146,8 +146,8 @@ export default function BookingContactSection() {
 
     const pickedRoom = rooms.find((r) => r.code === bookingRoomCode)
     const promoNote = qualifiesClown
-      ? 'Đủ ĐK: Free Decor 0đ + Tặng Chú hề'
-      : 'Tư vấn set menu ≥ 6tr nhận Free Decor 0đ'
+      ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề'
+      : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)'
 
     const payload = {
       leadId: `LGP-${Date.now().toString().slice(-5)}`,
@@ -376,14 +376,14 @@ export default function BookingContactSection() {
                   {qualifiesClown ? (
                     <span>
                       <strong>Quyền lợi dự kiến ({estimatedTables} bàn):</strong> Đủ điều kiện nhận{' '}
-                      <strong>Gói Decor 0 Đồng</strong> (bill chưa thuế ≥ 6tr) +{' '}
-                      <strong>Tặng Chú hề hoạt náo</strong>!
+                      <strong>Gói Decor 0 Đồng</strong> (bill từ 6tr trở lên chưa bao gồm thuế VAT)
+                      + <strong>Tặng Chú hề hoạt náo</strong>!
                     </span>
                   ) : (
                     <span>
-                      <strong>Gợi ý ưu đãi:</strong> Hóa đơn chưa thuế từ <strong>6.000.000đ</strong>{' '}
-                      được tặng ngay <strong>Gói Decor 0 Đồng</strong> (đặt từ ≥ 6 bàn tặng thêm Chú
-                      hề).
+                      <strong>Gợi ý ưu đãi:</strong> Decor tặng từ bill{' '}
+                      <strong>6.000.000đ trở lên (chưa bao gồm thuế VAT)</strong> (đặt từ ≥ 6 bàn
+                      tặng thêm Chú hề).
                     </span>
                   )}
                 </div>
