@@ -52,7 +52,11 @@ export function buildZaloSummaryText(payload: LeadSubmissionPayload): string {
 export async function submitLeadToServer(
   payload: LeadSubmissionPayload,
 ): Promise<LeadSubmissionResult> {
-  const zaloUrl = buildZaloLeadUrl(payload)
+  const sanitizedPayload: LeadSubmissionPayload = {
+    ...payload,
+    guestCountLabel: payload.guestCountLabel.replace(/~\s*/g, '').replace(/\s{2,}/g, ' ').trim(),
+  }
+  const zaloUrl = buildZaloLeadUrl(sanitizedPayload)
 
   if (!isLeadWebhookConfigured()) {
     return {
@@ -74,7 +78,7 @@ export async function submitLeadToServer(
         'Content-Type': 'text/plain;charset=utf-8',
       },
       body: JSON.stringify({
-        ...payload,
+        ...sanitizedPayload,
         submittedAt: new Date().toISOString(),
         consentPolicyVersion: '2026-01',
         pageUrl: window.location.href,

@@ -15,7 +15,7 @@ export default function HotlineLeadModal({ isOpen, onClose, onCreated }: Hotline
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
   const [eventType, setEventType] = useState('Tiệc thôi nôi / Sinh nhật bé')
-  const [guestCountLabel, setGuestCountLabel] = useState('60 khách (~6 bàn)')
+  const [guestCountLabel, setGuestCountLabel] = useState('60 khách (6 bàn)')
   const [roomCode, setRoomCode] = useState('HTL')
   const [dateIso, setDateIso] = useState(() => getDefaultPartyDateIso(7))
   const [timeSlot, setTimeSlot] = useState('18:00')
@@ -134,7 +134,7 @@ export default function HotlineLeadModal({ isOpen, onClose, onCreated }: Hotline
                 type="text"
                 value={guestCountLabel}
                 onChange={(e) => setGuestCountLabel(e.target.value)}
-                placeholder="VD: 70 khách (~7 bàn)"
+                placeholder="VD: 70 khách (7 bàn)"
                 className="w-full h-10 px-3.5 rounded-lg border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
               />
             </div>

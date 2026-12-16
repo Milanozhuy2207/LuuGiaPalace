@@ -706,7 +706,7 @@ export const MOCK_INQUIRIES: MockInquiry[] = [
     customerName: 'Khách hàng mẫu 01',
     phone: '0900 000 101',
     eventType: 'Sinh nhật bé trai',
-    guestCountLabel: '65 khách (~7 bàn)',
+    guestCountLabel: '65 khách (7 bàn)',
     roomCode: 'HTL',
     roomFloorLabel: 'Tầng 5',
     expectedDate: '25/12/2026',

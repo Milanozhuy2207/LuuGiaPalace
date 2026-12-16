@@ -53,7 +53,7 @@ function doPost(e) {
       data.customerName || '',
       "'" + String(data.phone || '').trim(),
       data.eventType || '',
-      data.guestCountLabel || '',
+      String(data.guestCountLabel || '').replace(/~\s*/g, '').trim(),
       data.roomCode || '',
       data.roomFloorLabel || '',
       data.expectedDate || '',

@@ -81,7 +81,7 @@ export default function BookingContactSection() {
   const defaultDate = useMemo(() => getDefaultCalendarDate(7), [])
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
-  const [guestCount, setGuestCount] = useState('6 bàn (~60 khách)')
+  const [guestCount, setGuestCount] = useState('6 bàn (60 khách)')
   const [viewYear, setViewYear] = useState(defaultDate.year)
   const [viewMonth, setViewMonth] = useState(defaultDate.month)
   const [selectedDate, setSelectedDate] = useState(defaultDate)
@@ -252,7 +252,7 @@ export default function BookingContactSection() {
                 type="text"
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
-                placeholder="Số lượng khách hoặc số bàn (VD: 60 khách ~ 6 bàn) *"
+                placeholder="Số lượng khách hoặc số bàn (VD: 60 khách - 6 bàn) *"
                 className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
             </div>
@@ -375,7 +375,7 @@ export default function BookingContactSection() {
                   <FiGift className="w-4 h-4 text-palace-emerald shrink-0 mt-0.5" />
                   {qualifiesClown ? (
                     <span>
-                      <strong>Quyền lợi dự kiến (~{estimatedTables} bàn):</strong> Đủ điều kiện nhận{' '}
+                      <strong>Quyền lợi dự kiến ({estimatedTables} bàn):</strong> Đủ điều kiện nhận{' '}
                       <strong>Gói Decor 0 Đồng</strong> (bill chưa thuế ≥ 6tr) +{' '}
                       <strong>Tặng Chú hề hoạt náo</strong>!
                     </span>
