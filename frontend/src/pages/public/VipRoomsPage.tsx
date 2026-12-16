@@ -104,34 +104,52 @@ export default function VipRoomsPage() {
             </div>
           </div>
 
+          {/* 4 ảnh không gian Phòng VIP thực tế không lặp lại */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {[
+              { src: '/assets/spaces/vip-room-1.webp', label: 'VIP bàn dài tường phào vàng' },
+              { src: '/assets/spaces/vip-room-2.webp', label: 'VIP bàn tròn view kính phố' },
+              { src: '/assets/spaces/vip-room-3.webp', label: 'VIP ốp gỗ ấm cúng riêng tư' },
+              { src: '/assets/spaces/vip-room-4.webp', label: 'VIP lớn có góc setup Decor' },
+            ].map((photo) => (
+              <div
+                key={photo.src}
+                className="relative rounded-xl overflow-hidden aspect-[4/3] bg-stone-100 shadow-xs"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.label}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute bottom-2 left-2 right-2 px-2.5 py-1 rounded-md bg-palace-dark/80 text-white text-[11px] font-medium truncate">
+                  {photo.label}
+                </span>
+              </div>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleVipRooms.map((room) => (
               <article
                 key={room.id}
                 className="rounded-2xl overflow-hidden border border-stone-200/80 bg-white shadow-xs hover:shadow-lg transition-all flex flex-col"
               >
-                <div className="relative h-56 overflow-hidden bg-stone-100">
-                  <img
-                    src={room.coverImage}
-                    alt={room.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-palace-dark/85 text-palace-gold text-xs font-semibold border border-palace-gold/40">
+                <div className="px-5 pt-5 pb-3 border-b border-stone-100 flex items-center justify-between gap-2 bg-editorial-cream/50">
+                  <span className="px-3 py-1 rounded-full bg-palace-dark text-palace-gold text-xs font-semibold">
                     Tầng {room.floor} · {room.code}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-900">
+                    <FiUsers className="w-3.5 h-3.5 text-palace-emerald" />
+                    {room.capacityLabel}
                   </span>
                 </div>
 
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-2xl font-semibold text-stone-900">
-                        {room.name}
-                      </h3>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-semibold">
-                        <FiUsers className="w-3.5 h-3.5" />
-                        {room.capacityLabel}
-                      </span>
-                    </div>
+                    <h3 className="font-serif text-2xl font-semibold text-stone-900">
+                      {room.name}
+                    </h3>
                     <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
                       {room.description}
                     </p>

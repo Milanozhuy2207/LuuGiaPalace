@@ -74,6 +74,7 @@ interface RoomSpecCardProps {
   room: RoomItem
   activeImage?: string
   variant?: 'hero' | 'compact'
+  showPhoto?: boolean
   onZoomClick?: () => void
   linkToDetail?: boolean
 }
@@ -82,6 +83,7 @@ export default function RoomSpecCard({
   room,
   activeImage,
   variant = 'hero',
+  showPhoto = true,
   onZoomClick,
   linkToDetail = false,
 }: RoomSpecCardProps) {
@@ -123,83 +125,89 @@ export default function RoomSpecCard({
         linkToDetail ? 'group hover:shadow-2xl transition-shadow' : ''
       }`}
     >
-      {/* 1. Ảnh thực tế của phòng / sảnh */}
-      <div
-        className={`relative overflow-hidden bg-stone-900 ${
-          isHero ? 'h-[300px] sm:h-[400px]' : 'aspect-[16/10]'
-        }`}
-      >
-        <img
-          src={displayImage}
-          alt={room.name}
-          onClick={onZoomClick}
-          className={`w-full h-full object-cover transition-transform duration-700 ${
-            onZoomClick ? 'cursor-zoom-in' : ''
-          } ${linkToDetail ? 'group-hover:scale-105' : ''}`}
-        />
-
-        {/* Crest Lưu Gia Palace góc trên phải giống ảnh mẫu */}
+      {/* 1. Ảnh thực tế của phòng / sảnh (ẩn trên lưới so sánh nhiều phòng để tránh lặp lại ảnh) */}
+      {showPhoto && (
         <div
-          className={`absolute top-0 right-4 bg-[#14523a]/95 border-x border-b border-[#D4AF37]/50 rounded-b-lg shadow-lg text-center ${
-            isHero ? 'px-3 py-2' : 'px-2.5 py-1.5'
+          className={`relative overflow-hidden bg-stone-900 ${
+            isHero ? 'h-[300px] sm:h-[400px]' : 'aspect-[16/10]'
           }`}
         >
-          <LuCrown
-            className={`mx-auto text-[#F0DA8B] ${isHero ? 'w-4 h-4' : 'w-3.5 h-3.5'}`}
+          <img
+            src={displayImage}
+            alt={room.name}
+            onClick={onZoomClick}
+            className={`w-full h-full object-cover transition-transform duration-700 ${
+              onZoomClick ? 'cursor-zoom-in' : ''
+            } ${linkToDetail ? 'group-hover:scale-105' : ''}`}
           />
-          <p
-            className={`font-serif font-semibold tracking-wider text-[#F0DA8B] leading-tight mt-0.5 ${
-              isHero ? 'text-[9.5px]' : 'text-[8px]'
+
+          {/* Crest Lưu Gia Palace góc trên phải giống ảnh mẫu */}
+          <div
+            className={`absolute top-0 right-4 bg-[#14523a]/95 border-x border-b border-[#D4AF37]/50 rounded-b-lg shadow-lg text-center ${
+              isHero ? 'px-3 py-2' : 'px-2.5 py-1.5'
             }`}
           >
-            LƯU GIA PALACE
-          </p>
-        </div>
+            <LuCrown
+              className={`mx-auto text-[#F0DA8B] ${isHero ? 'w-4 h-4' : 'w-3.5 h-3.5'}`}
+            />
+            <p
+              className={`font-serif font-semibold tracking-wider text-[#F0DA8B] leading-tight mt-0.5 ${
+                isHero ? 'text-[9.5px]' : 'text-[8px]'
+              }`}
+            >
+              LƯU GIA PALACE
+            </p>
+          </div>
 
-        {/* Nút phóng to ảnh khi ở trang chi tiết */}
-        {isHero && onZoomClick && (
-          <button
-            type="button"
-            onClick={onZoomClick}
-            className="absolute bottom-7 right-4 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/80 text-white text-xs font-medium inline-flex items-center gap-1.5 backdrop-blur-xs cursor-pointer z-10"
+          {/* Nút phóng to ảnh khi ở trang chi tiết */}
+          {isHero && onZoomClick && (
+            <button
+              type="button"
+              onClick={onZoomClick}
+              className="absolute bottom-7 right-4 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/80 text-white text-xs font-medium inline-flex items-center gap-1.5 backdrop-blur-xs cursor-pointer z-10"
+            >
+              <FiZoomIn className="w-3.5 h-3.5 text-[#F0DA8B]" />
+              <span>Phóng to</span>
+            </button>
+          )}
+
+          {/* Dải ruy băng lụa xanh ngọc ngăn cách ảnh và bảng thông số */}
+          <svg
+            viewBox="0 0 1200 72"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="absolute -bottom-[1px] inset-x-0 w-full h-9 sm:h-12 pointer-events-none"
           >
-            <FiZoomIn className="w-3.5 h-3.5 text-[#F0DA8B]" />
-            <span>Phóng to</span>
-          </button>
-        )}
-
-        {/* Dải ruy băng lụa xanh ngọc ngăn cách ảnh và bảng thông số */}
-        <svg
-          viewBox="0 0 1200 72"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="absolute -bottom-[1px] inset-x-0 w-full h-9 sm:h-12 pointer-events-none"
-        >
-          <defs>
-            <linearGradient id={`ribbon-${room.id}-${variant}`} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#1b7b57" />
-              <stop offset="28%" stopColor="#27996e" />
-              <stop offset="50%" stopColor="#155d42" />
-              <stop offset="75%" stopColor="#2ca175" />
-              <stop offset="100%" stopColor="#14523a" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,18 C220,58 460,52 680,26 C880,2 1040,12 1200,34 L1200,72 L0,72 Z"
-            fill="#14523a"
-          />
-          <path
-            d="M0,12 C210,54 470,48 700,20 C900,-4 1060,8 1200,28 L1200,44 C1040,22 880,14 680,36 C460,60 220,66 0,28 Z"
-            fill={`url(#ribbon-${room.id}-${variant})`}
-            opacity="0.95"
-          />
-        </svg>
-      </div>
+            <defs>
+              <linearGradient id={`ribbon-${room.id}-${variant}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#1b7b57" />
+                <stop offset="28%" stopColor="#27996e" />
+                <stop offset="50%" stopColor="#155d42" />
+                <stop offset="75%" stopColor="#2ca175" />
+                <stop offset="100%" stopColor="#14523a" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,18 C220,58 460,52 680,26 C880,2 1040,12 1200,34 L1200,72 L0,72 Z"
+              fill="#14523a"
+            />
+            <path
+              d="M0,12 C210,54 470,48 700,20 C900,-4 1060,8 1200,28 L1200,44 C1040,22 880,14 680,36 C460,60 220,66 0,28 Z"
+              fill={`url(#ribbon-${room.id}-${variant})`}
+              opacity="0.95"
+            />
+          </svg>
+        </div>
+      )}
 
       {/* 2. Khối thông số Xanh Ngọc Hoàng Gia (giống ảnh mẫu Lạc Hồng Palace) */}
       <div
         className={`bg-gradient-to-b from-[#14523a] via-[#124833] to-[#0d3928] text-white ${
-          isHero ? 'px-5 sm:px-8 pt-3 pb-7 sm:pb-8' : 'px-4 sm:px-5 pt-2.5 pb-5'
+          isHero
+            ? 'px-5 sm:px-8 pt-3 pb-7 sm:pb-8'
+            : showPhoto
+              ? 'px-4 sm:px-5 pt-2.5 pb-5'
+              : 'px-5 sm:px-6 py-5'
         }`}
       >
         {/* Tiêu đề chính giữa: Tầng X - TÊN PHÒNG (X khách) */}

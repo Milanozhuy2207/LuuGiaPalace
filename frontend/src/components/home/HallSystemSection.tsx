@@ -6,24 +6,28 @@ import { getRoomSpecs } from '../../data/mockData'
 
 export default function HallSystemSection() {
   const { rooms } = useAppStore()
-  const [activeIndex, setActiveIndex] = useState(3) // Mặc định chính giữa: Hội Trường Lớn HTL
+  // Chỉ đưa các không gian có ảnh thực tế riêng biệt vào Carousel (không lặp lại cùng 1 ảnh cho nhiều phòng)
+  const showcaseRooms = rooms.filter(
+    (room, idx, arr) => arr.findIndex((other) => other.coverImage === room.coverImage) === idx,
+  )
+  const [activeIndex, setActiveIndex] = useState(3) // Mặc định chính giữa: Hội Trường Lớn
 
-  if (rooms.length === 0) return null
+  if (showcaseRooms.length === 0) return null
 
-  const safeIndex = activeIndex % rooms.length
-  const centerRoom = rooms[safeIndex]
-  const leftIndex = (safeIndex - 1 + rooms.length) % rooms.length
-  const rightIndex = (safeIndex + 1) % rooms.length
-  const leftRoom = rooms[leftIndex]
-  const rightRoom = rooms[rightIndex]
+  const safeIndex = activeIndex % showcaseRooms.length
+  const centerRoom = showcaseRooms[safeIndex]
+  const leftIndex = (safeIndex - 1 + showcaseRooms.length) % showcaseRooms.length
+  const rightIndex = (safeIndex + 1) % showcaseRooms.length
+  const leftRoom = showcaseRooms[leftIndex]
+  const rightRoom = showcaseRooms[rightIndex]
   const centerSpecs = getRoomSpecs(centerRoom)
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + rooms.length) % rooms.length)
+    setActiveIndex((prev) => (prev - 1 + showcaseRooms.length) % showcaseRooms.length)
   }
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % rooms.length)
+    setActiveIndex((prev) => (prev + 1) % showcaseRooms.length)
   }
 
   return (
@@ -157,7 +161,7 @@ export default function HallSystemSection() {
             <FiChevronLeft className="w-4 h-4" />
           </button>
           <span className="text-xs font-medium text-stone-600">
-            {safeIndex + 1} / {rooms.length} phòng tiệc
+            {safeIndex + 1} / {showcaseRooms.length} không gian tiêu biểu
           </span>
           <button
             type="button"

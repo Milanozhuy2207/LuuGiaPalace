@@ -70,7 +70,9 @@ export default function RoomDetailPage() {
 
 function RoomDetailView({ room }: { room: RoomItem }) {
   const { rooms, decorGallery, addInquiry, pushToast } = useAppStore()
-  const galleryImages = [room.coverImage, ...room.gallery].slice(0, 4)
+  const galleryImages = [room.coverImage, ...room.gallery]
+    .filter((img, idx, arr) => arr.indexOf(img) === idx)
+    .slice(0, 3)
 
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
@@ -262,8 +264,8 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 onZoomClick={() => setIsLightboxOpen(true)}
               />
 
-              {/* Bộ ảnh phụ chuyển góc chụp thực tế */}
-              <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
+              {/* Bộ ảnh phụ chuyển góc chụp thực tế (gọn 3 góc tiêu biểu) */}
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                 {galleryImages.map((img, idx) => (
                   <button
                     key={`${room.id}-img-${idx}`}
@@ -636,7 +638,13 @@ function RoomDetailView({ room }: { room: RoomItem }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {comparedRooms.map((item) => (
-              <RoomSpecCard key={item.id} room={item} variant="compact" linkToDetail />
+              <RoomSpecCard
+                key={item.id}
+                room={item}
+                variant="compact"
+                showPhoto={false}
+                linkToDetail
+              />
             ))}
           </div>
         </section>

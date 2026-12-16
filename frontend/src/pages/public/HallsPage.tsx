@@ -82,7 +82,7 @@ export default function HallsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {filteredRooms.map((room) => (
               <div key={room.id} className="space-y-2.5">
-                <RoomSpecCard room={room} variant="compact" linkToDetail />
+                <RoomSpecCard room={room} variant="compact" showPhoto={false} linkToDetail />
                 <div className="flex items-center justify-between px-1">
                   <Link
                     to={`/rooms/${room.slug}`}
