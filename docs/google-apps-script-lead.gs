@@ -54,6 +54,7 @@ const HEADERS = [
   'Nguồn form',
   'Đồng ý CSBM',
   'Trạng thái Sale',
+  'Sale được giao',
 ]
 
 const SALE_HEADERS = [
@@ -264,10 +265,9 @@ function doPost(e) {
     const sheet = getOrCreateSheet_(isTestRow ? TEST_SHEET_NAME : SHEET_NAME)
 
     // 5. Chia đơn xoay vòng tự động (Round-Robin) cho Sale đang trực ca
-    const assignedSale = !isTestRow && !data.saleStatusText ? assignNextSaleRoundRobin_() : { name: '', email: '' }
-    const saleStatusText =
-      data.saleStatusText ||
-      (assignedSale.name ? 'Mới chờ gọi (' + assignedSale.name + ')' : 'Mới tiếp nhận')
+    // Giữ cột N là "Mới" để tương thích 100% với Dropdown chip sẵn có trên Google Sheet, ghi tên Sale vào cột O
+    const assignedSale = !isTestRow ? assignNextSaleRoundRobin_() : { name: '', email: '' }
+    const saleStatusText = data.saleStatusText || 'Mới'
 
     const submittedDateObj = new Date()
     const expectedDateVal = parseExpectedDate_(data.expectedDate)
@@ -287,6 +287,7 @@ function doPost(e) {
       data.source || 'Website',
       'Đã đồng ý (' + (data.consentPolicyVersion || '2026-01') + ')',
       saleStatusText,
+      assignedSale.name || '',
     ])
 
     const newRow = sheet.getLastRow()
@@ -423,18 +424,20 @@ function chuanHoaSheetVaTaoBangSale() {
  */
 function testChiaDonXoayVong() {
   const sale = assignNextSaleRoundRobin_()
-  Logger.log('Đơn thử nghiệm này được chia cho: ' + sale.name + ' (' + (sale.email || 'chưa điền email') + ')')
-  if (sale.email) {
-    MailApp.sendEmail({
-      to: sale.email,
-      subject: '[TEST Chia đơn xoay vòng] Giao thành công cho ' + sale.name,
-      body:
-        'Xin chào ' +
-        sale.name +
-        ',\nHệ thống chia đơn xoay vòng Lưu Gia Palace đã kết nối thành công tới hộp thư của bạn!',
-    })
-    Logger.log('Đã gửi email test thành công tới: ' + sale.email)
+  if (!sale.email) {
+    throw new Error(
+      'Chưa có địa chỉ Email! Bạn hãy mở tab "Danh_Sach_Sale" trên Google Sheet và điền Gmail thật vào cột B (Email nhận thông báo đơn) trước nhé!',
+    )
   }
+  MailApp.sendEmail({
+    to: sale.email,
+    subject: '[TEST Chia đơn xoay vòng] Giao thành công cho ' + sale.name,
+    body:
+      'Xin chào ' +
+      sale.name +
+      ',\nHệ thống chia đơn xoay vòng Lưu Gia Palace đã kết nối thành công tới hộp thư của bạn!',
+  })
+  Logger.log('ĐÃ GỬI EMAIL TEST THÀNH CÔNG TỚI: ' + sale.name + ' (' + sale.email + ')')
 }
 
 /**
