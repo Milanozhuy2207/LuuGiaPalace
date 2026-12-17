@@ -1,27 +1,43 @@
 /**
- * GOOGLE APPS SCRIPT MASTER (v2.1) — LƯU GIA PALACE
+ * GOOGLE APPS SCRIPT MASTER (v2.2) — LƯU GIA PALACE
+ * Tích hợp Chia đơn xoay vòng tự động (Round-Robin) cho nhiều Sale + Quản lý trực tiếp trên tab "Danh_Sach_Sale"
+ *
  * Dùng chung cho CẢ 2 BẢN:
  *  - Bản Web độc lập (https://luu-gia-palace.vercel.app) — chuẩn vòng chấm Mentor Tony Phong
  *  - Bản Fullstack CRM (/admin/inquiries) — đồng bộ 2 chiều ngay cả khi khóa Sheet ở chế độ Restricted
  *
- * Tính năng tích hợp:
- *  1) Báo tin tức thì cho Sale trực ca qua Telegram Bot VÀ/HOẶC Email (MailApp)
- *  2) Chống spam máy chủ (Honeypot + CacheService chặn gửi trùng SĐT trong 90 giây + kiểm tra SĐT 10 số)
- *  3) Ghi ngày giờ bằng new Date() + ép NumberFormat('dd/MM/yyyy') đồng nhất 100%
- *  4) Hỗ trợ đồng bộ 2 chiều với Web Admin (doGet?action=list & action='admin_sync' cập nhật cột Trạng thái Sale)
- *  5) Hàm 1-click chuanHoaSheetVaTachDongTest() & hàm tự dọn dữ liệu 12 tháng donDuLieuQuaHan12Thang()
+ * Tính năng nổi bật:
+ *  1) CHIA ĐƠN XOAY VÒNG (ROUND-ROBIN): Đơn 1 -> Sale 1, Đơn 2 -> Sale 2... + CC Email Quản lý
+ *     Nhà hàng tự thêm/bớt Sale hoặc bật/tắt ca trực (CO / KHONG) ngay trên tab "Danh_Sach_Sale" không cần sửa code!
+ *  2) Báo tin tức thì qua Email riêng từng Sale (MailApp) VÀ/HOẶC Group Telegram
+ *  3) Chống spam máy chủ (Honeypot + CacheService chặn gửi trùng SĐT trong 90 giây + kiểm tra SĐT 10 số)
+ *  4) Ghi ngày giờ bằng new Date() + ép NumberFormat('dd/MM/yyyy') đồng nhất 100%
+ *  5) Hàm 1-click chuanHoaSheetVaTaoBangSale() & hàm tự dọn dữ liệu 12 tháng donDuLieuQuaHan12Thang()
  */
 
 const SPREADSHEET_ID = '1h_aAWviNM9z8pwvaTxMwalE-08T1MRrS3SXUKD3BzRY'
 const SHEET_NAME = 'Leads'
+const SALE_SHEET_NAME = 'Danh_Sach_Sale'
 const TEST_SHEET_NAME = 'Test_Logs'
 
-// [TÙY CHỌN 1] Báo tin tức thì qua Telegram nhóm Sale (điền Bot Token & Chat ID)
+// ============================================================================
+// CẤU HÌNH NHANH (Hoặc sửa trực tiếp trên tab "Danh_Sach_Sale" của Google Sheet!)
+// ============================================================================
+
+// Email Quản lý (luôn nhận bản sao CC của mọi đơn để giám sát; để trống '' nếu chưa cần)
+const MANAGER_CC_EMAIL = '' // VD: 'quanly.luugiapalace@gmail.com'
+
+// Danh sách Sale mặc định (sẽ tự động tạo ra tab "Danh_Sach_Sale" trên Google Sheet khi chạy hàm chuẩn hóa)
+const DEFAULT_SALE_ROSTER = [
+  { name: 'Sale 01', email: '', active: 'CO', shiftNote: 'Ca chính (09h00 - 22h30)' },
+  { name: 'Sale 02', email: '', active: 'CO', shiftNote: 'Ca chính (09h00 - 22h30)' },
+]
+
+// [TÙY CHỌN THÊM] Báo tin tức thì vào Group Telegram chung của đội Sale
 const TELEGRAM_BOT_TOKEN = '' // VD: '123456789:AAHxxxxxxxxxxxxxxxxxxxxxxxx'
 const TELEGRAM_CHAT_ID = ''   // VD: '-1001234567890'
 
-// [TÙY CHỌN 2] Báo Email tức thì tới Gmail Sale trực ca (chạy ngay không cần tạo Bot)
-const SALE_NOTIFY_EMAIL = ''  // VD: 'email-cua-ban@gmail.com'
+// ============================================================================
 
 const HEADERS = [
   'Thời gian gửi',
@@ -40,6 +56,13 @@ const HEADERS = [
   'Trạng thái Sale',
 ]
 
+const SALE_HEADERS = [
+  'Tên Sale phụ trách',
+  'Email nhận thông báo đơn',
+  'Đang trực ca (CO / KHONG)',
+  'Ghi chú ca trực',
+]
+
 function getOrCreateSheet_(tabName) {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID)
   let sheet = ss.getSheetByName(tabName)
@@ -49,6 +72,78 @@ function getOrCreateSheet_(tabName) {
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold')
   }
   return sheet
+}
+
+function getOrCreateSaleRosterSheet_() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID)
+  let sheet = ss.getSheetByName(SALE_SHEET_NAME)
+  if (!sheet) {
+    sheet = ss.insertSheet(SALE_SHEET_NAME)
+    sheet.appendRow(SALE_HEADERS)
+    sheet.getRange(1, 1, 1, SALE_HEADERS.length).setFontWeight('bold')
+    for (let i = 0; i < DEFAULT_SALE_ROSTER.length; i++) {
+      const s = DEFAULT_SALE_ROSTER[i]
+      sheet.appendRow([s.name, s.email, s.active, s.shiftNote])
+    }
+  }
+  return sheet
+}
+
+/**
+ * Đọc danh sách Sale đang bật "CO" từ tab Danh_Sach_Sale và chọn người kế tiếp theo vòng tròn (Round-Robin)
+ */
+function assignNextSaleRoundRobin_() {
+  const saleSheet = getOrCreateSaleRosterSheet_()
+  const lastRow = saleSheet.getLastRow()
+  const activeSales = []
+
+  if (lastRow >= 2) {
+    const rows = saleSheet.getRange(2, 1, lastRow - 1, 4).getDisplayValues()
+    for (let i = 0; i < rows.length; i++) {
+      const name = String(rows[i][0] || '').trim()
+      const email = String(rows[i][1] || '').trim()
+      const activeFlag = String(rows[i][2] || 'CO').trim().toUpperCase()
+      if (!name) continue
+      if (activeFlag === 'CO' || activeFlag === 'CÓ' || activeFlag === 'YES' || activeFlag === 'TRUE' || activeFlag === '1') {
+        activeSales.push({ name: name, email: email })
+      }
+    }
+  }
+
+  // Fallback nếu bảng trống
+  if (activeSales.length === 0) {
+    for (let i = 0; i < DEFAULT_SALE_ROSTER.length; i++) {
+      const d = DEFAULT_SALE_ROSTER[i]
+      if (d.active === 'CO') {
+        activeSales.push({ name: d.name, email: d.email })
+      }
+    }
+  }
+
+  if (activeSales.length === 0) {
+    return { name: '', email: '' }
+  }
+
+  // Dùng LockService + PropertiesService để xoay vòng chính xác không trùng kể cả khi 2 khách bấm cùng lúc
+  const lock = LockService.getScriptLock()
+  let nextIdx = 0
+  try {
+    lock.waitLock(5000)
+    const props = PropertiesService.getScriptProperties()
+    const lastIdx = Number(props.getProperty('RR_LAST_SALE_INDEX') || '-1')
+    nextIdx = (lastIdx + 1) % activeSales.length
+    props.setProperty('RR_LAST_SALE_INDEX', String(nextIdx))
+  } catch (_e) {
+    nextIdx = 0
+  } finally {
+    try {
+      lock.releaseLock()
+    } catch (_e2) {
+      // ignore
+    }
+  }
+
+  return activeSales[nextIdx]
 }
 
 function parseExpectedDate_(raw) {
@@ -65,7 +160,7 @@ function doGet(e) {
   try {
     const action = (e && e.parameter && e.parameter.action) || 'list'
     if (action !== 'list') {
-      return jsonResponse({ ok: true, service: 'LuuGiaPalace Master Script v2.1' })
+      return jsonResponse({ ok: true, service: 'LuuGiaPalace Master Script v2.2 (Round-Robin)' })
     }
     const sheet = getOrCreateSheet_(SHEET_NAME)
     const values = sheet.getDataRange().getDisplayValues()
@@ -118,7 +213,7 @@ function doPost(e) {
     const cleanGuests = String(data.guestCountLabel || '').replace(/~\s*/g, '').trim()
     const isAdminSync = action === 'admin_sync'
 
-    // 2. Nếu là đồng bộ cập nhật trạng thái từ trang Admin Fullstack -> tìm đúng dòng leadId để cập nhật tại chỗ
+    // 2. Nếu là đồng bộ cập nhật trạng thái từ trang Admin Fullstack -> cập nhật tại chỗ theo leadId
     if (isAdminSync && data.leadId) {
       const sheet = getOrCreateSheet_(SHEET_NAME)
       const lastRow = sheet.getLastRow()
@@ -149,7 +244,7 @@ function doPost(e) {
       })
     }
 
-    // 4. Chống spam gửi lặp cùng 1 SĐT trong 90 giây (chỉ áp dụng cho khách ngoài web, không chặn Sale nội bộ)
+    // 4. Chống spam gửi lặp cùng 1 SĐT trong 90 giây
     if (!isAdminSync) {
       const cache = CacheService.getScriptCache()
       const phoneKey = 'rl_phone_' + cleanPhone
@@ -168,9 +263,14 @@ function doPost(e) {
     const isTestRow = String(data.leadId || '').toUpperCase().indexOf('TEST') === 0
     const sheet = getOrCreateSheet_(isTestRow ? TEST_SHEET_NAME : SHEET_NAME)
 
+    // 5. Chia đơn xoay vòng tự động (Round-Robin) cho Sale đang trực ca
+    const assignedSale = !isTestRow && !data.saleStatusText ? assignNextSaleRoundRobin_() : { name: '', email: '' }
+    const saleStatusText =
+      data.saleStatusText ||
+      (assignedSale.name ? 'Mới chờ gọi (' + assignedSale.name + ')' : 'Mới tiếp nhận')
+
     const submittedDateObj = new Date()
     const expectedDateVal = parseExpectedDate_(data.expectedDate)
-    const saleStatusText = data.saleStatusText || 'Mới tiếp nhận'
 
     sheet.appendRow([
       submittedDateObj,
@@ -200,10 +300,48 @@ function doPost(e) {
         ? Utilities.formatDate(expectedDateVal, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy')
         : String(expectedDateVal)
 
-    // 5. Báo tin tức thì qua Telegram nhóm Sale
+    // 6. Gửi Email chỉ định đích danh cho Sale vừa được chia đơn (+ CC Quản lý nếu có)
+    const recipientEmail = assignedSale.email || MANAGER_CC_EMAIL
+    if (recipientEmail && !isTestRow) {
+      const mailOpts = {
+        to: recipientEmail,
+        subject:
+          '[Lưu Gia Palace' +
+          (assignedSale.name ? ' - Giao ' + assignedSale.name : '') +
+          '] Khách đặt tiệc mới #' +
+          (data.leadId || '') +
+          ' (' +
+          cleanPhone +
+          ')',
+        body: [
+          'Hệ thống vừa tự động phân công đơn đặt tiệc mới' +
+            (assignedSale.name ? ' cho ' + assignedSale.name : '') +
+            ':',
+          '--------------------------------------------------',
+          '- Người phụ trách: ' + (assignedSale.name || 'Bộ phận Sale trực ca'),
+          '- Mã yêu cầu: ' + (data.leadId || ''),
+          '- Họ tên khách: ' + (data.customerName || ''),
+          '- SĐT / Zalo: ' + cleanPhone,
+          '- Loại tiệc: ' + (data.eventType || '') + ' (' + cleanGuests + ')',
+          '- Phòng quan tâm: ' + (data.roomCode || '') + ' (' + (data.roomFloorLabel || '') + ')',
+          '- Ngày dự kiến: ' + expectedDateStr + ' (' + (data.timeSlot || '') + ')',
+          '- Ghi chú: ' + (data.note || 'Không có'),
+          '--------------------------------------------------',
+          'Mở bảng cập nhật trạng thái sau khi gọi khách:',
+          'https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit',
+        ].join('\n'),
+      }
+      if (MANAGER_CC_EMAIL && recipientEmail !== MANAGER_CC_EMAIL) {
+        mailOpts.cc = MANAGER_CC_EMAIL
+      }
+      MailApp.sendEmail(mailOpts)
+    }
+
+    // 7. Báo tin tức thì qua Group Telegram (ghi rõ luôn đơn đã giao cho Sale nào)
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID && !isTestRow) {
       const msg = [
         '🔔 *KHÁCH ĐẶT TIỆC MỚI — LƯU GIA PALACE*',
+        assignedSale.name ? '👉 *Phân công tự động:* `' + assignedSale.name + '`' : '',
         '• Mã yêu cầu: `' + (data.leadId || 'N/A') + '`',
         '• Khách hàng: *' + (data.customerName || '') + '*',
         '• SĐT / Zalo: `' + cleanPhone + '`',
@@ -211,8 +349,9 @@ function doPost(e) {
         '• Phòng quan tâm: *' + (data.roomCode || '') + '* (' + (data.roomFloorLabel || '') + ')',
         '• Ngày dự kiến: *' + expectedDateStr + '* — ' + (data.timeSlot || ''),
         '• Ghi chú: ' + (data.note || 'Không có'),
-        '• Nguồn: ' + (data.source || 'Website'),
-      ].join('\n')
+      ]
+        .filter(Boolean)
+        .join('\n')
 
       UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
         method: 'post',
@@ -226,26 +365,13 @@ function doPost(e) {
       })
     }
 
-    // 6. Báo Email tức thì tới Gmail Sale trực ca
-    if (SALE_NOTIFY_EMAIL && !isTestRow) {
-      MailApp.sendEmail({
-        to: SALE_NOTIFY_EMAIL,
-        subject: '[Lưu Gia Palace] Khách đặt tiệc mới #' + (data.leadId || '') + ' - ' + cleanPhone,
-        body: [
-          'Có khách hàng mới vừa gửi yêu cầu giữ lịch trên website Lưu Gia Palace:',
-          '- Mã yêu cầu: ' + (data.leadId || ''),
-          '- Họ tên: ' + (data.customerName || ''),
-          '- SĐT / Zalo: ' + cleanPhone,
-          '- Loại tiệc: ' + (data.eventType || '') + ' (' + cleanGuests + ')',
-          '- Phòng quan tâm: ' + (data.roomCode || '') + ' (' + (data.roomFloorLabel || '') + ')',
-          '- Ngày dự kiến: ' + expectedDateStr + ' (' + (data.timeSlot || '') + ')',
-          '- Ghi chú: ' + (data.note || 'Không có'),
-          '- Mở bảng quản lý: https://docs.google.com/spreadsheets/d/' + SPREADSHEET_ID + '/edit',
-        ].join('\n'),
-      })
-    }
-
-    return jsonResponse({ ok: true, mode: 'inserted', id: data.leadId, rowNumber: newRow })
+    return jsonResponse({
+      ok: true,
+      mode: 'inserted',
+      id: data.leadId,
+      assignedSale: assignedSale.name || null,
+      rowNumber: newRow,
+    })
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) })
   }
@@ -253,13 +379,17 @@ function doPost(e) {
 
 /**
  * BẤM CHẠY (RUN) HÀM NÀY ĐÚNG 1 LẦN TRONG APPS SCRIPT:
- * 1) Đổi tên file Sheet từ "Data" -> "Lưu Gia Palace – Leads đặt tiệc"
- * 2) Chuyển dòng TEST-01 sang tab "Test_Logs" riêng
- * 3) Chuẩn hóa toàn bộ ngày giờ cũ (2026-12-16 -> 16/12/2026) đồng nhất 100%
+ * 1) Đổi tên file Sheet thành "Lưu Gia Palace – Leads đặt tiệc"
+ * 2) Tự động tạo tab "Danh_Sach_Sale" để nhà hàng tự điền Email & bật/tắt ca trực (CO / KHONG) không cần sửa code!
+ * 3) Chuyển dòng TEST-01 sang tab "Test_Logs" riêng
+ * 4) Chuẩn hóa toàn bộ ngày giờ cũ (2026-12-16 -> 16/12/2026) đồng nhất 100%
  */
-function chuanHoaSheetVaTachDongTest() {
+function chuanHoaSheetVaTaoBangSale() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID)
   ss.rename('Lưu Gia Palace – Leads đặt tiệc')
+
+  // Tạo sẵn tab Danh_Sach_Sale cho nhà hàng tự quản lý nhân sự trực ca
+  getOrCreateSaleRosterSheet_()
 
   const leadSheet = ss.getSheetByName(SHEET_NAME)
   if (!leadSheet) return
@@ -284,6 +414,26 @@ function chuanHoaSheetVaTachDongTest() {
         leadSheet.getRange(r, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss')
       }
     }
+  }
+}
+
+/**
+ * HÀM TEST NHANH GỬI MAIL CHIA ĐƠN XOAY VÒNG (Chạy thử trong Apps Script sau khi điền Email ở tab Danh_Sach_Sale):
+ * Kiểm tra xem hệ thống chia lần lượt Sale 01 -> Sale 02 và bắn mail về đúng hộp thư chưa!
+ */
+function testChiaDonXoayVong() {
+  const sale = assignNextSaleRoundRobin_()
+  Logger.log('Đơn thử nghiệm này được chia cho: ' + sale.name + ' (' + (sale.email || 'chưa điền email') + ')')
+  if (sale.email) {
+    MailApp.sendEmail({
+      to: sale.email,
+      subject: '[TEST Chia đơn xoay vòng] Giao thành công cho ' + sale.name,
+      body:
+        'Xin chào ' +
+        sale.name +
+        ',\nHệ thống chia đơn xoay vòng Lưu Gia Palace đã kết nối thành công tới hộp thư của bạn!',
+    })
+    Logger.log('Đã gửi email test thành công tới: ' + sale.email)
   }
 }
 
