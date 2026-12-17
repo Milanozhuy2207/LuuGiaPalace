@@ -1,4 +1,5 @@
 import { BRAND_INFO } from '../data/mockData'
+import { trackGenerateLead } from '../utils/analytics'
 
 export interface LeadSubmissionPayload {
   leadId: string
@@ -14,6 +15,7 @@ export interface LeadSubmissionPayload {
   note: string
   source: string
   consentAccepted: boolean
+  honeypot?: string
 }
 
 export interface LeadSubmissionResult {
@@ -23,6 +25,57 @@ export interface LeadSubmissionResult {
 }
 
 const WEBHOOK_URL = (import.meta.env.VITE_LEAD_WEBHOOK_URL as string | undefined)?.trim() ?? ''
+const RATELIMIT_STORAGE_KEY = 'lgp_lead_rl_v1'
+const COOLDOWN_MS = 45_000 // Chặn bấm gửi dồn dập trong 45 giây
+const WINDOW_MS = 10 * 60_000 // Cửa sổ 10 phút
+const MAX_PER_WINDOW = 4 // Tối đa 4 yêu cầu / 10 phút trên 1 trình duyệt
+
+interface RateLimitEntry {
+  ts: number
+  phone: string
+}
+
+function checkClientRateLimit(cleanPhone: string): { allowed: true } | { allowed: false; reason: string } {
+  try {
+    const now = Date.now()
+    const raw = localStorage.getItem(RATELIMIT_STORAGE_KEY)
+    const entries: RateLimitEntry[] = raw ? (JSON.parse(raw) as RateLimitEntry[]) : []
+    const recent = entries.filter((item) => now - item.ts < WINDOW_MS)
+
+    const lastSamePhone = recent.find((item) => item.phone === cleanPhone && now - item.ts < COOLDOWN_MS)
+    if (lastSamePhone) {
+      const remainSec = Math.max(5, Math.ceil((COOLDOWN_MS - (now - lastSamePhone.ts)) / 1000))
+      return {
+        allowed: false,
+        reason: `Yêu cầu của số ${cleanPhone} vừa được ghi nhận. Vui lòng đợi ${remainSec} giây trước khi gửi lại hoặc bấm Chat Zalo / gọi Hotline bên dưới để được hỗ trợ ngay.`,
+      }
+    }
+
+    if (recent.length >= MAX_PER_WINDOW) {
+      return {
+        allowed: false,
+        reason:
+          'Bạn đã gửi nhiều yêu cầu liên tiếp trong thời gian ngắn. Để được hỗ trợ nhanh nhất, vui lòng gọi trực tiếp Hotline 038 983 9719 hoặc bấm Chat Zalo bên dưới.',
+      }
+    }
+
+    return { allowed: true }
+  } catch {
+    return { allowed: true }
+  }
+}
+
+function recordClientSubmission(cleanPhone: string): void {
+  try {
+    const now = Date.now()
+    const raw = localStorage.getItem(RATELIMIT_STORAGE_KEY)
+    const entries: RateLimitEntry[] = raw ? (JSON.parse(raw) as RateLimitEntry[]) : []
+    const next = [...entries.filter((item) => now - item.ts < WINDOW_MS), { ts: now, phone: cleanPhone }]
+    localStorage.setItem(RATELIMIT_STORAGE_KEY, JSON.stringify(next))
+  } catch {
+    // Ignore storage restriction errors
+  }
+}
 
 export function isLeadWebhookConfigured(): boolean {
   return WEBHOOK_URL.length > 0 && /^https?:\/\//i.test(WEBHOOK_URL)
@@ -30,7 +83,6 @@ export function isLeadWebhookConfigured(): boolean {
 
 export function buildZaloLeadUrl(payload: Partial<LeadSubmissionPayload>): string {
   const cleanPhone = BRAND_INFO.hotlinePrimary.replace(/\s/g, '')
-  // Zalo.me chuẩn hỗ trợ mở trực tiếp khung chat của nhà hàng
   void payload
   return `https://zalo.me/${cleanPhone}`
 }
@@ -55,7 +107,6 @@ export function normalizeGuestCountLabel(
 ): string {
   const cleaned = raw.replace(/~\s*/g, '').replace(/\s{2,}/g, ' ').trim()
   if (!cleaned) return fallback
-  // Nếu khách chỉ điền số hoặc khoảng số (VD: "35", "30-40", "30 - 40") thì tự gắn "khách"
   if (/^\d+(\s*[-–]\s*\d+)?$/.test(cleaned)) {
     return `${cleaned.replace(/\s*[-–]\s*/, ' – ')} khách`
   }
@@ -82,11 +133,31 @@ export function estimateGuestCount(raw: string): number {
 export async function submitLeadToServer(
   payload: LeadSubmissionPayload,
 ): Promise<LeadSubmissionResult> {
+  const cleanPhone = payload.phone.replace(/[\s.-]/g, '')
   const sanitizedPayload: LeadSubmissionPayload = {
     ...payload,
     guestCountLabel: normalizeGuestCountLabel(payload.guestCountLabel),
   }
   const zaloUrl = buildZaloLeadUrl(sanitizedPayload)
+
+  // Lớp 1 chống bot tự động: Honeypot ẩn (người thật không bao giờ điền ô này)
+  if (payload.honeypot && payload.honeypot.trim().length > 0) {
+    return {
+      status: 'failed',
+      message: 'Yêu cầu không hợp lệ. Vui lòng liên hệ trực tiếp qua Zalo hoặc Hotline.',
+      zaloUrl,
+    }
+  }
+
+  // Lớp 2 chống gửi spam liên tục trên trình duyệt
+  const rl = checkClientRateLimit(cleanPhone)
+  if (!rl.allowed) {
+    return {
+      status: 'failed',
+      message: rl.reason,
+      zaloUrl,
+    }
+  }
 
   if (!isLeadWebhookConfigured()) {
     return {
@@ -109,6 +180,7 @@ export async function submitLeadToServer(
       },
       body: JSON.stringify({
         ...sanitizedPayload,
+        hp: payload.honeypot ?? '',
         submittedAt: new Date().toISOString(),
         consentPolicyVersion: '2026-01',
         pageUrl: window.location.href,
@@ -121,23 +193,37 @@ export async function submitLeadToServer(
     }
 
     const text = await response.text()
+
+    // Chỉ bọc try/catch riêng cho JSON.parse; nếu Apps Script trả về ok === false thì LUÔN báo lỗi rõ ràng
+    let parsed: { ok?: boolean; error?: string } | null = null
     try {
-      const parsed = JSON.parse(text) as { ok?: boolean; error?: string }
-      if (parsed.ok === false) {
-        throw new Error(parsed.error || 'Webhook rejected payload')
-      }
-    } catch (parseErr) {
-      // Nếu Google Apps Script trả HTML redirect hoặc plain OK vẫn chấp nhận khi HTTP 200
-      if (parseErr instanceof Error && parseErr.message !== 'Webhook rejected payload') {
-        // ignore non-JSON 200 body
-      } else {
-        throw parseErr
+      parsed = JSON.parse(text) as { ok?: boolean; error?: string }
+    } catch {
+      // Nếu Google Apps Script trả HTML redirect hoặc plain text ở HTTP 200 thì vẫn chấp nhận
+    }
+
+    if (parsed && parsed.ok === false) {
+      return {
+        status: 'failed',
+        message:
+          parsed.error ||
+          'Hệ thống chưa thể ghi nhận thông tin do thiếu trường bắt buộc hoặc thao tác quá nhanh. Vui lòng kiểm tra lại hoặc bấm Chat Zalo / gọi Hotline bên dưới.',
+        zaloUrl,
       }
     }
 
+    recordClientSubmission(cleanPhone)
+    trackGenerateLead({
+      leadId: sanitizedPayload.leadId,
+      source: sanitizedPayload.source,
+      eventType: sanitizedPayload.eventType,
+      roomCode: sanitizedPayload.roomCode,
+      guestCountLabel: sanitizedPayload.guestCountLabel,
+    })
+
     return {
       status: 'sent',
-      message: `Đã gửi yêu cầu giữ lịch #${payload.leadId} tới bộ phận tư vấn Lưu Gia Palace. Sale sẽ liên hệ qua điện thoại/Zalo trong khung giờ 09h00 – 22h30.`,
+      message: `Đã gửi yêu cầu giữ lịch #${payload.leadId} & thông báo tới bộ phận tư vấn Lưu Gia Palace. Sale trực ca sẽ liên hệ qua điện thoại/Zalo trong khung giờ 09h00 – 22h30.`,
       zaloUrl,
     }
   } catch {

@@ -39,6 +39,7 @@ import {
   isPastIsoDate,
   isValidVietnamesePhone,
 } from '../../utils/date'
+import { trackSelectDecorConcept, trackViewRoomDetail } from '../../utils/analytics'
 
 type DecorFilterKey = 'all' | 'girl' | 'boy' | 'birthday'
 
@@ -64,7 +65,8 @@ export default function RoomDetailPage() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [slug])
+    trackViewRoomDetail(room.code, room.name, room.floor)
+  }, [slug, room.code, room.name, room.floor])
 
   return <RoomDetailView key={room.id} room={room} />
 }
@@ -437,6 +439,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                             onClick={() => {
                               setSelectedDecor(isPicked ? null : dc)
                               if (!isPicked) {
+                                trackSelectDecorConcept(dc.code, dc.title, room.code)
                                 pushToast(
                                   `Đã chọn mẫu [${dc.code}] ${dc.title} cho ${room.name}!`,
                                   'success',

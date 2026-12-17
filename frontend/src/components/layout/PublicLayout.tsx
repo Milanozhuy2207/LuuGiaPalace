@@ -8,6 +8,7 @@ import {
 import { LuCrown } from 'react-icons/lu'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { BRAND_INFO } from '../../data/mockData'
+import { trackClickContactChannel } from '../../utils/analytics'
 
 const HEADER_NAV_ITEMS = [
   { to: '/gioi-thieu', label: 'Giới thiệu' },
@@ -21,12 +22,37 @@ export default function PublicLayout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isTypingInput, setIsTypingInput] = useState(false)
+  const [isOverlappingForm, setIsOverlappingForm] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 18)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const checkScrollAndFormOverlap = () => {
+      setIsScrolled(window.scrollY > 18)
+      if (window.innerWidth >= 1024) {
+        setIsOverlappingForm(false)
+        return
+      }
+      // Vùng nút nổi trên mobile nằm ở top-24 (y ≈ 88px..196px); nếu bất kỳ <form> nào đi qua vùng này thì tạm ẩn để không đè ô nhập
+      const dockTop = 84
+      const dockBottom = 200
+      const forms = document.querySelectorAll('form')
+      let overlaps = false
+      for (const f of forms) {
+        const rect = f.getBoundingClientRect()
+        if (rect.height > 0 && rect.bottom >= dockTop && rect.top <= dockBottom) {
+          overlaps = true
+          break
+        }
+      }
+      setIsOverlappingForm(overlaps)
+    }
+
+    checkScrollAndFormOverlap()
+    window.addEventListener('scroll', checkScrollAndFormOverlap, { passive: true })
+    window.addEventListener('resize', checkScrollAndFormOverlap, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', checkScrollAndFormOverlap)
+      window.removeEventListener('resize', checkScrollAndFormOverlap)
+    }
   }, [])
 
   // Ẩn cụm nút Zalo/Gọi nổi khi đang gõ vào ô nhập liệu trên điện thoại để không che form
@@ -358,27 +384,31 @@ export default function PublicLayout() {
         </div>
       </footer>
 
-      {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (ZALO XANH + GỌI ĐIỆN CORAL — tự ẩn trên Mobile khi đang gõ ô nhập) */}
+      {/* 4. CỤM 2 NÚT TRÒN NỔI BÊN PHẢI (Trên Mobile đẩy lên cao top-24, thu gọn 40px và tự ẩn khi đi qua/nhập Form; trên Desktop cố định góc dưới phải) */}
       <div
-        className={`fixed bottom-20 right-4 lg:bottom-8 lg:right-6 z-40 flex-col items-center gap-2.5 ${
-          isTypingInput ? 'hidden lg:flex' : 'flex'
+        className={`fixed top-24 right-2.5 lg:top-auto lg:bottom-8 lg:right-6 z-40 flex flex-col items-center gap-2 lg:gap-2.5 transition-all duration-200 ${
+          isTypingInput || isOverlappingForm
+            ? 'opacity-0 pointer-events-none scale-90 lg:opacity-100 lg:pointer-events-auto lg:scale-100'
+            : 'opacity-100 scale-100'
         }`}
       >
         <a
           href={`https://zalo.me/${BRAND_INFO.hotlinePrimary.replace(/\s/g, '')}`}
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackClickContactChannel('zalo', 'floating_dock')}
           aria-label="Chat Zalo Lưu Gia Palace"
-          className="w-12 h-12 rounded-full bg-[#0B66FF] hover:bg-[#0953D4] text-white shadow-xl flex items-center justify-center text-[11px] font-bold tracking-tight transition-transform hover:scale-105"
+          className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-[#0B66FF] hover:bg-[#0953D4] text-white shadow-xl flex items-center justify-center text-[10px] lg:text-[11px] font-bold tracking-tight transition-transform hover:scale-105"
         >
           Zalo
         </a>
         <a
           href={`tel:${BRAND_INFO.hotlinePrimary.replace(/\s/g, '')}`}
+          onClick={() => trackClickContactChannel('hotline', 'floating_dock')}
           aria-label="Gọi Hotline Lưu Gia Palace"
-          className="w-12 h-12 rounded-full bg-palace-coral hover:bg-[#d65342] text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105"
+          className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-palace-coral hover:bg-[#d65342] text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105"
         >
-          <FiPhoneCall className="w-5 h-5" />
+          <FiPhoneCall className="w-4 h-4 lg:w-5 lg:h-5" />
         </a>
       </div>
     </div>

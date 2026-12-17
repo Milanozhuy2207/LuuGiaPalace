@@ -207,26 +207,54 @@ export default function RoomSpecCard({
             ? 'px-5 sm:px-8 pt-3 pb-7 sm:pb-8'
             : showPhoto
               ? 'px-4 sm:px-5 pt-2.5 pb-5'
-              : 'px-5 sm:px-6 py-5'
+              : 'px-4 sm:px-6 py-4 sm:py-5'
         }`}
       >
-        {/* Tiêu đề chính giữa: Tầng X - TÊN PHÒNG (X khách) */}
-        <div className="text-center">
-          <h2
-            className={`font-serif font-normal tracking-wide text-white ${
-              isHero ? 'text-2xl sm:text-[34px]' : 'text-lg sm:text-[22px]'
-            }`}
-          >
-            Tầng {room.floor} - <span className="uppercase">{room.name}</span>{' '}
-            <span
-              className={`font-sans font-light text-[#E8D28A] ${
-                isHero ? 'text-lg sm:text-2xl' : 'text-xs sm:text-sm'
+        {/* Khi ở danh sách So sánh nhanh (showPhoto=false): gắn 1 ảnh thumbnail nhỏ của chính phòng đó ở đầu thẻ */}
+        {!showPhoto ? (
+          <div className="flex items-center gap-3.5 pb-3.5 border-b border-white/15">
+            <div className="w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border border-[#D4AF37]/50 shadow-md shrink-0 bg-stone-900">
+              <img
+                src={displayImage}
+                alt={room.name}
+                loading="lazy"
+                className={`w-full h-full object-cover transition-transform duration-500 ${
+                  linkToDetail ? 'group-hover:scale-105' : ''
+                }`}
+              />
+            </div>
+            <div className="min-w-0 flex-1 text-left">
+              <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#E8D28A]">
+                TẦNG {room.floor} · {room.category === 'hall' ? 'HỘI TRƯỜNG TIỆC' : 'PHÒNG VIP RIÊNG'}
+              </p>
+              <h2 className="mt-0.5 font-serif text-lg sm:text-[22px] font-medium tracking-wide text-white leading-snug truncate">
+                <span className="uppercase">{room.name}</span>{' '}
+                <span className="font-sans font-light text-[#E8D28A] text-xs sm:text-sm">
+                  ({capacityShortLabel})
+                </span>
+              </h2>
+              <p className="mt-0.5 text-[11px] text-white/75 line-clamp-1">{room.tagline}</p>
+            </div>
+          </div>
+        ) : (
+          /* Tiêu đề chính giữa khi có ảnh lớn ở trên: Tầng X - TÊN PHÒNG (X khách) */
+          <div className="text-center">
+            <h2
+              className={`font-serif font-normal tracking-wide text-white ${
+                isHero ? 'text-2xl sm:text-[34px]' : 'text-lg sm:text-[22px]'
               }`}
             >
-              ({capacityShortLabel})
-            </span>
-          </h2>
-        </div>
+              Tầng {room.floor} - <span className="uppercase">{room.name}</span>{' '}
+              <span
+                className={`font-sans font-light text-[#E8D28A] ${
+                  isHero ? 'text-lg sm:text-2xl' : 'text-xs sm:text-sm'
+                }`}
+              >
+                ({capacityShortLabel})
+              </span>
+            </h2>
+          </div>
+        )}
 
         {/* 2 cột: THÔNG TIN SẢNH & LAYOUT */}
         <div

@@ -74,16 +74,21 @@ export default function PrivacyPolicyPage() {
             </h2>
             <ul className="list-disc pl-5 space-y-1.5 text-stone-600">
               <li>
-                <strong>Nơi lưu trữ:</strong> Bảng quản lý tiếp nhận đặt tiệc nội bộ có phân quyền
-                của Lưu Gia Palace (Google Workspace / hệ thống quản trị nội bộ).
+                <strong>Nơi lưu trữ:</strong> Bảng quản lý tiếp nhận đặt tiệc nội bộ{' '}
+                <em>&ldquo;Lưu Gia Palace – Leads đặt tiệc&rdquo;</em> trên Google Workspace được
+                thiết lập ở chế độ <strong>Hạn chế (Restricted)</strong> — tuyệt đối không mở công
+                khai cho người lạ có đường liên kết.
               </li>
               <li>
-                <strong>Đối tượng tiếp cận:</strong> Chỉ quản lý nhà hàng và nhân sự phụ trách tư
-                vấn đặt tiệc (Sale) được cấp quyền mới có thể xem và liên hệ.
+                <strong>Đối tượng tiếp cận:</strong> Chỉ tài khoản được cấp quyền đích danh của Quản
+                lý vận hành và nhân sự phụ trách tư vấn đặt tiệc (Sale trực ca) của Lưu Gia Palace
+                mới có quyền truy cập để liên hệ hỗ trợ khách hàng.
               </li>
               <li>
-                <strong>Thời hạn lưu trữ:</strong> Tối đa <strong>12 tháng</strong> kể từ ngày hoàn
-                tất tư vấn hoặc kết thúc sự kiện, hoặc được xóa sớm hơn ngay khi khách hàng yêu cầu.
+                <strong>Thời hạn lưu trữ &amp; lịch dọn dữ liệu tự động:</strong> Tối đa{' '}
+                <strong>12 tháng (365 ngày)</strong> kể từ ngày tiếp nhận yêu cầu tư vấn (hệ thống
+                có trình kích hoạt tự động rà soát và xóa các bản ghi quá hạn hằng tháng), hoặc được
+                xóa sớm hơn ngay khi khách hàng gửi yêu cầu.
               </li>
             </ul>
           </article>
@@ -106,8 +111,9 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="text-stone-600">
               Quý khách có toàn quyền yêu cầu kiểm tra, chỉnh sửa, rút lại sự đồng ý liên hệ hoặc
-              yêu cầu xóa toàn bộ dữ liệu cá nhân đã gửi cho Lưu Gia Palace bất cứ lúc nào. Mọi yêu
-              cầu sẽ được tiếp nhận và xử lý trong vòng <strong>72 giờ</strong> qua các kênh sau:
+              yêu cầu xóa toàn bộ dữ liệu cá nhân đã gửi cho Lưu Gia Palace bất cứ lúc nào. Đầu mối
+              chịu trách nhiệm tiếp nhận là <strong>Bộ phận Quản lý vận hành &amp; CSKH Lưu Gia Palace</strong>,
+              cam kết xử lý hoàn tất trong vòng <strong>72 giờ</strong> qua các kênh chính thức sau:
             </p>
             <div className="rounded-xl bg-editorial-gray border border-stone-200 p-5 space-y-2.5 text-sm">
               <p className="flex items-center gap-2 font-semibold text-stone-900">

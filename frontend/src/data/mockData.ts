@@ -694,45 +694,6 @@ export const TIME_SLOTS = [
 // Đánh giá chỉ hiển thị khi có lời trích dẫn xác thực từ Google Maps / Fanpage kèm sự đồng ý của khách hàng
 export const MOCK_REVIEWS: CustomerReview[] = []
 
-// Dữ liệu mẫu giả lập rõ ràng (chỉ phục vụ chế độ demo nội bộ khi bật VITE_ENABLE_DEMO_ADMIN=true)
-export const MOCK_INQUIRIES: MockInquiry[] = [
-  {
-    id: 'DEMO-01',
-    customerName: 'Khách hàng mẫu 01',
-    phone: '0900 000 101',
-    eventType: 'Sinh nhật bé trai',
-    guestCountLabel: '65 khách (7 bàn)',
-    roomCode: 'HTL',
-    roomFloorLabel: 'Tầng 5',
-    expectedDate: '25/12/2026',
-    timeSlot: '18:00',
-    promoNote: 'Đủ ĐK: Trọn gói Decor 0đ + Tặng Chú hề + Free mang rượu',
-    status: 'contacting',
-    assignedSale: 'Sale Demo 01',
-    notes: [
-      {
-        time: '10:15 · Demo',
-        author: 'Hệ thống',
-        content: 'Bản ghi mẫu dùng để minh họa giao diện quản lý yêu cầu đặt tiệc.',
-      },
-    ],
-  },
-  {
-    id: 'DEMO-02',
-    customerName: 'Khách hàng mẫu 02',
-    phone: '0900 000 102',
-    eventType: 'Sinh nhật bé gái',
-    guestCountLabel: '20 khách (2 bàn)',
-    roomCode: 'V3',
-    roomFloorLabel: 'Tầng 1',
-    expectedDate: '28/12/2026',
-    timeSlot: '18:30',
-    promoNote: 'Bill ≥ 6tr nhận Trọn gói Decor 0đ + Free mang rượu',
-    status: 'new',
-    notes: [],
-  },
-]
-
 export interface MenuDishItem {
   name: string
   note?: string
