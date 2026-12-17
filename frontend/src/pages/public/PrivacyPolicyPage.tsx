@@ -10,7 +10,7 @@ export default function PrivacyPolicyPage() {
         eyebrow="PHÁP LÝ & BẢO MẬT · LUẬT 91/2025/QH15"
         title="Chính sách bảo mật & Bảo vệ dữ liệu cá nhân"
         subtitle="Minh bạch về loại thông tin Lưu Gia Palace tiếp nhận, mục đích sử dụng, thời hạn lưu trữ và quyền yêu cầu chỉnh sửa hoặc xóa dữ liệu của khách hàng."
-        backgroundImage="/media/spaces/vip-room-1.webp"
+        backgroundImage="/photos/spaces/vip-room-1.webp"
         breadcrumbs={[{ label: 'Chính sách bảo mật' }]}
       />
 
@@ -98,10 +98,11 @@ export default function PrivacyPolicyPage() {
               4. Bảo vệ hình ảnh trẻ em &amp; quyền riêng tư sự kiện
             </h2>
             <p className="text-stone-600">
-              Mọi hình ảnh có gương mặt hoặc thông tin nhận diện trẻ em chỉ được đăng tải công khai
-              trên website hoặc các kênh truyền thông của Lưu Gia Palace khi có sự đồng ý rõ ràng
-              của cha mẹ hoặc người giám hộ hợp pháp. Các hình ảnh mẫu trang trí tham khảo chưa có
-              xác nhận công khai đều được làm mờ gương mặt và tên trẻ em.
+              Mọi hình ảnh sự kiện có gương mặt hoặc thông tin nhận diện trẻ em đăng tải trên
+              website và các kênh truyền thông của Lưu Gia Palace đều đã được sự đồng ý của cha mẹ
+              hoặc người giám hộ hợp pháp (kèm lưu trữ xác nhận theo quy định Luật Bảo vệ dữ liệu cá
+              nhân 91/2025/QH15). Phụ huynh có quyền rút lại sự đồng ý và yêu cầu gỡ hình ảnh bất cứ
+              lúc nào qua Hotline của nhà hàng.
             </p>
           </article>
 

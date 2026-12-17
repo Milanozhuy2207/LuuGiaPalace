@@ -64,8 +64,8 @@ export default function DecorShowcaseSection({ defaultLimit = 8 }: DecorShowcase
               Chọn concept, in tên bé miễn phí
             </h2>
             <p className="mt-1.5 text-xs text-stone-500">
-              Ảnh mẫu tham khảo phối hợp cùng đối tác trang trí (mặt và tên trẻ em được làm mờ để
-              bảo vệ quyền riêng tư theo Luật 91/2025/QH15).
+              Ảnh tiệc thực tế tại Lưu Gia Palace (đã được sự đồng ý sử dụng hình ảnh của gia đình
+              khách hàng &amp; đối tác trang trí theo Luật 91/2025/QH15).
             </p>
           </div>
 

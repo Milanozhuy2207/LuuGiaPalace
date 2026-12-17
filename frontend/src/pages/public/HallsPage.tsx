@@ -33,7 +33,7 @@ export default function HallsPage() {
         eyebrow="SỰ KIỆN · 6 PHÒNG VIP & 4 HỘI TRƯỜNG"
         title="Hệ thống 6 Phòng VIP & 4 Hội trường (Tầng 1 & Tầng 5 – 7)"
         subtitle="Từ không gian VIP 6 – 20 khách kín đáo tại Tầng 1 & Tầng 6 đến Hội trường nhỏ (dưới 50 khách) và Hội trường lớn (trên 50 khách) trên Tầng 5 & Tầng 7."
-        backgroundImage="/media/spaces/vip-room-2.webp"
+        backgroundImage="/photos/spaces/vip-room-2.webp"
         breadcrumbs={[{ label: 'Sự kiện' }, { label: '6 Phòng VIP & 4 Hội trường' }]}
       />
 

@@ -17,7 +17,7 @@ export default function BrandIntroSection() {
         <div className="lg:col-span-6 relative">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-palace-gold/30 aspect-[4/3.5] bg-palace-dark">
             <img
-              src="/media/spaces/vip-room-1.webp"
+              src="/photos/spaces/vip-room-1.webp"
               alt="Không gian tổ chức tiệc thôi nôi & sinh nhật tại Lưu Gia Palace Hải Phòng"
               className="w-full h-full object-cover object-center"
             />
@@ -27,7 +27,7 @@ export default function BrandIntroSection() {
           {/* Ảnh phụ góc trên trái: Phòng VIP setup tiệc sinh nhật thực tế */}
           <div className="hidden sm:block absolute -top-5 -left-5 w-36 h-36 rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-stone-100">
             <img
-              src="/media/spaces/vip-room-4.webp"
+              src="/photos/spaces/vip-room-4.webp"
               alt="Phòng VIP tiệc sinh nhật ấm cúng tại Lưu Gia Palace"
               className="w-full h-full object-cover"
             />

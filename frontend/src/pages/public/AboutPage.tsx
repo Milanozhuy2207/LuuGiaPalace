@@ -30,7 +30,7 @@ export default function AboutPage() {
         eyebrow="ABOUT LƯU GIA PALACE"
         title="Câu chuyện không gian & Ẩm thực tại trung tâm Hải Phòng"
         subtitle="Tọa lạc tại Số 35 Nguyễn Đức Cảnh, Lưu Gia Palace là điểm hẹn quen thuộc cho những bữa tiệc sinh nhật, thôi nôi ấm cúng và hội nghị đẳng cấp tại Hải Phòng."
-        backgroundImage="/media/spaces/vip-room-1.webp"
+        backgroundImage="/photos/spaces/vip-room-1.webp"
         breadcrumbs={[{ label: 'Giới thiệu' }]}
       />
 

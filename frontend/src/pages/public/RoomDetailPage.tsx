@@ -337,8 +337,8 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                     Bố mẹ chọn sẵn concept yêu thích bên dưới để đính kèm luôn vào yêu cầu giữ lịch
                     phòng — in tên bé miễn phí, Sale tư vấn báo giá chi tiết.{' '}
                     <span className="italic">
-                      (Mẫu decor thực hiện phối hợp cùng đối tác trang trí; mặt và tên trẻ em được
-                      làm mờ để bảo vệ quyền riêng tư).
+                      (Ảnh tiệc thực tế đã được gia đình khách hàng &amp; đối tác trang trí của Lưu
+                      Gia Palace đồng ý cho phép sử dụng).
                     </span>
                   </p>
                 </div>

@@ -17,7 +17,7 @@
       ]
     },
     {
-      "source": "/media/(.*)",
+      "source": "/photos/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -55,7 +55,7 @@ export default function MenuPage() {
         eyebrow="CULINARY · ẨM THỰC HẢI PHÒNG"
         title="Thực đơn 27 trang Hải sản tươi sống & Đặc sản tiệc"
         subtitle="Khám phá danh mục hơn 100 món hải sản tươi sống, đặc sản Hải Phòng & món ngon cho bé. Sale sẽ tư vấn thực đơn và báo giá mâm tiệc trực tiếp theo số bàn của gia đình."
-        backgroundImage="/media/spaces/food-seafood-1.webp"
+        backgroundImage="/photos/spaces/food-seafood-1.webp"
         breadcrumbs={[{ label: 'Thực đơn' }]}
       />
 
@@ -64,7 +64,7 @@ export default function MenuPage() {
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="relative rounded-2xl overflow-hidden h-64 sm:h-72 shadow-md group">
             <img
-              src="/media/spaces/food-seafood-1.webp"
+              src="/photos/spaces/food-seafood-1.webp"
               alt="Ghẹ biển tươi sống hấp nóng tại Lưu Gia Palace"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
@@ -80,7 +80,7 @@ export default function MenuPage() {
           </div>
           <div className="relative rounded-2xl overflow-hidden h-64 sm:h-72 shadow-md group">
             <img
-              src="/media/spaces/food-seafood-2.webp"
+              src="/photos/spaces/food-seafood-2.webp"
               alt="Tôm hùm bỏ lò phô mai đặc sản tiệc Lưu Gia Palace"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
