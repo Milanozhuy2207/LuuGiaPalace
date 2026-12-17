@@ -1,25 +1,27 @@
 /**
- * Google Apps Script v2 — Tiếp nhận Lead Đặt Tiệc Lưu Gia Palace (Bản Hoàn Thiện Vòng Chấm & Bàn Giao)
+ * GOOGLE APPS SCRIPT MASTER (v2.1) — LƯU GIA PALACE
+ * Dùng chung cho CẢ 2 BẢN:
+ *  - Bản Web độc lập (https://luu-gia-palace.vercel.app) — chuẩn vòng chấm Mentor Tony Phong
+ *  - Bản Fullstack CRM (/admin/inquiries) — đồng bộ 2 chiều ngay cả khi khóa Sheet ở chế độ Restricted
  *
- * Đã tích hợp đầy đủ góp ý của Mentor Tony Phong:
- * 1) Báo tin tức thì cho Sale trực ca qua Telegram Bot VÀ/HOẶC Email (MailApp) ngay khi có dòng mới
- * 2) Chống spam phía máy chủ bằng CacheService (chặn trùng SĐT trong 90 giây + chặn bot honeypot + kiểm tra SĐT 10 số)
- * 3) Ghi ngày giờ bằng đối tượng new Date() chuẩn + ép NumberFormat('dd/MM/yyyy') đồng nhất toàn cột
- * 4) Kèm hàm tiện ích 1-click:
- *    - chuanHoaSheetVaTachDongTest(): Đổi tên file thành "Lưu Gia Palace – Leads đặt tiệc", chuyển dòng TEST sang tab Test_Logs, chuẩn hóa ngày cũ
- *    - donDuLieuQuaHan12Thang(): Tự động xóa dữ liệu quá 12 tháng theo Luật BVDLCN 91/2025/QH15 (gắn Trigger chạy hằng tháng)
+ * Tính năng tích hợp:
+ *  1) Báo tin tức thì cho Sale trực ca qua Telegram Bot VÀ/HOẶC Email (MailApp)
+ *  2) Chống spam máy chủ (Honeypot + CacheService chặn gửi trùng SĐT trong 90 giây + kiểm tra SĐT 10 số)
+ *  3) Ghi ngày giờ bằng new Date() + ép NumberFormat('dd/MM/yyyy') đồng nhất 100%
+ *  4) Hỗ trợ đồng bộ 2 chiều với Web Admin (doGet?action=list & action='admin_sync' cập nhật cột Trạng thái Sale)
+ *  5) Hàm 1-click chuanHoaSheetVaTachDongTest() & hàm tự dọn dữ liệu 12 tháng donDuLieuQuaHan12Thang()
  */
 
 const SPREADSHEET_ID = '1h_aAWviNM9z8pwvaTxMwalE-08T1MRrS3SXUKD3BzRY'
 const SHEET_NAME = 'Leads'
 const TEST_SHEET_NAME = 'Test_Logs'
 
-// Kênh 1: Báo tin tức thì qua Telegram nhóm Sale (điền Bot Token & Chat ID)
+// [TÙY CHỌN 1] Báo tin tức thì qua Telegram nhóm Sale (điền Bot Token & Chat ID)
 const TELEGRAM_BOT_TOKEN = '' // VD: '123456789:AAHxxxxxxxxxxxxxxxxxxxxxxxx'
 const TELEGRAM_CHAT_ID = ''   // VD: '-1001234567890'
 
-// Kênh 2: Báo Email tức thì cho Sale trực ca (hoạt động ngay trên Gmail không cần cấu hình token ngoài)
-const SALE_NOTIFY_EMAIL = ''  // VD: 'sale.luugiapalace@gmail.com' (có thể điền nhiều email cách nhau dấu phẩy)
+// [TÙY CHỌN 2] Báo Email tức thì tới Gmail Sale trực ca (chạy ngay không cần tạo Bot)
+const SALE_NOTIFY_EMAIL = ''  // VD: 'email-cua-ban@gmail.com'
 
 const HEADERS = [
   'Thời gian gửi',
@@ -38,74 +40,137 @@ const HEADERS = [
   'Trạng thái Sale',
 ]
 
+function getOrCreateSheet_(tabName) {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID)
+  let sheet = ss.getSheetByName(tabName)
+  if (!sheet) {
+    sheet = ss.insertSheet(tabName)
+    sheet.appendRow(HEADERS)
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold')
+  }
+  return sheet
+}
+
 function parseExpectedDate_(raw) {
   const s = String(raw || '').trim()
-  // Dạng dd/MM/yyyy
   let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
-  if (m) {
-    return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]))
-  }
-  // Dạng yyyy-MM-dd
+  if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]))
   m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)
-  if (m) {
-    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
-  }
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
   return s || ''
+}
+
+// Hỗ trợ Backend Fullstack đọc danh sách đơn ngay cả khi Sheet đã khóa về Restricted
+function doGet(e) {
+  try {
+    const action = (e && e.parameter && e.parameter.action) || 'list'
+    if (action !== 'list') {
+      return jsonResponse({ ok: true, service: 'LuuGiaPalace Master Script v2.1' })
+    }
+    const sheet = getOrCreateSheet_(SHEET_NAME)
+    const values = sheet.getDataRange().getDisplayValues()
+    if (values.length <= 1) return jsonResponse({ ok: true, rows: [] })
+
+    const rows = []
+    for (let i = 1; i < values.length; i++) {
+      const r = values[i]
+      if (!r[1] && !r[3]) continue
+      rows.push({
+        rowNumber: i + 1,
+        submittedAt: r[0] || '',
+        leadId: r[1] || '',
+        customerName: r[2] || '',
+        phone: String(r[3] || '').replace(/^'+/, '').trim(),
+        eventType: r[4] || '',
+        guestCountLabel: r[5] || '',
+        roomCode: r[6] || '',
+        roomFloorLabel: r[7] || '',
+        expectedDate: r[8] || '',
+        timeSlot: r[9] || '',
+        note: r[10] || '',
+        source: r[11] || '',
+        consentLabel: r[12] || '',
+        saleStatusText: r[13] || '',
+      })
+    }
+    return jsonResponse({ ok: true, rows: rows })
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err) })
+  }
 }
 
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}'
     const data = JSON.parse(raw)
+    const action = data.action || 'create'
+
+    if (action === 'list') {
+      return doGet({ parameter: { action: 'list' } })
+    }
 
     // 1. Chặn bot tự động qua Honeypot
     if (data.hp && String(data.hp).trim() !== '') {
       return jsonResponse({ ok: false, error: 'Yêu cầu bị từ chối bởi bộ lọc chống spam.' })
     }
 
-    // 2. Kiểm tra trường bắt buộc & định dạng SĐT Việt Nam 10 số
     const cleanPhone = String(data.phone || '').replace(/[\s.-]/g, '')
+    const cleanGuests = String(data.guestCountLabel || '').replace(/~\s*/g, '').trim()
+    const isAdminSync = action === 'admin_sync'
+
+    // 2. Nếu là đồng bộ cập nhật trạng thái từ trang Admin Fullstack -> tìm đúng dòng leadId để cập nhật tại chỗ
+    if (isAdminSync && data.leadId) {
+      const sheet = getOrCreateSheet_(SHEET_NAME)
+      const lastRow = sheet.getLastRow()
+      if (lastRow >= 2) {
+        const idCol = sheet.getRange(2, 2, lastRow - 1, 1).getDisplayValues()
+        for (let i = 0; i < idCol.length; i++) {
+          if (String(idCol[i][0]).trim() === String(data.leadId).trim()) {
+            const rowIdx = i + 2
+            if (data.note) sheet.getRange(rowIdx, 11).setValue(data.note)
+            if (data.saleStatusText) sheet.getRange(rowIdx, 14).setValue(data.saleStatusText)
+            return jsonResponse({ ok: true, mode: 'updated', id: data.leadId, rowNumber: rowIdx })
+          }
+        }
+      }
+    }
+
+    // 3. Kiểm tra SĐT Việt Nam 10 số & xác nhận đồng ý Chính sách bảo mật
     if (!/^0[35789]\d{8}$/.test(cleanPhone)) {
       return jsonResponse({
         ok: false,
         error: 'Số điện thoại chưa đúng định dạng di động Việt Nam (10 số).',
       })
     }
-    if (data.consentAccepted !== true) {
+    if (data.consentAccepted !== true && !isAdminSync) {
       return jsonResponse({
         ok: false,
         error: 'Vui lòng xác nhận đồng ý Chính sách bảo mật trước khi gửi.',
       })
     }
 
-    // 3. Chống spam gửi liên tục cùng 1 số điện thoại trong 90 giây bằng CacheService
-    const cache = CacheService.getScriptCache()
-    const phoneKey = 'rl_phone_' + cleanPhone
-    if (cache.get(phoneKey)) {
-      return jsonResponse({
-        ok: false,
-        error:
-          'Số điện thoại ' +
-          cleanPhone +
-          ' vừa gửi yêu cầu giữ lịch. Vui lòng đợi 90 giây hoặc gọi trực tiếp Hotline 038 983 9719.',
-      })
+    // 4. Chống spam gửi lặp cùng 1 SĐT trong 90 giây (chỉ áp dụng cho khách ngoài web, không chặn Sale nội bộ)
+    if (!isAdminSync) {
+      const cache = CacheService.getScriptCache()
+      const phoneKey = 'rl_phone_' + cleanPhone
+      if (cache.get(phoneKey)) {
+        return jsonResponse({
+          ok: false,
+          error:
+            'Số điện thoại ' +
+            cleanPhone +
+            ' vừa gửi yêu cầu giữ lịch. Vui lòng đợi 90 giây hoặc gọi trực tiếp Hotline 038 983 9719.',
+        })
+      }
+      cache.put(phoneKey, '1', 90)
     }
-    cache.put(phoneKey, '1', 90)
 
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID)
     const isTestRow = String(data.leadId || '').toUpperCase().indexOf('TEST') === 0
-    const targetTabName = isTestRow ? TEST_SHEET_NAME : SHEET_NAME
-
-    let sheet = ss.getSheetByName(targetTabName)
-    if (!sheet) {
-      sheet = ss.insertSheet(targetTabName)
-      sheet.appendRow(HEADERS)
-      sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold')
-    }
+    const sheet = getOrCreateSheet_(isTestRow ? TEST_SHEET_NAME : SHEET_NAME)
 
     const submittedDateObj = new Date()
     const expectedDateVal = parseExpectedDate_(data.expectedDate)
-    const cleanGuests = String(data.guestCountLabel || '').replace(/~\s*/g, '').trim()
+    const saleStatusText = data.saleStatusText || 'Mới tiếp nhận'
 
     sheet.appendRow([
       submittedDateObj,
@@ -121,14 +186,13 @@ function doPost(e) {
       (data.promoNote ? '[' + data.promoNote + '] ' : '') + (data.note || ''),
       data.source || 'Website',
       'Đã đồng ý (' + (data.consentPolicyVersion || '2026-01') + ')',
-      'Mới tiếp nhận',
+      saleStatusText,
     ])
 
-    // Định dạng ngày giờ đồng nhất cho dòng vừa ghi (tránh lệch 2026-12-16 vs 16/12/2026)
-    const lastRow = sheet.getLastRow()
-    sheet.getRange(lastRow, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss')
+    const newRow = sheet.getLastRow()
+    sheet.getRange(newRow, 1).setNumberFormat('dd/MM/yyyy HH:mm:ss')
     if (expectedDateVal instanceof Date) {
-      sheet.getRange(lastRow, 9).setNumberFormat('dd/MM/yyyy')
+      sheet.getRange(newRow, 9).setNumberFormat('dd/MM/yyyy')
     }
 
     const expectedDateStr =
@@ -136,7 +200,7 @@ function doPost(e) {
         ? Utilities.formatDate(expectedDateVal, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy')
         : String(expectedDateVal)
 
-    // 4. Báo tin tức thì qua Telegram nhóm Sale (nếu đã điền token)
+    // 5. Báo tin tức thì qua Telegram nhóm Sale
     if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID && !isTestRow) {
       const msg = [
         '🔔 *KHÁCH ĐẶT TIỆC MỚI — LƯU GIA PALACE*',
@@ -162,7 +226,7 @@ function doPost(e) {
       })
     }
 
-    // 5. Báo Email tức thì tới hộp thư Sale trực ca (nếu đã điền SALE_NOTIFY_EMAIL)
+    // 6. Báo Email tức thì tới Gmail Sale trực ca
     if (SALE_NOTIFY_EMAIL && !isTestRow) {
       MailApp.sendEmail({
         to: SALE_NOTIFY_EMAIL,
@@ -181,17 +245,17 @@ function doPost(e) {
       })
     }
 
-    return jsonResponse({ ok: true, id: data.leadId })
+    return jsonResponse({ ok: true, mode: 'inserted', id: data.leadId, rowNumber: newRow })
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) })
   }
 }
 
 /**
- * CHẠY 1 LẦN TRƯỚC VÒNG CHẤM:
+ * BẤM CHẠY (RUN) HÀM NÀY ĐÚNG 1 LẦN TRONG APPS SCRIPT:
  * 1) Đổi tên file Sheet từ "Data" -> "Lưu Gia Palace – Leads đặt tiệc"
- * 2) Tách các dòng TEST-01 sang tab "Test_Logs" riêng
- * 3) Chuẩn hóa toàn bộ cột Ngày gửi & Ngày dự kiến về cùng định dạng dd/MM/yyyy
+ * 2) Chuyển dòng TEST-01 sang tab "Test_Logs" riêng
+ * 3) Chuẩn hóa toàn bộ ngày giờ cũ (2026-12-16 -> 16/12/2026) đồng nhất 100%
  */
 function chuanHoaSheetVaTachDongTest() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID)
@@ -201,13 +265,7 @@ function chuanHoaSheetVaTachDongTest() {
   if (!leadSheet) return
 
   leadSheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold')
-
-  let testSheet = ss.getSheetByName(TEST_SHEET_NAME)
-  if (!testSheet) {
-    testSheet = ss.insertSheet(TEST_SHEET_NAME)
-    testSheet.appendRow(HEADERS)
-    testSheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold')
-  }
+  const testSheet = getOrCreateSheet_(TEST_SHEET_NAME)
 
   const lastRow = leadSheet.getLastRow()
   for (let r = lastRow; r >= 2; r--) {
@@ -230,9 +288,8 @@ function chuanHoaSheetVaTachDongTest() {
 }
 
 /**
- * GẮN TRIGGER CHẠY ĐỊNH KỲ HẰNG THÁNG:
- * Tự động xóa các dòng dữ liệu đã quá hạn lưu trữ 12 tháng (365 ngày)
- * đúng cam kết tại Mục 3 Chính sách bảo mật (Luật BVDLCN 91/2025/QH15).
+ * GẮN TRIGGER CHẠY HẰNG THÁNG:
+ * Tự động xóa dữ liệu quá hạn 12 tháng (365 ngày) theo Luật BVDLCN 91/2025/QH15
  */
 function donDuLieuQuaHan12Thang() {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID)
