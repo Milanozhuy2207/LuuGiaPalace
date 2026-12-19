@@ -17,7 +17,7 @@ export default function ConsentCheckbox({
   return (
     <label
       htmlFor={id}
-      className={`flex items-start gap-2.5 text-xs leading-relaxed cursor-pointer select-none ${
+      className={`flex items-start gap-2.5 py-1 text-xs leading-relaxed cursor-pointer select-none ${
         isDark ? 'text-stone-200' : 'text-stone-600'
       }`}
     >
@@ -26,7 +26,7 @@ export default function ConsentCheckbox({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 w-4 h-4 rounded border-stone-300 text-palace-emerald focus:ring-palace-emerald shrink-0 cursor-pointer accent-[#0F5132]"
+        className="mt-0.5 w-5 h-5 sm:w-4 sm:h-4 rounded border-stone-300 text-palace-emerald focus:ring-palace-emerald shrink-0 cursor-pointer accent-[#0F5132]"
       />
       <span>
         Tôi đồng ý cho <strong>Lưu Gia Palace</strong> liên hệ tư vấn tiệc qua điện thoại/Zalo theo{' '}

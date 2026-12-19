@@ -15,6 +15,7 @@ import {
   getTodayIso,
   isPastIsoDate,
   isValidVietnamesePhone,
+  normalizeVietnamesePhone,
 } from '../../utils/date'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import LeadFeedbackBanner from '../common/LeadFeedbackBanner'
@@ -75,10 +76,11 @@ export default function HomeBottomBookingSection() {
         ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề + Free mang rượu'
         : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Free mang rượu'
 
+    const cleanPhone = normalizeVietnamesePhone(phone)
     const payload = {
       leadId: `LGP-${Date.now().toString().slice(-5)}`,
       customerName: parentName.trim(),
-      phone: phone.trim(),
+      phone: cleanPhone,
       eventType: eventLabel,
       guestCountLabel: normalizedGuestLabel,
       roomCode: 'Sale tư vấn',
@@ -126,7 +128,7 @@ export default function HomeBottomBookingSection() {
   return (
     <section
       id="dat-ban-cho-be"
-      className="py-18 lg:py-24 bg-[#051B14] text-white border-t border-palace-gold/20"
+      className="scroll-mt-24 py-18 lg:py-24 bg-[#051B14] text-white border-t border-palace-gold/20"
     >
       <div className="max-w-[1280px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* CỘT TRÁI (7 cột): Form trắng Đặt bàn tiệc cho bé */}
@@ -145,6 +147,7 @@ export default function HomeBottomBookingSection() {
           </div>
 
           <form
+            noValidate
             onSubmit={handleSubmit}
             className="rounded-2xl bg-white p-6 sm:p-8 text-stone-900 shadow-2xl space-y-4"
           >
@@ -167,10 +170,11 @@ export default function HomeBottomBookingSection() {
                 <input
                   id="bottom-parent-name"
                   type="text"
+                  autoComplete="name"
                   value={parentName}
                   onChange={(e) => setParentName(e.target.value)}
                   placeholder="Nguyễn Văn A"
-                  className="w-full h-11 px-3.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
+                  className="w-full h-11 px-3.5 rounded-xl border border-stone-200 text-base sm:text-sm focus:outline-none focus:border-palace-emerald"
                 />
               </div>
               <div className="space-y-1.5">
@@ -180,10 +184,12 @@ export default function HomeBottomBookingSection() {
                 <input
                   id="bottom-phone"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="09xx xxx xxx"
-                  className="w-full h-11 px-3.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
+                  className="w-full h-11 px-3.5 rounded-xl border border-stone-200 text-base sm:text-sm focus:outline-none focus:border-palace-emerald"
                 />
               </div>
             </div>
@@ -200,7 +206,7 @@ export default function HomeBottomBookingSection() {
                   min={todayIso}
                   value={dateIso}
                   onChange={(e) => setDateIso(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-stone-200 text-sm text-stone-700 focus:outline-none focus:border-palace-emerald"
+                  className="w-full min-w-0 max-w-full h-11 px-3.5 rounded-xl border border-stone-200 text-base sm:text-sm text-stone-700 focus:outline-none focus:border-palace-emerald"
                 />
               </div>
               <div className="space-y-1.5">
@@ -212,7 +218,7 @@ export default function HomeBottomBookingSection() {
                     id="bottom-shift"
                     value={timeShift}
                     onChange={(e) => setTimeShift(e.target.value)}
-                    className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-white border border-stone-200 text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                    className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-white border border-stone-200 text-base sm:text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                   >
                     {SHIFT_SLOTS.map((s) => (
                       <option key={s} value={s}>
@@ -266,7 +272,7 @@ export default function HomeBottomBookingSection() {
                   value={guestCount}
                   onChange={(e) => setGuestCount(e.target.value)}
                   placeholder="Ví dụ: 35 khách"
-                  className="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                  className="w-full h-11 px-3.5 rounded-xl bg-white border border-stone-200 text-base sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
                 />
               </div>
             </div>
@@ -282,7 +288,7 @@ export default function HomeBottomBookingSection() {
                 value={bookingNote}
                 onChange={(e) => setBookingNote(e.target.value)}
                 placeholder="VD: Thích tông hồng hoặc xanh, cần tư vấn phòng Tầng 1..."
-                className="w-full h-11 px-3.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
+                className="w-full h-11 px-3.5 rounded-xl border border-stone-200 text-base sm:text-sm focus:outline-none focus:border-palace-emerald"
               />
               <p className="text-[11px] text-stone-400">
                 Tên bé là tùy chọn; quý khách vui lòng không ghi thông tin sức khỏe chi tiết tại ô

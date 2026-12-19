@@ -38,6 +38,7 @@ import {
   getTodayIso,
   isPastIsoDate,
   isValidVietnamesePhone,
+  normalizeVietnamesePhone,
 } from '../../utils/date'
 import { trackSelectDecorConcept, trackViewRoomDetail } from '../../utils/analytics'
 
@@ -114,6 +115,21 @@ function RoomDetailView({ room }: { room: RoomItem }) {
   const [formError, setFormError] = useState('')
   const [submitResult, setSubmitResult] = useState<LeadSubmissionResult | null>(null)
   const [lastSummary, setLastSummary] = useState('')
+  const [hideBottomCta, setHideBottomCta] = useState(false)
+
+  // Ẩn thanh CTA cố định đáy trên Mobile khi khách đã cuộn tới form đặt phòng để không bao giờ che nút gửi
+  useEffect(() => {
+    const formAside = document.getElementById('dat-tu-van-phong')
+    if (!formAside || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setHideBottomCta(entries.some((entry) => entry.isIntersecting))
+      },
+      { threshold: 0.12 },
+    )
+    observer.observe(formAside)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!isLightboxOpen && !decorLightboxItem) return
@@ -155,6 +171,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
       return
     }
 
+    const cleanPhone = normalizeVietnamesePhone(phone)
     const vnDate = formatIsoToVn(dateIso)
     const decorDetail = selectedDecor
       ? ` Chọn mẫu Decor [${selectedDecor.code}] ${selectedDecor.title} (${selectedDecor.badgeText}).`
@@ -168,7 +185,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
     const payload = {
       leadId: `LGP-${Date.now().toString().slice(-5)}`,
       customerName: customerName.trim(),
-      phone: phone.trim(),
+      phone: cleanPhone,
       eventType,
       guestCountLabel: normalizeGuestCountLabel(guestCount, room.capacityLabel),
       roomCode: room.code,
@@ -483,7 +500,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
           {/* Cột phải: Sticky Quick Inquiry Card */}
           <aside
             id="dat-tu-van-phong"
-            className="lg:col-span-4 lg:sticky lg:top-28 rounded-2xl bg-white p-6 sm:p-7 border-2 border-palace-gold/60 shadow-xl space-y-4"
+            className="scroll-mt-24 lg:col-span-4 lg:sticky lg:top-28 rounded-2xl bg-white p-6 sm:p-7 border-2 border-palace-gold/60 shadow-xl space-y-4"
           >
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-palace-emerald">
@@ -512,7 +529,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
               )}
             </div>
 
-            <form className="space-y-3" onSubmit={handleQuickSubmit}>
+            <form noValidate className="space-y-3" onSubmit={handleQuickSubmit}>
               <input
                 type="text"
                 name="company_website"
@@ -528,21 +545,23 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Họ và tên của bạn *"
-                className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
+                className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-base sm:text-sm focus:outline-none focus:border-palace-emerald"
               />
               <input
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Số điện thoại nhận báo giá Zalo *"
-                className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
+                className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-base sm:text-sm focus:outline-none focus:border-palace-emerald"
               />
               <div className="relative">
                 <select
                   aria-label="Loại tiệc"
                   value={eventTypeChoice}
                   onChange={(e) => setEventTypeChoice(e.target.value)}
-                  className="w-full h-11 pl-3.5 pr-9 rounded-lg bg-white border border-stone-200 text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                  className="w-full h-11 pl-3.5 pr-9 rounded-lg bg-white border border-stone-200 text-base sm:text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                 >
                   <option value="Sinh nhật bé trai">Sinh nhật bé trai</option>
                   <option value="Sinh nhật bé gái">Sinh nhật bé gái</option>
@@ -559,7 +578,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
                 placeholder={`Số lượng khách dự kiến (VD: ${room.capacityLabel})`}
-                className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
+                className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-base sm:text-sm focus:outline-none focus:border-palace-emerald"
               />
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-2.5 items-end">
                 <div className="space-y-1">
@@ -571,7 +590,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                     min={todayIso}
                     value={dateIso}
                     onChange={(e) => setDateIso(e.target.value)}
-                    className="w-full h-11 px-3 rounded-lg border border-stone-200 text-xs sm:text-sm leading-none text-stone-700 focus:outline-none focus:border-palace-emerald"
+                    className="w-full min-w-0 max-w-full h-11 px-3 rounded-lg border border-stone-200 text-base sm:text-sm leading-none text-stone-700 focus:outline-none focus:border-palace-emerald"
                   />
                 </div>
                 <div className="space-y-1">
@@ -582,7 +601,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                     <select
                       value={timeSlot}
                       onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full h-11 pl-3 pr-8 rounded-lg bg-white border border-stone-200 text-xs sm:text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                      className="w-full h-11 pl-3 pr-8 rounded-lg bg-white border border-stone-200 text-base sm:text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                     >
                       {TIME_SLOTS.map((slot) => (
                         <option key={slot} value={slot}>
@@ -601,7 +620,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                   value={extraNote}
                   onChange={(e) => setExtraNote(e.target.value)}
                   placeholder="Ghi chú thêm (tông màu, sắp xếp — không bắt buộc)"
-                  className="w-full h-10 px-3.5 rounded-lg border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-palace-emerald"
+                  className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-base sm:text-sm focus:outline-none focus:border-palace-emerald"
                 />
                 <p className="text-[10.5px] text-stone-400">
                   Tên bé tùy chọn; vui lòng không ghi thông tin sức khỏe chi tiết.
@@ -783,8 +802,12 @@ function RoomDetailView({ room }: { room: RoomItem }) {
         </div>
       )}
 
-      {/* Thanh CTA cố định đáy trên Mobile */}
-      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-stone-200 px-4 py-3 flex items-center gap-2.5 shadow-2xl">
+      {/* Thanh CTA cố định đáy trên Mobile (tự ẩn khi đã cuộn tới form để không che nút gửi) */}
+      <div
+        className={`fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-md border-t border-stone-200 px-4 py-3 flex items-center gap-2.5 shadow-2xl transition-transform duration-200 ${
+          hideBottomCta ? 'translate-y-full pointer-events-none' : 'translate-y-0'
+        }`}
+      >
         <a
           href={`tel:${BRAND_INFO.hotlinePrimary.replace(/\s/g, '')}`}
           className="px-4 py-2.5 rounded-lg border border-palace-emerald text-palace-emerald text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"

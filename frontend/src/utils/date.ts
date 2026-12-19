@@ -27,7 +27,21 @@ export function formatIsoToVn(isoDate: string): string {
   return `${d}/${m}/${y}`
 }
 
+/**
+ * Chuẩn hóa SĐT Việt Nam trên Mobile (xử lý +84, 84..., dấu cách, ngoặc, ký tự ẩn Unicode từ iPhone Autofill)
+ */
+export function normalizeVietnamesePhone(phone: string): string {
+  const digits = String(phone || '').replace(/\D/g, '')
+  if (/^84(3|5|7|8|9)\d{8}$/.test(digits)) {
+    return `0${digits.slice(2)}`
+  }
+  if (/^0084(3|5|7|8|9)\d{8}$/.test(digits)) {
+    return `0${digits.slice(4)}`
+  }
+  return digits
+}
+
 export function isValidVietnamesePhone(phone: string): boolean {
-  const cleaned = phone.replace(/[\s.-]/g, '')
-  return /^0(3|5|7|8|9)\d{8}$/.test(cleaned)
+  const normalized = normalizeVietnamesePhone(phone)
+  return /^0(3|5|7|8|9)\d{8}$/.test(normalized)
 }

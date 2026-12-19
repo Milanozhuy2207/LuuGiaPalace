@@ -18,7 +18,7 @@ import {
   submitLeadToServer,
   type LeadSubmissionResult,
 } from '../../services/leadService'
-import { isValidVietnamesePhone } from '../../utils/date'
+import { isValidVietnamesePhone, normalizeVietnamesePhone } from '../../utils/date'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import LeadFeedbackBanner from '../common/LeadFeedbackBanner'
 
@@ -150,10 +150,11 @@ export default function BookingContactSection() {
       ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề'
       : 'Tư vấn gói Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT)'
 
+    const cleanPhone = normalizeVietnamesePhone(phone)
     const payload = {
       leadId: `LGP-${Date.now().toString().slice(-5)}`,
       customerName: customerName.trim(),
-      phone: phone.trim(),
+      phone: cleanPhone,
       eventType: EVENT_TYPE_LABELS[bookingEventType] ?? 'Tổ chức sự kiện',
       guestCountLabel: normalizedGuestLabel,
       roomCode: pickedRoom?.code ?? 'Sale tư vấn',
@@ -200,7 +201,7 @@ export default function BookingContactSection() {
   }
 
   return (
-    <section id="lien-he" className="py-20 lg:py-24 bg-editorial-cream">
+    <section id="lien-he" className="scroll-mt-24 py-20 lg:py-24 bg-editorial-cream">
       <div className="max-w-[1280px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* CỘT TRÁI (7 cột): Form đặt lịch tư vấn */}
         <div className="lg:col-span-7 space-y-5">
@@ -217,7 +218,7 @@ export default function BookingContactSection() {
             </p>
           </div>
 
-          <form className="space-y-4" onSubmit={handleSubmit}>
+          <form noValidate className="space-y-4" onSubmit={handleSubmit}>
             <input
               type="text"
               name="company_website"
@@ -235,14 +236,16 @@ export default function BookingContactSection() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Họ và tên anh/chị *"
-                className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-base sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
               <input
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Số điện thoại Zalo liên hệ *"
-                className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-base sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
             </div>
 
@@ -252,7 +255,7 @@ export default function BookingContactSection() {
                 <select
                   value={bookingEventType}
                   onChange={(e) => setBookingEventType(e.target.value)}
-                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-base sm:text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                 >
                   <option value="be-trai">Sinh nhật bé trai</option>
                   <option value="be-gai">Sinh nhật bé gái</option>
@@ -269,7 +272,7 @@ export default function BookingContactSection() {
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
                 placeholder="Số lượng khách dự kiến (VD: 40 khách)"
-                className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                className="w-full h-12 px-4 rounded-lg bg-white border border-stone-200 text-base sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
             </div>
 
@@ -278,7 +281,7 @@ export default function BookingContactSection() {
               <select
                 value={selectedDecorCode}
                 onChange={(e) => setSelectedDecorCode(e.target.value)}
-                className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-base sm:text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
               >
                 <option value="">-- Chọn mẫu Decor 0đ tham khảo (tùy chọn) --</option>
                 {decorGallery.map((dc) => (
@@ -413,7 +416,7 @@ export default function BookingContactSection() {
                 value={bookingNote}
                 onChange={(e) => setBookingNote(e.target.value)}
                 placeholder="Ghi chú thêm (mẫu decor quan tâm, lưu ý sắp xếp phòng — không bắt buộc)"
-                className="w-full p-4 rounded-lg bg-white border border-stone-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                className="w-full p-4 rounded-lg bg-white border border-stone-200 text-base sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
               <p className="text-[11px] text-stone-500">
                 Tên bé là thông tin không bắt buộc; quý khách vui lòng không ghi thông tin sức khỏe

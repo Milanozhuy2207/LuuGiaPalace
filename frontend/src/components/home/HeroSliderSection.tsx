@@ -16,6 +16,7 @@ import {
   getTodayIso,
   isPastIsoDate,
   isValidVietnamesePhone,
+  normalizeVietnamesePhone,
 } from '../../utils/date'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import LeadFeedbackBanner from '../common/LeadFeedbackBanner'
@@ -78,6 +79,7 @@ export default function HeroSliderSection() {
       return
     }
 
+    const cleanPhone = normalizeVietnamesePhone(phone)
     const vnDate = formatIsoToVn(partyDate)
     const numericGuests = estimateGuestCount(guestCount)
     const normalizedGuestLabel = normalizeGuestCountLabel(guestCount)
@@ -88,8 +90,8 @@ export default function HeroSliderSection() {
 
     const payload = {
       leadId: `LGP-${Date.now().toString().slice(-5)}`,
-      customerName: `Phụ huynh (${phone.trim()})`,
-      phone: phone.trim(),
+      customerName: `Phụ huynh (${cleanPhone})`,
+      phone: cleanPhone,
       eventType: eventLabel,
       guestCountLabel: normalizedGuestLabel,
       roomCode: 'Sale tư vấn',
@@ -200,6 +202,7 @@ export default function HeroSliderSection() {
       {/* Thanh giữ ngày & nhận báo giá nhanh màu trắng nổi đáy Hero */}
       <div className="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-6 lg:px-10 pb-8 sm:pb-10">
         <form
+          noValidate
           onSubmit={handleQuickSubmit}
           className="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border border-palace-gold/30 space-y-3"
         >
@@ -227,7 +230,7 @@ export default function HeroSliderSection() {
                 min={todayIso}
                 value={partyDate}
                 onChange={(e) => setPartyDate(e.target.value)}
-                className="w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 font-medium focus:outline-none focus:border-palace-emerald"
+                className="w-full min-w-0 max-w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-base sm:text-sm text-stone-800 font-medium focus:outline-none focus:border-palace-emerald"
               />
             </div>
 
@@ -243,7 +246,7 @@ export default function HeroSliderSection() {
                   id="hero-party-type"
                   value={partyType}
                   onChange={(e) => setPartyType(e.target.value as 'be-trai' | 'be-gai')}
-                  className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm leading-[42px] text-stone-800 font-medium appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                  className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-stone-50 border border-stone-200 text-base sm:text-sm leading-[42px] text-stone-800 font-medium appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
                 >
                   <option value="be-trai">Sinh nhật bé trai</option>
                   <option value="be-gai">Sinh nhật bé gái</option>
@@ -266,7 +269,7 @@ export default function HeroSliderSection() {
                 value={guestCount}
                 onChange={(e) => setGuestCount(e.target.value)}
                 placeholder="Ví dụ: 40 khách"
-                className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-base sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
             </div>
 
@@ -280,11 +283,28 @@ export default function HeroSliderSection() {
               <input
                 id="hero-phone"
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="09xx xxx xxx"
-                className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
+                className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 text-base sm:text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-palace-emerald"
               />
+            </div>
+
+            {/* Trên mobile (< lg) hiện ô đồng ý & cảnh báo lỗi NGAY TRÊN nút gửi để khách thấy rõ trước khi bấm */}
+            <div className="sm:col-span-2 lg:hidden pt-1 space-y-2.5">
+              <ConsentCheckbox
+                id="hero-consent-mobile"
+                checked={consentAccepted}
+                onChange={setConsentAccepted}
+              />
+              {formError && (
+                <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                  <FiAlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{formError}</span>
+                </div>
+              )}
             </div>
 
             <div className="sm:col-span-2 lg:col-span-3">
@@ -298,14 +318,16 @@ export default function HeroSliderSection() {
             </div>
           </div>
 
-          <ConsentCheckbox
-            id="hero-consent"
-            checked={consentAccepted}
-            onChange={setConsentAccepted}
-          />
+          <div className="hidden lg:block">
+            <ConsentCheckbox
+              id="hero-consent"
+              checked={consentAccepted}
+              onChange={setConsentAccepted}
+            />
+          </div>
 
           {formError && (
-            <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+            <div className="hidden lg:flex p-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 items-center gap-2">
               <FiAlertCircle className="w-4 h-4 shrink-0" />
               <span>{formError}</span>
             </div>

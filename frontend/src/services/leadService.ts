@@ -1,5 +1,6 @@
 import { BRAND_INFO } from '../data/mockData'
 import { trackGenerateLead } from '../utils/analytics'
+import { normalizeVietnamesePhone } from '../utils/date'
 
 export interface LeadSubmissionPayload {
   leadId: string
@@ -134,9 +135,10 @@ export function estimateGuestCount(raw: string): number {
 export async function submitLeadToServer(
   payload: LeadSubmissionPayload,
 ): Promise<LeadSubmissionResult> {
-  const cleanPhone = payload.phone.replace(/[\s.-]/g, '')
+  const cleanPhone = normalizeVietnamesePhone(payload.phone)
   const sanitizedPayload: LeadSubmissionPayload = {
     ...payload,
+    phone: cleanPhone || payload.phone.trim(),
     guestCountLabel: normalizeGuestCountLabel(payload.guestCountLabel),
   }
   const zaloUrl = buildZaloLeadUrl(sanitizedPayload)
@@ -170,11 +172,15 @@ export async function submitLeadToServer(
   }
 
   const controller = new AbortController()
-  const timeoutId = window.setTimeout(() => controller.abort(), 10000)
+  // Tăng timeout lên 20s để mạng 4G trên điện thoại + Apps Script cold-start + gửi Email HTML luôn hoàn tất ổn định
+  const timeoutId = window.setTimeout(() => controller.abort(), 20000)
 
   try {
     const response = await fetch(WEBHOOK_URL, {
       method: 'POST',
+      // credentials: 'omit' tránh lỗi CORS/redirect trên iPhone Safari & Zalo WebView khi trình duyệt có sẵn cookie Google
+      credentials: 'omit',
+      redirect: 'follow',
       // Dùng text/plain giúp tương thích Google Apps Script Web App không bị lỗi CORS preflight
       headers: {
         'Content-Type': 'text/plain;charset=utf-8',
