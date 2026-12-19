@@ -19,10 +19,11 @@ export default function HallsPage() {
     return r.floor === directoryFilter
   })
 
-  const handleBookRoom = (code: string, category: 'vip' | 'hall') => {
+  const handleBookRoom = (room: (typeof rooms)[number]) => {
     prefillBooking({
-      roomCode: code,
-      eventType: category === 'vip' ? 'vip' : 'thoi-noi',
+      roomCode: room.code,
+      eventType: room.category === 'vip' ? 'vip' : 'thoi-noi',
+      note: `Quan tâm kiểm tra lịch trống & giữ phòng ${room.name} (Tầng ${room.floor} · ${room.capacityLabel}).`,
     })
     navigate('/lien-he')
   }
@@ -92,7 +93,7 @@ export default function HallsPage() {
                   </Link>
                   <button
                     type="button"
-                    onClick={() => handleBookRoom(room.code, room.category)}
+                    onClick={() => handleBookRoom(room)}
                     className="px-4 py-2 rounded-lg bg-palace-emerald hover:bg-palace-green text-white text-xs font-semibold transition-colors cursor-pointer"
                   >
                     Giữ phòng này

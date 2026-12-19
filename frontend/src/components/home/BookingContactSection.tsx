@@ -27,6 +27,7 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
   'be-gai': 'Sinh nhật bé gái',
   'thoi-noi': 'Tiệc thôi nôi bé',
   vip: 'Tiệc sinh nhật Phòng VIP',
+  'hoi-nghi': 'Tiệc công ty / Hội nghị & Gala',
 }
 
 function buildCalendarCells(year: number, monthIndex: number): (number | null)[] {
@@ -58,6 +59,7 @@ function isCalendarDayPast(year: number, month: number, day: number): boolean {
 export default function BookingContactSection() {
   const {
     rooms,
+    decorGallery,
     addInquiry,
     pushToast,
     bookingNote,
@@ -72,6 +74,8 @@ export default function BookingContactSection() {
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
   const [guestCount, setGuestCount] = useState('')
+  const [selectedDecorCode, setSelectedDecorCode] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [viewYear, setViewYear] = useState(defaultDate.year)
   const [viewMonth, setViewMonth] = useState(defaultDate.month)
   const [selectedDate, setSelectedDate] = useState(defaultDate)
@@ -135,6 +139,10 @@ export default function BookingContactSection() {
     }
 
     const pickedRoom = rooms.find((r) => r.code === bookingRoomCode)
+    const pickedDecor = decorGallery.find((d) => d.code === selectedDecorCode)
+    const decorSuffix = pickedDecor
+      ? ` Mẫu Decor đã chọn: [${pickedDecor.code}] ${pickedDecor.title} (${pickedDecor.badgeText}).`
+      : ''
     const normalizedGuestLabel = normalizeGuestCountLabel(
       guestCount,
       pickedRoom?.capacityLabel ?? 'Chưa rõ số lượng khách',
@@ -155,10 +163,11 @@ export default function BookingContactSection() {
       timeSlot: selectedSlot,
       promoNote,
       note:
-        bookingNote.trim() ||
-        `Khách hẹn ${formattedSelectedDate} lúc ${selectedSlot} từ trang Đặt lịch.`,
+        (bookingNote.trim() ||
+          `Khách hẹn ${formattedSelectedDate} lúc ${selectedSlot} từ trang Đặt lịch.`) + decorSuffix,
       source: 'Website Đặt lịch',
       consentAccepted: true,
+      honeypot,
     }
 
     setLastSummary(buildZaloSummaryText(payload))
@@ -184,6 +193,7 @@ export default function BookingContactSection() {
       setCustomerName('')
       setPhone('')
       setGuestCount('')
+      setSelectedDecorCode('')
       setBookingNote('')
       setConsentAccepted(false)
       pushToast(`Đã gửi yêu cầu tư vấn #${payload.leadId} tới Lưu Gia Palace!`, 'success')
@@ -209,6 +219,16 @@ export default function BookingContactSection() {
           </div>
 
           <form className="space-y-4" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              name="company_website"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             {/* Hàng 1: Họ tên + Số điện thoại */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
@@ -239,6 +259,7 @@ export default function BookingContactSection() {
                   <option value="be-gai">Sinh nhật bé gái</option>
                   <option value="thoi-noi">Tiệc thôi nôi bé (1 tuổi)</option>
                   <option value="vip">Tiệc sinh nhật gia đình Phòng VIP</option>
+                  <option value="hoi-nghi">Tiệc công ty / Hội nghị &amp; Gala</option>
                 </select>
                 <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
               </div>
@@ -253,21 +274,39 @@ export default function BookingContactSection() {
               />
             </div>
 
-            {/* Hàng 3: Hạng phòng quan tâm */}
-            <div className="relative">
-              <select
-                value={bookingRoomCode}
-                onChange={(e) => setBookingRoomCode(e.target.value)}
-                className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
-              >
-                <option value="">-- Chọn Hạng phòng / Hội trường muốn tham khảo --</option>
-                {rooms.map((room) => (
-                  <option key={room.id} value={room.code}>
-                    Tầng {room.floor} — {room.name} · {room.capacityLabel}
-                  </option>
-                ))}
-              </select>
-              <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+            {/* Hàng 3: Hạng phòng quan tâm + Mẫu Decor 0đ */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="relative">
+                <select
+                  value={bookingRoomCode}
+                  onChange={(e) => setBookingRoomCode(e.target.value)}
+                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                >
+                  <option value="">-- Chọn Phòng / Hội trường --</option>
+                  {rooms.map((room) => (
+                    <option key={room.id} value={room.code}>
+                      Tầng {room.floor} — {room.name} · {room.capacityLabel}
+                    </option>
+                  ))}
+                </select>
+                <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+              </div>
+
+              <div className="relative">
+                <select
+                  value={selectedDecorCode}
+                  onChange={(e) => setSelectedDecorCode(e.target.value)}
+                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                >
+                  <option value="">-- Chọn mẫu Decor 0đ (tùy chọn) --</option>
+                  {decorGallery.map((dc) => (
+                    <option key={dc.id} value={dc.code}>
+                      [{dc.code}] {dc.title} ({dc.badgeText})
+                    </option>
+                  ))}
+                </select>
+                <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+              </div>
             </div>
 
             {/* Hàng 4: Lịch chọn ngày động (Trái) + Lưới khung giờ (Phải) */}

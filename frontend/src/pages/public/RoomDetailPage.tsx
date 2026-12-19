@@ -101,7 +101,12 @@ function RoomDetailView({ room }: { room: RoomItem }) {
   const todayIso = getTodayIso()
   const [customerName, setCustomerName] = useState('')
   const [phone, setPhone] = useState('')
+  const [eventTypeChoice, setEventTypeChoice] = useState(
+    room.category === 'vip' ? 'Đặt Phòng VIP gia đình / Sinh nhật' : 'Sinh nhật bé trai',
+  )
   const [guestCount, setGuestCount] = useState('')
+  const [extraNote, setExtraNote] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [dateIso, setDateIso] = useState(() => getDefaultPartyDateIso(7))
   const [timeSlot, setTimeSlot] = useState('18:00')
   const [consentAccepted, setConsentAccepted] = useState(false)
@@ -154,14 +159,8 @@ function RoomDetailView({ room }: { room: RoomItem }) {
     const decorDetail = selectedDecor
       ? ` Chọn mẫu Decor [${selectedDecor.code}] ${selectedDecor.title} (${selectedDecor.badgeText}).`
       : ''
-    const eventType =
-      selectedDecor?.categoryKey === 'girl'
-        ? 'Sinh nhật bé gái'
-        : selectedDecor?.categoryKey === 'boy'
-          ? 'Sinh nhật bé trai'
-          : room.category === 'vip'
-            ? 'Đặt Phòng VIP riêng tư'
-            : 'Tiệc Thôi nôi & Sinh nhật bé'
+    const customNoteDetail = extraNote.trim() ? ` Ghi chú: ${extraNote.trim()}.` : ''
+    const eventType = eventTypeChoice
     const promoNote = selectedDecor
       ? `Mẫu [${selectedDecor.code}] ${selectedDecor.title} · ${room.highlightPerk}`
       : room.highlightPerk
@@ -177,9 +176,10 @@ function RoomDetailView({ room }: { room: RoomItem }) {
       expectedDate: vnDate,
       timeSlot,
       promoNote,
-      note: `Khách đặt tư vấn trực tiếp tại trang ${room.name} (Tầng ${room.floor}) cho ngày ${vnDate} lúc ${timeSlot}.${decorDetail}`,
+      note: `Khách đặt giữ lịch tại trang ${room.name} (Tầng ${room.floor}) cho ngày ${vnDate} lúc ${timeSlot}.${decorDetail}${customNoteDetail}`,
       source: `Trang phòng ${room.code}`,
       consentAccepted: true,
+      honeypot,
     }
 
     setLastSummary(buildZaloSummaryText(payload))
@@ -205,6 +205,7 @@ function RoomDetailView({ room }: { room: RoomItem }) {
       setCustomerName('')
       setPhone('')
       setGuestCount('')
+      setExtraNote('')
       setConsentAccepted(false)
       pushToast(`Đã gửi yêu cầu giữ lịch ${room.name} (#${payload.leadId})!`, 'success')
     }
@@ -439,6 +440,8 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                             onClick={() => {
                               setSelectedDecor(isPicked ? null : dc)
                               if (!isPicked) {
+                                if (dc.categoryKey === 'girl') setEventTypeChoice('Sinh nhật bé gái')
+                                else if (dc.categoryKey === 'boy') setEventTypeChoice('Sinh nhật bé trai')
                                 trackSelectDecorConcept(dc.code, dc.title, room.code)
                                 pushToast(
                                   `Đã chọn mẫu [${dc.code}] ${dc.title} cho ${room.name}!`,
@@ -512,6 +515,16 @@ function RoomDetailView({ room }: { room: RoomItem }) {
             <form className="space-y-3" onSubmit={handleQuickSubmit}>
               <input
                 type="text"
+                name="company_website"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+              <input
+                type="text"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Họ và tên của bạn *"
@@ -524,6 +537,22 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 placeholder="Số điện thoại nhận báo giá Zalo *"
                 className="w-full h-11 px-3.5 rounded-lg border border-stone-200 text-sm focus:outline-none focus:border-palace-emerald"
               />
+              <div className="relative">
+                <select
+                  aria-label="Loại tiệc"
+                  value={eventTypeChoice}
+                  onChange={(e) => setEventTypeChoice(e.target.value)}
+                  className="w-full h-11 pl-3.5 pr-9 rounded-lg bg-white border border-stone-200 text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+                >
+                  <option value="Sinh nhật bé trai">Sinh nhật bé trai</option>
+                  <option value="Sinh nhật bé gái">Sinh nhật bé gái</option>
+                  <option value="Tiệc thôi nôi bé (1 tuổi)">Tiệc thôi nôi bé (1 tuổi)</option>
+                  <option value="Đặt Phòng VIP gia đình / Sinh nhật">
+                    Đặt Phòng VIP gia đình / Tiếp khách
+                  </option>
+                </select>
+                <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+              </div>
               <input
                 type="text"
                 inputMode="numeric"
@@ -566,11 +595,24 @@ function RoomDetailView({ room }: { room: RoomItem }) {
                 </div>
               </div>
 
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  value={extraNote}
+                  onChange={(e) => setExtraNote(e.target.value)}
+                  placeholder="Ghi chú thêm (tông màu, sắp xếp — không bắt buộc)"
+                  className="w-full h-10 px-3.5 rounded-lg border border-stone-200 text-xs sm:text-sm focus:outline-none focus:border-palace-emerald"
+                />
+                <p className="text-[10.5px] text-stone-400">
+                  Tên bé tùy chọn; vui lòng không ghi thông tin sức khỏe chi tiết.
+                </p>
+              </div>
+
               <div className="p-3 rounded-lg bg-editorial-cream text-xs text-stone-700 flex items-start gap-2">
                 <FiGift className="w-4 h-4 text-palace-emerald shrink-0 mt-0.5" />
                 <span>
                   <strong>Ưu đãi:</strong> Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) ·
-                  Tặng Chú hề từ ≥ 6 bàn.
+                  Tặng Chú hề từ 60 khách (6 bàn).
                 </span>
               </div>
 
@@ -684,6 +726,9 @@ function RoomDetailView({ room }: { room: RoomItem }) {
               type="button"
               onClick={() => {
                 setSelectedDecor(decorLightboxItem)
+                if (decorLightboxItem.categoryKey === 'girl') setEventTypeChoice('Sinh nhật bé gái')
+                else if (decorLightboxItem.categoryKey === 'boy') setEventTypeChoice('Sinh nhật bé trai')
+                trackSelectDecorConcept(decorLightboxItem.code, decorLightboxItem.title, room.code)
                 pushToast(
                   `Đã chọn mẫu [${decorLightboxItem.code}] ${decorLightboxItem.title} cho ${room.name}!`,
                   'success',

@@ -32,6 +32,7 @@ export default function HeroSliderSection() {
   const [partyType, setPartyType] = useState<'be-trai' | 'be-gai'>('be-trai')
   const [guestCount, setGuestCount] = useState('')
   const [phone, setPhone] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [consentAccepted, setConsentAccepted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
@@ -58,7 +59,10 @@ export default function HeroSliderSection() {
 
     if (!phone.trim()) {
       const normalizedGuests = guestCount.trim() ? normalizeGuestCountLabel(guestCount) : ''
+      const numericGuests = estimateGuestCount(guestCount)
+      const suggestedRoom = numericGuests > 50 ? 'HTL' : numericGuests > 20 ? 'HTN' : 'V3'
       prefillBooking({
+        roomCode: suggestedRoom,
         eventType: partyType,
         note: `Quan tâm tiệc ${eventLabel} ngày ${formatIsoToVn(partyDate)}${normalizedGuests ? `, dự kiến ${normalizedGuests}` : ''}.`,
       })
@@ -100,6 +104,7 @@ export default function HeroSliderSection() {
       note: `Đặt nhanh từ thanh Hero: ${eventLabel} ngày ${vnDate}, quy mô ${guestCount.trim() ? normalizedGuestLabel : 'tư vấn thêm'}.`,
       source: 'Thanh đặt nhanh Hero',
       consentAccepted: true,
+      honeypot,
     }
 
     setLastSummary(buildZaloSummaryText(payload))
@@ -202,6 +207,16 @@ export default function HeroSliderSection() {
           onSubmit={handleQuickSubmit}
           className="rounded-2xl bg-white p-4 sm:p-5 shadow-2xl border border-palace-gold/30 space-y-3"
         >
+          <input
+            type="text"
+            name="company_website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
             <div className="lg:col-span-2 space-y-1">
               <label

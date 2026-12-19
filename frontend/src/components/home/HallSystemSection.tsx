@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { FiChevronLeft, FiChevronRight, FiMaximize2, FiUser } from 'react-icons/fi'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAppStore } from '../../context/useAppStore'
 import { getRoomSpecs } from '../../data/mockData'
 
 export default function HallSystemSection() {
-  const { rooms } = useAppStore()
+  const { rooms, prefillBooking } = useAppStore()
+  const navigate = useNavigate()
   // Chỉ đưa các không gian có ảnh thực tế riêng biệt vào Carousel (không lặp lại cùng 1 ảnh cho nhiều phòng)
   const showcaseRooms = rooms.filter(
     (room, idx, arr) => arr.findIndex((other) => other.coverImage === room.coverImage) === idx,
@@ -114,6 +115,20 @@ export default function HallSystemSection() {
                 >
                   Xem ngay
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    prefillBooking({
+                      roomCode: centerRoom.code,
+                      eventType: centerRoom.category === 'vip' ? 'vip' : 'thoi-noi',
+                      note: `Quan tâm kiểm tra lịch trống & giữ phòng ${centerRoom.name} (Tầng ${centerRoom.floor} · ${centerRoom.capacityLabel}).`,
+                    })
+                    navigate('/lien-he')
+                  }}
+                  className="px-4 py-1.5 rounded border border-palace-emerald text-palace-emerald hover:bg-palace-emerald hover:text-white text-sm font-medium transition-colors cursor-pointer"
+                >
+                  Giữ phòng
+                </button>
               </div>
 
               <div className="mt-3 flex items-center justify-center gap-7 text-sm sm:text-[15px] text-stone-700">
