@@ -16,7 +16,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [rooms] = useState<RoomItem[]>(MOCK_ROOMS)
   const [decorGallery] = useState<DecorConcept[]>(REAL_DECOR_GALLERY)
   const [bookingNote, setBookingNote] = useState('')
-  const [bookingRoomCode, setBookingRoomCode] = useState('HTL')
+  const [bookingRoomCode, setBookingRoomCode] = useState('')
   const [bookingEventType, setBookingEventType] = useState('be-trai')
   const [toasts, setToasts] = useState<ToastItem[]>([])
 

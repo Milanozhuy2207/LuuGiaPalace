@@ -28,7 +28,7 @@ const SHIFT_SLOTS = [
 ]
 
 export default function HomeBottomBookingSection() {
-  const { rooms, addInquiry, pushToast, bookingNote, setBookingNote } = useAppStore()
+  const { addInquiry, pushToast, bookingNote, setBookingNote } = useAppStore()
   const todayIso = getTodayIso()
 
   const [parentName, setParentName] = useState('')
@@ -37,7 +37,6 @@ export default function HomeBottomBookingSection() {
   const [timeShift, setTimeShift] = useState(SHIFT_SLOTS[0])
   const [partyCategory, setPartyCategory] = useState<'be-trai' | 'be-gai'>('be-trai')
   const [guestCount, setGuestCount] = useState('')
-  const [selectedRoomCode, setSelectedRoomCode] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [consentAccepted, setConsentAccepted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -69,9 +68,6 @@ export default function HomeBottomBookingSection() {
 
     const numericGuests = estimateGuestCount(guestCount)
     const normalizedGuestLabel = normalizeGuestCountLabel(guestCount)
-    const pickedRoom = rooms.find((r) => r.code === selectedRoomCode)
-    const roomCode = pickedRoom?.code ?? (numericGuests > 50 ? 'HTL' : numericGuests > 20 ? 'HTN' : 'V3')
-    const roomFloorLabel = pickedRoom ? `Tầng ${pickedRoom.floor}` : numericGuests > 20 ? 'Tầng 5' : 'Tầng 1'
     const eventLabel = partyCategory === 'be-trai' ? 'Sinh nhật bé trai' : 'Sinh nhật bé gái'
     const vnDate = formatIsoToVn(dateIso)
     const promoNote =
@@ -85,14 +81,14 @@ export default function HomeBottomBookingSection() {
       phone: phone.trim(),
       eventType: eventLabel,
       guestCountLabel: normalizedGuestLabel,
-      roomCode,
-      roomFloorLabel,
+      roomCode: 'Sale tư vấn',
+      roomFloorLabel: 'Theo số lượng khách',
       expectedDate: vnDate,
       timeSlot: timeShift,
       promoNote,
       note:
         bookingNote.trim() ||
-        `Đặt tiệc ${eventLabel} ngày ${vnDate} (${timeShift}) — ${normalizedGuestLabel}${pickedRoom ? ` · Phòng ${pickedRoom.name}` : ''}.`,
+        `Đặt tiệc ${eventLabel} ngày ${vnDate} (${timeShift}) — ${normalizedGuestLabel}.`,
       source: 'Form Đặt tiệc cho bé (Trang chủ)',
       consentAccepted: true,
       honeypot,
@@ -121,7 +117,6 @@ export default function HomeBottomBookingSection() {
       setParentName('')
       setPhone('')
       setGuestCount('')
-      setSelectedRoomCode('')
       setBookingNote('')
       setConsentAccepted(false)
       pushToast(`Đã gửi yêu cầu giữ lịch #${payload.leadId} tới Lưu Gia Palace!`, 'success')
@@ -276,30 +271,7 @@ export default function HomeBottomBookingSection() {
               </div>
             </div>
 
-            {/* Hàng 4: Không gian phòng tiệc quan tâm (tùy chọn) */}
-            <div className="space-y-1.5">
-              <label htmlFor="bottom-room" className="block text-xs font-semibold text-stone-700">
-                Phòng / Hội trường quan tâm (không bắt buộc)
-              </label>
-              <div className="relative">
-                <select
-                  id="bottom-room"
-                  value={selectedRoomCode}
-                  onChange={(e) => setSelectedRoomCode(e.target.value)}
-                  className="w-full h-11 pl-3.5 pr-9 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm leading-[42px] text-stone-700 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
-                >
-                  <option value="">Tự động gợi ý phòng phù hợp theo số lượng khách</option>
-                  {rooms.map((room) => (
-                    <option key={room.id} value={room.code}>
-                      Tầng {room.floor} — {room.name} ({room.capacityLabel})
-                    </option>
-                  ))}
-                </select>
-                <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-
-            {/* Hàng 5: Ghi chú tự nguyện (không ghi thông tin sức khỏe nhạy cảm; tên bé tùy chọn) */}
+            {/* Hàng 4: Ghi chú tự nguyện (không ghi thông tin sức khỏe nhạy cảm; tên bé tùy chọn) */}
             <div className="space-y-1.5">
               <label htmlFor="bottom-note" className="block text-xs font-semibold text-stone-700">
                 Ghi chú thêm (mẫu decor, lưu ý sắp xếp — không bắt buộc)

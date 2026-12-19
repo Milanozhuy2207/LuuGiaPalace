@@ -59,10 +59,8 @@ export default function HeroSliderSection() {
 
     if (!phone.trim()) {
       const normalizedGuests = guestCount.trim() ? normalizeGuestCountLabel(guestCount) : ''
-      const numericGuests = estimateGuestCount(guestCount)
-      const suggestedRoom = numericGuests > 50 ? 'HTL' : numericGuests > 20 ? 'HTN' : 'V3'
       prefillBooking({
-        roomCode: suggestedRoom,
+        roomCode: '',
         eventType: partyType,
         note: `Quan tâm tiệc ${eventLabel} ngày ${formatIsoToVn(partyDate)}${normalizedGuests ? `, dự kiến ${normalizedGuests}` : ''}.`,
       })
@@ -83,8 +81,6 @@ export default function HeroSliderSection() {
     const vnDate = formatIsoToVn(partyDate)
     const numericGuests = estimateGuestCount(guestCount)
     const normalizedGuestLabel = normalizeGuestCountLabel(guestCount)
-    const roomCode = numericGuests > 50 ? 'HTL' : numericGuests > 20 ? 'HTN' : 'V3'
-    const roomFloorLabel = numericGuests > 20 ? 'Tầng 5' : 'Tầng 1'
     const promoNote =
       numericGuests >= 60
         ? 'Đủ ĐK: Decor tặng từ bill 6tr trở lên (chưa bao gồm thuế VAT) + Tặng Chú hề + Free mang rượu'
@@ -96,8 +92,8 @@ export default function HeroSliderSection() {
       phone: phone.trim(),
       eventType: eventLabel,
       guestCountLabel: normalizedGuestLabel,
-      roomCode,
-      roomFloorLabel,
+      roomCode: 'Sale tư vấn',
+      roomFloorLabel: 'Theo số lượng khách',
       expectedDate: vnDate,
       timeSlot: '18:00',
       promoNote,

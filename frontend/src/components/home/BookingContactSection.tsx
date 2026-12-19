@@ -65,7 +65,6 @@ export default function BookingContactSection() {
     bookingNote,
     setBookingNote,
     bookingRoomCode,
-    setBookingRoomCode,
     bookingEventType,
     setBookingEventType,
   } = useAppStore()
@@ -157,8 +156,8 @@ export default function BookingContactSection() {
       phone: phone.trim(),
       eventType: EVENT_TYPE_LABELS[bookingEventType] ?? 'Tổ chức sự kiện',
       guestCountLabel: normalizedGuestLabel,
-      roomCode: pickedRoom?.code ?? (bookingRoomCode || 'HTL'),
-      roomFloorLabel: pickedRoom ? `Tầng ${pickedRoom.floor}` : 'Tầng 5',
+      roomCode: pickedRoom?.code ?? 'Sale tư vấn',
+      roomFloorLabel: pickedRoom ? `Tầng ${pickedRoom.floor}` : 'Theo số lượng khách',
       expectedDate: formattedSelectedDate,
       timeSlot: selectedSlot,
       promoNote,
@@ -274,39 +273,21 @@ export default function BookingContactSection() {
               />
             </div>
 
-            {/* Hàng 3: Hạng phòng quan tâm + Mẫu Decor 0đ */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="relative">
-                <select
-                  value={bookingRoomCode}
-                  onChange={(e) => setBookingRoomCode(e.target.value)}
-                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
-                >
-                  <option value="">-- Chọn Phòng / Hội trường --</option>
-                  {rooms.map((room) => (
-                    <option key={room.id} value={room.code}>
-                      Tầng {room.floor} — {room.name} · {room.capacityLabel}
-                    </option>
-                  ))}
-                </select>
-                <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
-              </div>
-
-              <div className="relative">
-                <select
-                  value={selectedDecorCode}
-                  onChange={(e) => setSelectedDecorCode(e.target.value)}
-                  className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
-                >
-                  <option value="">-- Chọn mẫu Decor 0đ (tùy chọn) --</option>
-                  {decorGallery.map((dc) => (
-                    <option key={dc.id} value={dc.code}>
-                      [{dc.code}] {dc.title} ({dc.badgeText})
-                    </option>
-                  ))}
-                </select>
-                <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
-              </div>
+            {/* Hàng 3: Mẫu Decor 0đ quan tâm (tùy chọn — việc xếp phòng phù hợp do Sale tư vấn trực tiếp theo số khách) */}
+            <div className="relative">
+              <select
+                value={selectedDecorCode}
+                onChange={(e) => setSelectedDecorCode(e.target.value)}
+                className="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-stone-200 text-sm leading-[46px] text-stone-800 appearance-none focus:outline-none focus:border-palace-emerald cursor-pointer"
+              >
+                <option value="">-- Chọn mẫu Decor 0đ tham khảo (tùy chọn) --</option>
+                {decorGallery.map((dc) => (
+                  <option key={dc.id} value={dc.code}>
+                    [{dc.code}] {dc.title} ({dc.badgeText})
+                  </option>
+                ))}
+              </select>
+              <FiChevronDown className="w-4 h-4 text-stone-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
             </div>
 
             {/* Hàng 4: Lịch chọn ngày động (Trái) + Lưới khung giờ (Phải) */}
