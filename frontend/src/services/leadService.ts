@@ -25,10 +25,10 @@ export interface LeadSubmissionResult {
 }
 
 const WEBHOOK_URL = (import.meta.env.VITE_LEAD_WEBHOOK_URL as string | undefined)?.trim() ?? ''
-const RATELIMIT_STORAGE_KEY = 'lgp_lead_rl_v1'
-const COOLDOWN_MS = 45_000 // Chặn bấm gửi dồn dập trong 45 giây
-const WINDOW_MS = 10 * 60_000 // Cửa sổ 10 phút
-const MAX_PER_WINDOW = 4 // Tối đa 4 yêu cầu / 10 phút trên 1 trình duyệt
+const RATELIMIT_STORAGE_KEY = 'lgp_lead_rl_v2'
+const COOLDOWN_MS = 20_000 // Chặn bấm gửi lặp cùng 1 SĐT trong 20 giây (chống double-click / spam nhanh)
+const WINDOW_MS = 5 * 60_000 // Cửa sổ 5 phút
+const MAX_PER_WINDOW = 12 // Tối đa 12 yêu cầu / 5 phút trên 1 trình duyệt (chống flood nhưng không chặn khi test/demo)
 
 interface RateLimitEntry {
   ts: number
@@ -37,6 +37,7 @@ interface RateLimitEntry {
 
 function checkClientRateLimit(cleanPhone: string): { allowed: true } | { allowed: false; reason: string } {
   try {
+    localStorage.removeItem('lgp_lead_rl_v1')
     const now = Date.now()
     const raw = localStorage.getItem(RATELIMIT_STORAGE_KEY)
     const entries: RateLimitEntry[] = raw ? (JSON.parse(raw) as RateLimitEntry[]) : []
@@ -44,7 +45,7 @@ function checkClientRateLimit(cleanPhone: string): { allowed: true } | { allowed
 
     const lastSamePhone = recent.find((item) => item.phone === cleanPhone && now - item.ts < COOLDOWN_MS)
     if (lastSamePhone) {
-      const remainSec = Math.max(5, Math.ceil((COOLDOWN_MS - (now - lastSamePhone.ts)) / 1000))
+      const remainSec = Math.max(3, Math.ceil((COOLDOWN_MS - (now - lastSamePhone.ts)) / 1000))
       return {
         allowed: false,
         reason: `Yêu cầu của số ${cleanPhone} vừa được ghi nhận. Vui lòng đợi ${remainSec} giây trước khi gửi lại hoặc bấm Chat Zalo / gọi Hotline bên dưới để được hỗ trợ ngay.`,
