@@ -12,7 +12,13 @@ const GA4_ID = (import.meta.env.VITE_GA4_MEASUREMENT_ID as string | undefined)?.
 let initialized = false
 
 export function initGA4IfConfigured(): void {
-  if (initialized || !GA4_ID || typeof document === 'undefined') return
+  if (initialized || typeof document === 'undefined') return
+  // Nếu thẻ gtag.js chính thức đã được gắn sẵn trong index.html thì dùng luôn, tránh nạp trùng
+  if (typeof window.gtag === 'function') {
+    initialized = true
+    return
+  }
+  if (!GA4_ID) return
   initialized = true
 
   window.dataLayer = window.dataLayer || []
