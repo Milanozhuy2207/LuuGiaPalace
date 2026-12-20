@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import ScrollToTop from './components/common/ScrollToTop'
 import PublicLayout from './components/layout/PublicLayout'
@@ -26,6 +27,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <ToastContainer />
+        <Analytics />
         <Routes>
           {/* Website Khách hàng Lưu Gia Palace */}
           <Route element={<PublicLayout />}>
